@@ -107,9 +107,18 @@ These are preliminary, from very small samples, and should not be read as a resu
 - Valid samples rise from about 3% to about 38–42%. This answers the bottleneck from the sweep: the fix is the mixer, not the penalty weight.
 - Caveats: "optimal" counts the best of 256 shots, chosen with a classical cost check, as the paper does. The p = 1 and p = 2 rows match closely, so depth is not yet showing a benefit here. The sample is three robots only.
 
-### Four robots (in progress)
+### Four robots, 30 instances (16 qubits)
 
-`results/xy_n4` is running the same benchmark on 4 robots (16 qubits). Early instances show the same pattern, with valid fractions around 7–11%. The full table will go here once it finishes.
+| method | mean ratio | diff vs greedy (95% CI) | Wilcoxon p | plan applied | optimal | valid samples |
+|---|---|---|---|---|---|---|
+| greedy | 0.854 | — | — | — | 20% (6/30) | — |
+| standard QAOA, p = 1 | 0.860 | +0.006 [+0.000, +0.014] | 0.18 | 7% | 23% | 0.3% |
+| XY QAOA, p = 1 | 0.942 | +0.088 [+0.049, +0.129] | 0.0003 | 57% | 60% | 13.3% |
+| XY QAOA, p = 2 | 0.954 | +0.099 [+0.065, +0.136] | 0.0001 | 70% | 53% | 14.8% |
+
+- With the XY mixer, the gain over greedy is significant at both depths. Standard QAOA gives essentially no gain.
+- Valid samples fall to about 13–15% at four robots, from 38–42% at three. Feasibility gets harder with size, so the column constraint is the next limit.
+- Depth 2 helps more at four robots (+0.099 against +0.088 at depth 1), though the "optimal" column is lower for p = 2 than for p = 1 and needs a closer look.
 
 Next experiments that would make these numbers meaningful: the four-robot result, the paper's ideal-versus-noisy comparison across sizes 3 to 6, and a mixer that also keeps columns feasible.
 
