@@ -92,7 +92,26 @@ These are preliminary, from very small samples, and should not be read as a resu
 - Depth 2 helps the ratio slightly (best: 0.992 at penalty × 0.5), but the valid fraction does not improve.
 - In 9 of 80 runs, no sample was valid at all. In those runs the planner falls back to greedy, which is the safe behaviour.
 
-Next experiments that would make these numbers meaningful: a feasibility-preserving mixer (XY-type, or a row-constrained mixer with the column constraint kept as a penalty), at least 30 episodes, and the paper's ideal-versus-noisy comparison across sizes 3 to 6.
+### Feasibility-preserving QAOA (XY mixer), 30 instances, 3 robots
+
+`quantum_ros/qaoa_xy.py` keeps each robot's row one-hot with XY mixers on each row, and keeps the column constraint as a penalty. `examples/benchmark_xy.py` runs paired comparisons against greedy.
+
+| method | mean ratio | diff vs greedy (95% CI) | Wilcoxon p | plan applied | optimal | valid samples |
+|---|---|---|---|---|---|---|
+| greedy | 0.920 | — | — | — | 60% (18/30) | — |
+| standard QAOA, p = 1 | 0.965 | +0.044 [+0.014, +0.081] | 0.012 | 27% | 73% | 3.3% |
+| XY QAOA, p = 1 | 0.9995 | +0.079 [+0.037, +0.126] | 0.002 | 40% | 97% | 37.8% |
+| XY QAOA, p = 2 | 0.9995 | +0.079 [+0.037, +0.126] | 0.002 | 40% | 97% | 41.6% |
+
+- The row constraint holds exactly. The row-feasible probability is 1.0 for random angles at p = 1 and p = 2, and the initial state is feasible.
+- Valid samples rise from about 3% to about 38–42%. This answers the bottleneck from the sweep: the fix is the mixer, not the penalty weight.
+- Caveats: "optimal" counts the best of 256 shots, chosen with a classical cost check, as the paper does. The p = 1 and p = 2 rows match closely, so depth is not yet showing a benefit here. The sample is three robots only.
+
+### Four robots (in progress)
+
+`results/xy_n4` is running the same benchmark on 4 robots (16 qubits). Early instances show the same pattern, with valid fractions around 7–11%. The full table will go here once it finishes.
+
+Next experiments that would make these numbers meaningful: the four-robot result, the paper's ideal-versus-noisy comparison across sizes 3 to 6, and a mixer that also keeps columns feasible.
 
 ## Decision rule (from the paper, Section 5.15)
 
