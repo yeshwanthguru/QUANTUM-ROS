@@ -72,7 +72,27 @@ These are preliminary, from very small samples, and should not be read as a resu
 - **Noisy QAOA, FakeKingston, p = 1, 3 robots (4 episodes):** applied in 1 episode, where the ratio rose from 0.99 to 1.00.
 - **Main bottleneck is feasibility, not noise.** Only 0–6% of QAOA samples decode to a valid one-hot assignment at p = 1. Most samples break a row or column constraint. The penalty encoding is the likely cause, which fits the paper's remark that qubit budgets force decomposition.
 
-Next experiments that would make these numbers meaningful: more episodes (at least 30), p = 2, penalty tuning, a feasibility-preserving mixer, and the paper's ideal-versus-noisy comparison across sizes 3 to 6.
+### Penalty and depth sweep (ideal Aer, 20 instances, 3 robots)
+
+`examples/sweep_penalty.py`, penalty = multiplier × (cost spread + 1).
+
+| depth | penalty × | valid samples | plan applied | mean ratio |
+|---|---|---|---|---|
+| 1 | 0.5 | 3.9% | 20% | 0.942 |
+| 1 | 1.0 | 2.4% | 35% | 0.973 |
+| 1 | 2.0 | 4.0% | 30% | 0.963 |
+| 1 | 4.0 | 3.6% | 25% | 0.929 |
+| 2 | 0.5 | 2.0% | 45% | 0.992 |
+| 2 | 1.0 | 5.0% | 20% | 0.936 |
+| 2 | 2.0 | 2.9% | 35% | 0.955 |
+| 2 | 4.0 | 4.8% | 30% | 0.970 |
+
+- Greedy alone averages a ratio of 0.898 on these instances and is optimal in 11 of 20.
+- Penalty weight does not fix feasibility. The valid fraction stays between 2% and 5% at every setting, so the penalty is not the main cause.
+- Depth 2 helps the ratio slightly (best: 0.992 at penalty × 0.5), but the valid fraction does not improve.
+- In 9 of 80 runs, no sample was valid at all. In those runs the planner falls back to greedy, which is the safe behaviour.
+
+Next experiments that would make these numbers meaningful: a feasibility-preserving mixer (XY-type, or a row-constrained mixer with the column constraint kept as a penalty), at least 30 episodes, and the paper's ideal-versus-noisy comparison across sizes 3 to 6.
 
 ## Decision rule (from the paper, Section 5.15)
 
