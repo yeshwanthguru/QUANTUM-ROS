@@ -2,40 +2,77 @@
 
 Latency-aware quantum planning for robot control loops, with a classical fallback.
 
-The planner runs a classical fallback every control cycle. A quantum plan replaces it only when it arrives before its deadline and beats the fallback's cost. The gate decides whether a quantum call is allowed at all, using the decision rule from the paper *When does a quantum planner pay off in a robot control loop?*
+The planner runs a classical fallback every control cycle. A quantum plan replaces it only when it arrives before its deadline and beats the fallback's cost. A gate decides whether a quantum call is allowed at all, using the decision rule from the paper *When does a quantum planner pay off in a robot control loop?*
 
 ## Status
 
-- Core logic (gate, problem, planner, benchmark log): implemented and tested with pytest, 27 tests passing.
-- Simulator backend: implemented. It is a random-sampling stand-in, not QAOA. No cloud calls yet.
-- ROS 2 node (`quantum_ros/node.py`): written but **not run**. There is no ROS 2 install in the development environment, so it needs a test on a machine with ROS 2 Jazzy.
-- IBM Quantum backend: not started. It will implement the same `QuantumBackend` interface.
+| Part | State |
+|---|---|
+| Latency gate, planner, benchmark log | Implemented, tested |
+| QUBO encoding and Ising conversion | Implemented, tested (energies match for every basis state) |
+| QAOA solver (ideal Aer) | Implemented, tested, runs in about 1 s for 3 robots |
+| QAOA solver (FakeKingston noise model) | Implemented, tested (slow test), about 100–300 s per 3-robot solve |
+| Non-blocking QAOA backend for ROS | Implemented, tested |
+| Metrics (approximation ratio, P(optimal), gain) | Implemented, tested |
+| Bloch sphere and dashboard plots | Implemented, output checked by eye |
+| IBM Quantum backend (`ibm_runtime.py`) | **Not tested.** Needs an IBM token and a real device |
+| ROS 2 node (`node.py`) | **Not tested.** No ROS 2 install in the development environment |
+
+Development used Python 3.13 and Qiskit 2.6.3, Aer 0.18.4, qiskit-ibm-runtime 0.53.0. ROS 2 Jazzy targets Python 3.12, so check the install on a Jazzy machine.
+
+Test count: 47 fast tests, plus one slow noisy-simulator test (`pytest -m slow`).
 
 ## Layout
 
 ```
 quantum_ros/
-  gate.py        decision rule: blocking, async with lookahead, or skip
-  problem.py     waypoint assignment: instance, greedy fallback, exact optimum
-  planner.py     AsyncPlanner: fallback every tick, quantum plan when it arrives in time
-  benchmark.py   CSV log of every decision, for comparing against baselines
-  backends/      QuantumBackend interface and SimulatedBackend
-  node.py        ROS 2 wrapper (untested here)
-tests/           pytest suite
-examples/        run_simulation.py writes a benchmark CSV
+  gate.py                 decision rule: blocking, async with lookahead, or skip
+  problem.py              waypoint assignment: instance, greedy fallback, exact optimum
+  qubo.py                 QUBO encoding, Ising cost operator, decoding
+  qaoa.py                 QAOA solver, ideal or FakeKingston-noisy
+  planner.py              AsyncPlanner: fallback every tick, quantum plan when it arrives in time
+  metrics.py              approximation ratio, P(optimal), gain over greedy
+  viz.py                  Bloch spheres and benchmark dashboards (matplotlib, headless)
+  benchmark.py            CSV log of planner decisions
+  backends/
+    base.py               QuantumBackend interface
+    simulator.py          random-sampling stand-in (no QAOA)
+    qaoa_backend.py       QAOA on Aer, synchronous (for scripts)
+    threaded.py           QAOA on a worker thread, non-blocking (for ROS)
+    ibm_runtime.py        IBM Quantum job mode (untested)
+  node.py                 ROS 2 wrapper (untested)
+tests/                    pytest suite
+examples/
+  run_simulation.py       planner runs with the random backend, writes CSV
+  run_qaoa_benchmark.py   greedy vs QAOA on random instances, writes CSV, dashboard, Bloch spheres
+results/                  benchmark outputs (not committed)
 ```
 
 ## Run the tests
 
 ```
-python3 -m pytest -q
+python3 -m pytest -q -m "not slow"     # fast suite
+python3 -m pytest -q -m slow           # noisy FakeKingston run
 ```
 
-## Run a simulation
+## Run the benchmarks
 
 ```
-python3 examples/run_simulation.py --out results/run.csv --latency 0.5 --queue parallel
+python3 examples/run_qaoa_benchmark.py --episodes 6 --size 3 --out results
+python3 examples/run_qaoa_benchmark.py --episodes 4 --size 3 --noisy --maxiter 30 --out results/noisy
 ```
+
+The noisy run is slow: about 100–300 s per episode on this machine.
+
+## What the benchmarks show so far
+
+These are preliminary, from very small samples, and should not be read as a result.
+
+- **Ideal QAOA, p = 1, 3 robots (6 episodes):** the planner applied the QAOA plan in 1 episode. In that episode the approximation ratio rose from 0.66 to 0.77. Greedy was already optimal or close in the other 5.
+- **Noisy QAOA, FakeKingston, p = 1, 3 robots (4 episodes):** applied in 1 episode, where the ratio rose from 0.99 to 1.00.
+- **Main bottleneck is feasibility, not noise.** Only 0–6% of QAOA samples decode to a valid one-hot assignment at p = 1. Most samples break a row or column constraint. The penalty encoding is the likely cause, which fits the paper's remark that qubit budgets force decomposition.
+
+Next experiments that would make these numbers meaningful: more episodes (at least 30), p = 2, penalty tuning, a feasibility-preserving mixer, and the paper's ideal-versus-noisy comparison across sizes 3 to 6.
 
 ## Decision rule (from the paper, Section 5.15)
 
@@ -45,3 +82,9 @@ python3 examples/run_simulation.py --out results/run.csv --latency 0.5 --queue p
 - With no latency measurements yet: asynchronous only, never blocking.
 
 Here L is the round-trip latency of the QPU service and T is the duration of one batch of robot motion.
+
+## Notes on the IBM backend
+
+- Open Plan gives 10 minutes of QPU time per rolling 28-day window. The backend tracks usage against a budget you set.
+- Job mode only. Sessions are not available on Open Plan.
+- Angles are optimised on the noise-calibrated simulator first (paper's "train ideal, execute noisy"), then the job runs on the device once. `precompute()` is slow, so call it offline.

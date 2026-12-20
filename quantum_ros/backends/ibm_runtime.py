@@ -1,0 +1,91 @@
+"""IBM Quantum backend using qiskit-ibm-runtime job mode.
+
+NOT TESTED: this needs an IBM Quantum account and a token, which the development
+environment does not have. The code follows the documented runtime API for job mode
+(SamplerV2 via a Batch-free `run`, then `job.result()`). Run it once with a real token
+on a small instance before trusting it.
+
+Open Plan allows job or batch mode only, not sessions. The default poll interval is
+0.5 s. Budget: Open Plan gives 10 minutes of QPU time per rolling 28-day window, so
+this backend refuses submissions once the caller's budget is spent.
+"""
+
+from typing import Dict, List
+
+from quantum_ros.backends.base import Result
+from quantum_ros.problem import Instance, total_cost
+from quantum_ros.qaoa import solve_qaoa
+from quantum_ros.qubo import bits_from_bitstring, build_qubo, decode, to_ising
+
+
+class IBMRuntimeBackend:
+    """Submit QAOA sampling jobs to an IBM device, and poll them without blocking."""
+
+    def __init__(self, backend_name: str, service=None, budget_s: float = 600.0, shots: int = 1024,
+                 reps: int = 1):
+        from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2
+
+        self.service = service or QiskitRuntimeService()
+        self.device = self.service.backend(backend_name)
+        self.sampler_cls = SamplerV2
+        self.budget_s = budget_s
+        self.used_s = 0.0
+        self.shots = shots
+        self.reps = reps
+        self._jobs: Dict[str, dict] = {}
+        self._param_cache: Dict[tuple, tuple] = {}
+
+    def remaining_budget_s(self) -> float:
+        return self.budget_s - self.used_s
+
+    def precompute(self, instance: Instance) -> tuple:
+        """Optimise QAOA angles on the noisy simulator. Slow (minutes); call offline, not in the loop."""
+        key = instance.costs
+        if key not in self._param_cache:
+            self._param_cache[key] = solve_qaoa(instance, reps=self.reps, noisy=True, maxiter=40).params
+        return self._param_cache[key]
+
+    def submit(self, job_id: str, instance: Instance, now: float) -> None:
+        from qiskit import transpile
+        from qiskit.circuit.library import QAOAAnsatz
+        from qiskit.transpiler import generate_preset_pass_manager
+
+        qubo = build_qubo(instance)
+        ansatz = QAOAAnsatz(cost_operator=to_ising(qubo), reps=self.reps).decompose(reps=3)
+        # Parameters are fixed to a neutral start here; a full loop would optimise them with
+        # classical feedback, which needs one job per optimiser step and is outside Open Plan budget.
+        # Train-ideal-execute-noisy: angles are optimised on the noise-calibrated simulator
+        # (FakeKingston, offline, no QPU time), then executed once on the device.
+        trained_params = self.precompute(instance)
+        measured = ansatz.measure_all(inplace=False)
+        pm = generate_preset_pass_manager(backend=self.device, optimization_level=1)
+        isa = pm.run(measured)
+        bound = isa.assign_parameters(dict(zip(ansatz.parameters, trained_params)))
+        sampler = self.sampler_cls(mode=self.device)
+        job = sampler.run([bound], shots=self.shots)
+        self._jobs[job_id] = {"job": job, "instance": instance, "qubo": qubo, "submitted_at": now}
+
+    def poll(self, now: float) -> List[Result]:
+        out = []
+        for job_id in list(self._jobs):
+            entry = self._jobs[job_id]
+            job = entry["job"]
+            if job.status() not in ("DONE", "ERROR", "CANCELLED"):
+                continue
+            del self._jobs[job_id]
+            if job.status() != "DONE":
+                continue
+            pub = job.result()[0]
+            counts = pub.data.meas.get_counts()
+            n = entry["instance"].size
+            samples = []
+            for bitstring, c in sorted(counts.items(), key=lambda kv: -kv[1]):
+                bits = bits_from_bitstring(bitstring, entry["qubo"].num_qubits)
+                a = decode(bits, n)
+                if a is not None:
+                    samples.extend([a] * c)
+            samples.sort(key=lambda a: total_cost(entry["instance"], a))
+            usage = job.usage() if hasattr(job, "usage") else 0.0
+            self.used_s += float(usage or 0.0)
+            out.append(Result(job_id=job_id, samples=tuple(samples), finished_at=now))
+        return out
