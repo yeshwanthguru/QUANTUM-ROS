@@ -1,7 +1,7 @@
 """One small job on a real IBM device, to check the cloud path end to end.
 
-Run on your own machine, after saving your account once in your own terminal:
-  python3 -c "from qiskit_ibm_runtime import QiskitRuntimeService as S; S.save_account(token='YOUR_TOKEN', channel='ibm_quantum_platform', overwrite=True)"
+Run on your own machine. If no account is saved yet, the script asks for your token and CRN in the
+terminal (hidden input), then saves the account once.
 
 This script does not take a token and never prints one. It uses fixed QAOA angles, so it skips the
 slow noisy training step. It checks that submit, poll and budget accounting work on hardware.
@@ -23,8 +23,28 @@ from quantum_ros.problem import Instance, is_valid  # noqa: E402
 INSTANCE = Instance(((2.0, 5.0, 7.0), (4.0, 1.0, 6.0), (3.0, 8.0, 2.5)))
 
 
+def _connect():
+    """Use the saved account if there is one; otherwise ask for the token and CRN in this terminal.
+
+    Input is hidden (getpass), and the token is only passed to save_account, never printed or stored
+    in the repo. The account is saved under your home folder, as qiskit does for every user.
+    """
+    try:
+        return QiskitRuntimeService()
+    except Exception:
+        pass
+    import getpass
+
+    token = getpass.getpass("IBM API token (input hidden): ").strip()
+    crn = input("IBM CRN (paste the full crn:v1:... string, or press Enter if none): ").strip()
+    QiskitRuntimeService.save_account(token=token, instance=crn or None,
+                                      channel="ibm_quantum_platform", overwrite=True)
+    del token
+    return QiskitRuntimeService()
+
+
 def main():
-    service = QiskitRuntimeService()
+    service = _connect()
     if len(sys.argv) > 1:
         name = sys.argv[1]
     else:
