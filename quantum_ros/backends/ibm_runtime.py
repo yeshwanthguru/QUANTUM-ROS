@@ -13,6 +13,7 @@ this backend refuses submissions once the caller's budget is spent.
 from typing import Dict, List
 
 from quantum_ros.backends.base import Result
+import time
 import json
 import os
 import uuid
@@ -27,6 +28,15 @@ from quantum_ros.qubo import bits_from_bitstring, build_qubo, decode, to_ising
 DEFAULT_JOB_ESTIMATE_S = 10.0
 STATUS_CHECK_S = 1.0
 DEFAULT_ANGLE_CACHE = os.path.join(os.path.dirname(DEFAULT_LEDGER), "angle_cache.json")
+
+
+def _ibm_timestamps(job):
+    """IBM's own job timestamps (created, running, finished) as strings, or {} if not reported."""
+    try:
+        stamps = ((job.metrics() or {}).get("timestamps") or {})
+        return {k: str(v) for k, v in stamps.items()}
+    except Exception:
+        return {}
 
 
 def _actual_usage_s(job):
@@ -80,6 +90,7 @@ class IBMRuntimeBackend:
         self.angle_cache_path = angle_cache_path
         self._load_angle_cache()
         # Settle reservations left by earlier runs, using the usage IBM reports for them.
+        self.job_timings: List[dict] = []  # one per finished job: IBM's and our own clocks
         self.reconciled = self.reconcile() if self.service is not None else []
 
     def reconcile(self) -> List[str]:
@@ -159,7 +170,8 @@ class IBMRuntimeBackend:
         if ibm_job_id:
             self.ledger.attach_ibm_id(ledger_key, str(ibm_job_id))
         self._jobs[job_id] = {"job": job, "instance": instance, "qubo": qubo, "submitted_at": now,
-                              "ledger_key": ledger_key}
+                              "ledger_key": ledger_key, "ibm_job_id": str(ibm_job_id) if ibm_job_id else None,
+                              "submitted_wall": time.time()}
 
     def poll(self, now: float) -> List[Result]:
         out = []
@@ -189,5 +201,10 @@ class IBMRuntimeBackend:
                     samples.extend([a] * c)
             samples.sort(key=lambda a: total_cost(entry["instance"], a))
             self.ledger.settle(entry["ledger_key"], _actual_usage_s(job))
+            self.job_timings.append({
+                "job_id": job_id, "ibm_job_id": entry.get("ibm_job_id"),
+                "submitted_wall": entry.get("submitted_wall"), "seen_wall": time.time(),
+                "ibm": _ibm_timestamps(job),
+            })
             out.append(Result(job_id=job_id, samples=tuple(samples), finished_at=now))
         return out

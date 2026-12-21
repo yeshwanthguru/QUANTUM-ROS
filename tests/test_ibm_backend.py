@@ -213,3 +213,15 @@ def test_job_names_from_a_new_run_do_not_overwrite_pending_charges(tmp_path):
     second._param_cache[second._angle_key(inst, 1)] = (0.2, 0.1)
     second.submit("job-1", inst, now=0.0)  # a new run reuses the name job-1
     assert len(second.ledger.pending_jobs()) == 2  # neither reservation was overwritten
+
+
+def test_ibm_timestamps_are_read_from_metrics():
+    from quantum_ros.backends.ibm_runtime import _ibm_timestamps
+
+    class FakeJob:
+        def metrics(self):
+            return {"timestamps": {"created": "2026-12-21T10:00:00Z", "finished": "2026-12-21T10:01:05Z"}}
+
+    stamps = _ibm_timestamps(FakeJob())
+    assert stamps["created"].startswith("2026-12-21T10:00:00")
+    assert _ibm_timestamps(object()) == {}

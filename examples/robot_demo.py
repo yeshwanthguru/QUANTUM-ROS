@@ -137,7 +137,10 @@ def run(args):
         "quantum_plans_at_optimum": sum(abs(r["plan_cost"] - r["optimum_cost"]) < 1e-9 for r in quantum),
         "observed_latencies_s": [round(x, 2) for x in planner.monitor.samples],
         "decisions": decisions,
+        "results": planner.results_log,
     }
+    if args.backend == "ibm":
+        summary["ibm_job_timings"] = backend.job_timings
     if args.backend == "ibm":
         summary["qpu_budget_remaining_s"] = round(backend.remaining_budget_s(), 2)
     with open(out_dir / "summary.json", "w") as f:

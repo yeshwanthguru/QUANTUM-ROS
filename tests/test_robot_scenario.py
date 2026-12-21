@@ -105,3 +105,18 @@ def test_late_results_still_teach_the_planner_the_latency():
     planner.tick(now=t)
     assert len(planner.monitor.samples) >= 2
     assert all(abs(x - 5.0) < 0.3 for x in planner.monitor.samples)
+
+
+def test_results_log_says_why_a_result_was_not_applied():
+    instances = list(_scenario_instances(seed=4, count=2))
+    backend = SimulatedBackend(latency_s=5.0, shots=64, seed=4)
+    planner = AsyncPlanner(backend, batch_duration_s=BATCH_S, queue=Queue.PARALLEL)
+    t = 0.0
+    planner.request(instances[0], now=t)
+    while t < 12.0:
+        t += TICK_S
+        planner.tick(now=t)
+    assert planner.results_log, "a returned result must be logged"
+    entry = planner.results_log[0]
+    assert entry["outcome"].startswith("late")
+    assert entry["returned_at"] - entry["submitted_at"] > 4.0

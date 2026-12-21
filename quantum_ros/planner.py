@@ -77,8 +77,9 @@ class AsyncPlanner:
         self._pending: Optional[_Pending] = None
         # Submit time of every job, including ones whose deadline has passed. A late result
         # still measures the backend's latency, so the planner can learn how slow it is.
-        self._submitted: Dict[str, float] = {}
+        self._submitted: Dict[str, tuple] = {}
         self.late_results: List[str] = []  # job ids that arrived after their deadline
+        self.results_log: List[dict] = []  # one per returned result: on time, late, why not applied
 
     def request(self, instance: Instance, now: float) -> Plan:
         fallback = greedy(instance)
@@ -97,7 +98,6 @@ class AsyncPlanner:
 
         job_id = f"job-{next(self._job_ids)}"
         self.backend.submit(job_id, instance, now)
-        self._submitted[job_id] = now
         if self.decision.mode is Mode.BLOCKING:
             # The robots wait for the result, so the stall is the expected round trip.
             self.stall_s += latency or 0.0
@@ -105,32 +105,42 @@ class AsyncPlanner:
         else:
             deadline = now + max(1, self.decision.lookahead) * self.batch_duration_s
         self._pending = _Pending(job_id, instance, now, deadline, fallback_cost)
+        self._submitted[job_id] = (now, deadline, fallback_cost, instance)
         return self.current
 
     def tick(self, now: float) -> Plan:
-        if self._pending is None or self.current is None:
-            return self.current  # type: ignore[return-value]
-
-        for result in self.backend.poll(now):
-            submitted_at = self._submitted.pop(result.job_id, None)
-            if submitted_at is not None:
-                self.monitor.observe(result.finished_at - submitted_at)
-            if self._pending is None or result.job_id != self._pending.job_id:
-                continue  # superseded or already late: measured above, not applied
-            pending = self._pending
-            self._pending = None
-
-            if now > pending.deadline:
-                self.late_results.append(result.job_id)
-                continue
-
-            best = result.samples[0] if result.samples else None
-            if best is not None and is_valid(pending.instance, best):
-                cost = total_cost(pending.instance, best)
-                if cost < pending.fallback_cost:
-                    self.current = Plan(best, "quantum", cost, now)
-
+        # A job whose deadline passed is dropped from the plan, but it is still outstanding:
+        # keep polling for it, so its latency is measured when it finally returns.
         if self._pending is not None and now > self._pending.deadline:
             self.late_results.append(self._pending.job_id)
             self._pending = None
-        return self.current
+        if not self._submitted or self.current is None:
+            return self.current  # type: ignore[return-value]
+
+        for result in self.backend.poll(now):
+            submitted_at, deadline, fallback_cost, instance = self._submitted.pop(
+                result.job_id, (None, None, None, None))
+            if submitted_at is not None:
+                self.monitor.observe(result.finished_at - submitted_at)
+            entry = {"job_id": result.job_id, "submitted_at": submitted_at, "returned_at": now,
+                     "deadline": deadline, "fallback_cost": fallback_cost, "best_cost": None,
+                     "applied": False, "samples": len(result.samples)}
+            self.results_log.append(entry)
+            if self._pending is None or result.job_id != self._pending.job_id:
+                entry["outcome"] = "late: arrived after its deadline"
+                continue
+            self._pending = None
+
+            best = result.samples[0] if result.samples else None
+            if best is not None and is_valid(instance, best):
+                cost = total_cost(instance, best)
+                entry["best_cost"] = round(cost, 6)
+                if cost < fallback_cost:
+                    self.current = Plan(best, "quantum", cost, now)
+                    entry["applied"] = True
+                    entry["outcome"] = "applied"
+                else:
+                    entry["outcome"] = "no better than greedy"
+            else:
+                entry["outcome"] = "no valid sample"
+        return self.current  # type: ignore[return-value]
