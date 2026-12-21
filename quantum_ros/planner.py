@@ -42,6 +42,10 @@ class LatencyMonitor:
     def observe(self, latency_s: float) -> None:
         self._samples.append(latency_s)
 
+    @property
+    def samples(self) -> list:
+        return list(self._samples)
+
     def estimate(self) -> Optional[float]:
         if self._samples:
             return median(self._samples)

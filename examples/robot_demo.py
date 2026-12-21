@@ -77,6 +77,7 @@ def run(args):
 
     rows = []  # one per tick: what the robots acted on
     request_times = []
+    decisions = []  # one per request: how the planner chose to run it
     t, k, next_request = 0.0, 0, 0.0
     current = 0
     # Simulated backend: time advances in steps. Hardware: time is the wall clock, so that
@@ -89,6 +90,10 @@ def run(args):
         if k < len(scenario) and t + 1e-9 >= next_request:
             planner.request(scenario[k][2], now=t)
             request_times.append(t)
+            d = planner.decision
+            decisions.append({"request": k, "t_s": round(t, 2), "mode": str(d.mode),
+                              "lookahead": d.lookahead, "deadline_in_s": round(planner._pending.deadline - t, 2)
+                              if planner._pending else None})
             current = k
             k += 1
             next_request += args.request_every
@@ -130,6 +135,8 @@ def run(args):
         "mean_gap_to_optimum": round(sum(r["plan_cost"] - r["optimum_cost"] for r in rows) / len(rows), 4),
         "mean_greedy_gap_to_optimum": round(sum(r["greedy_cost"] - r["optimum_cost"] for r in rows) / len(rows), 4),
         "quantum_plans_at_optimum": sum(abs(r["plan_cost"] - r["optimum_cost"]) < 1e-9 for r in quantum),
+        "observed_latencies_s": [round(x, 2) for x in planner.monitor.samples],
+        "decisions": decisions,
     }
     if args.backend == "ibm":
         summary["qpu_budget_remaining_s"] = round(backend.remaining_budget_s(), 2)
