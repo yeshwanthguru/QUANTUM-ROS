@@ -183,3 +183,18 @@ At four robots the XY mixer is even further below uniform. The permutation mixer
 
 - `tests/test_ibm_backend.py` runs the IBM backend's submit and poll path on a 20-qubit fake device with an ideal Aer sampler. It uses no token and no QPU, so it checks the code path, not hardware behaviour.
 - `examples/tick_timing.py` measures the planner's own CPU time per control cycle: at most about 0.3 ms at the 99th percentile for 3 to 8 robots, against a 50 ms budget at 20 Hz. This excludes ROS executor overhead, which is not measured here.
+
+## Permutation QAOA against the random control (pre-specified test)
+
+`examples/perm_vs_random.py`. Rule fixed in advance: a method "beats random" only if the 95% bootstrap CI of the mean paired difference in approximation ratio lies entirely above 0. 100 fresh instances per run, 256 shots, 60 optimiser steps.
+
+| robots | seed | perm p=1 | perm p=2 | perm p=3 |
+|---|---|---|---|---|
+| 5 | 2026 | −0.009 [−0.017, −0.001], loses | −0.004 [−0.012, +0.003], no difference | −0.006 [−0.015, +0.001], no difference |
+| 6 | 2026 | +0.010 [−0.004, +0.025], no difference | +0.007 [−0.007, +0.021], no difference | +0.020 [+0.007, +0.033], beats |
+| 6 | 7 (replication) | +0.019 [+0.004, +0.034], beats | +0.015 [+0.002, +0.028], beats | +0.022 [+0.009, +0.036], beats |
+
+Reading the table:
+- At n=5 the mixer is no better than random sampling, and depth 1 is slightly worse.
+- At n=6 the gain is small (about 0.01 to 0.02 in approximation ratio) and depends on the seed. Depth 3 passed on both seeds. Depths 1 and 2 passed only on the replication.
+- Three depths were tested, so single depth results need correction for multiple comparisons. This is a small effect at one size, not a demonstrated advantage. A confirmation at n=7 (5,040 permutations) with fresh seeds is the next test.
