@@ -65,6 +65,12 @@ def make_backend(args):
 def run(args):
     scenario = make_scenario(args.seed, args.requests)
     backend = make_backend(args)
+    if args.backend == "ibm":
+        # Train each instance's angles before the live loop. Training inside submit() would
+        # block the robots for minutes and make every result miss its deadline.
+        for i, (_, _, inst) in enumerate(scenario):
+            print(f"training angles for request {i} (cached ones are instant)...", flush=True)
+            backend.precompute(inst)
     planner = AsyncPlanner(backend, batch_duration_s=args.batch, queue=Queue.PARALLEL)
     out_dir = ROOT / "results" / f"robot_demo_{args.backend}"
     out_dir.mkdir(parents=True, exist_ok=True)
