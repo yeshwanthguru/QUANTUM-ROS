@@ -37,12 +37,14 @@ def main():
     p.add_argument("--size", type=int, default=6)
     p.add_argument("--instances", type=int, default=100)
     p.add_argument("--seed", type=int, default=SEED)
+    p.add_argument("--depths", type=int, nargs="+", default=list(DEPTHS))
     args = p.parse_args()
     seed = args.seed
+    depths = args.depths
 
     rng = random.Random(seed)
     rows = {"random": [], "greedy": []}
-    for d in DEPTHS:
+    for d in depths:
         rows[f"perm_p{d}"] = []
     for k in range(args.instances):
         inst = random_instance(args.size, rng)
@@ -51,7 +53,7 @@ def main():
         rows["greedy"].append(approximation_ratio(g_cost, opt_cost))
         best, _ = random_feasible_best(inst, shots=SHOTS, seed=seed + k)
         rows["random"].append(approximation_ratio(min(total_cost(inst, best), g_cost), opt_cost))
-        for d in DEPTHS:
+        for d in depths:
             res = solve_perm_qaoa(inst, layers=d, shots=SHOTS, maxiter=MAXITER, seed=seed + k)
             raw = total_cost(inst, res.samples[0])
             rows[f"perm_p{d}"].append(approximation_ratio(min(raw, g_cost), opt_cost))
@@ -59,7 +61,7 @@ def main():
     rand = np.array(rows["random"])
     print(f"size={args.size}, instances={args.instances}, seed={seed}, shots={SHOTS}, maxiter={MAXITER}")
     print(f"{'method':10s} {'mean ratio':>11s} {'diff vs random':>15s} {'95% CI':>22s} {'wilcoxon p':>11s} {'verdict':>10s}")
-    for name in ["random", "greedy"] + [f"perm_p{d}" for d in DEPTHS]:
+    for name in ["random", "greedy"] + [f"perm_p{d}" for d in depths]:
         r = np.array(rows[name])
         diff = r - rand
         lo, hi = bootstrap_ci(diff, seed=seed)

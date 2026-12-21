@@ -17,6 +17,7 @@ gate-level mixer for these swaps still has to be built and costed before any har
 
 import itertools
 import time
+from functools import lru_cache
 from dataclasses import dataclass
 from typing import Optional, Tuple
 
@@ -61,6 +62,12 @@ def swap_mixer(n: int) -> np.ndarray:
     return M
 
 
+@lru_cache(maxsize=None)
+def _mixer_eig(n: int):
+    """Eigendecomposition of the swap mixer. It depends only on n, so it is computed once per size."""
+    return eigh(swap_mixer(n))
+
+
 def _evolve(theta, layers, costs, V, w):
     d = costs.size
     psi = np.full(d, 1.0 / np.sqrt(d), dtype=complex)
@@ -77,7 +84,7 @@ def solve_perm_qaoa(instance: Instance, layers: int = 1, shots: int = 256, maxit
     n = instance.size
     perms, _ = permutation_basis(n)
     costs = np.array([total_cost(instance, p) for p in perms])
-    w, V = eigh(swap_mixer(n))
+    w, V = _mixer_eig(n)
 
     evals = {"n": 0}
 

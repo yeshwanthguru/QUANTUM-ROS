@@ -198,3 +198,15 @@ Reading the table:
 - At n=5 the mixer is no better than random sampling, and depth 1 is slightly worse.
 - At n=6 the gain is small (about 0.01 to 0.02 in approximation ratio) and depends on the seed. Depth 3 passed on both seeds. Depths 1 and 2 passed only on the replication.
 - Three depths were tested, so single depth results need correction for multiple comparisons. This is a small effect at one size, not a demonstrated advantage. A confirmation at n=7 (5,040 permutations) with fresh seeds is the next test.
+
+### Confirmation at 7 robots (depth 3 only, fixed in advance)
+
+`examples/perm_vs_random.py --size 7 --instances 100 --seed 2026 --depths 3` (5,040 permutations, 256 shots, 60 optimiser steps). Depth 3 was the one primary test, chosen because it was the depth that passed at n=6 on both seeds.
+
+| method | mean ratio | diff vs random | 95% CI | Wilcoxon p | verdict |
+|---|---|---|---|---|---|
+| random best-of-256 | 0.883 | — | — | — | — |
+| greedy | 0.823 | −0.060 | [−0.075, −0.046] | 5e-11 | loses |
+| perm p=3 | 0.897 | +0.014 | [+0.002, +0.027] | 0.049 | beats |
+
+The n=7 result is just above the decision threshold. Across the depth 3 runs, the gain over random is +0.020 (n=6, seed 2026), +0.022 (n=6, seed 7) and +0.014 (n=7). At n=5 depth 3 showed no difference. This is a consistent small effect at 6 and 7 robots, not a large one. Its size on hardware is untested.
