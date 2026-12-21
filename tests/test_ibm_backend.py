@@ -39,12 +39,13 @@ class _AerSamplerAdapter:
         return _AerJobAdapter(self._sampler.run(pubs, shots=shots))
 
 
-def test_submit_and_poll_return_valid_assignments():
+def test_submit_and_poll_return_valid_assignments(tmp_path):
     from qiskit_ibm_runtime.fake_provider import FakeAlmadenV2
     from quantum_ros.backends.ibm_runtime import IBMRuntimeBackend
 
     inst = Instance(((2.0, 5.0, 7.0), (4.0, 1.0, 6.0), (3.0, 8.0, 2.5)))
-    backend = IBMRuntimeBackend(device=FakeAlmadenV2(), sampler=_AerSamplerAdapter(), shots=256, reps=1)
+    backend = IBMRuntimeBackend(device=FakeAlmadenV2(), sampler=_AerSamplerAdapter(), shots=256, reps=1,
+                                 ledger_path=str(tmp_path / "budget.json"))
     backend._param_cache[inst.costs] = (0.4, 0.3)  # angles fixed; no noisy training in the test
 
     backend.submit("job-1", inst, now=0.0)
@@ -56,7 +57,7 @@ def test_submit_and_poll_return_valid_assignments():
     assert results[0].samples  # at least one valid assignment was measured
 
 
-def test_poll_skips_unfinished_jobs():
+def test_poll_skips_unfinished_jobs(tmp_path):
     from qiskit_ibm_runtime.fake_provider import FakeAlmadenV2
     from quantum_ros.backends.ibm_runtime import IBMRuntimeBackend
 
@@ -69,7 +70,40 @@ def test_poll_skips_unfinished_jobs():
             return _Pending(_AerSamplerAdapter().run(pubs, shots)._job)
 
     inst = Instance(((2.0, 5.0), (4.0, 1.0)))
-    backend = IBMRuntimeBackend(device=FakeAlmadenV2(), sampler=_PendingSampler(), shots=64, reps=1)
+    backend = IBMRuntimeBackend(device=FakeAlmadenV2(), sampler=_PendingSampler(), shots=64, reps=1,
+                                 ledger_path=str(tmp_path / "budget.json"))
     backend._param_cache[inst.costs] = (0.2, 0.1)
     backend.submit("job-2", inst, now=0.0)
     assert backend.poll(now=0.5) == []
+
+
+def test_submit_refuses_when_budget_is_spent(tmp_path):
+    from qiskit_ibm_runtime.fake_provider import FakeAlmadenV2
+    from quantum_ros.backends.budget import BudgetExhausted
+    from quantum_ros.backends.ibm_runtime import IBMRuntimeBackend
+
+    inst = Instance(((2.0, 5.0), (4.0, 1.0)))
+    backend = IBMRuntimeBackend(device=FakeAlmadenV2(), sampler=_AerSamplerAdapter(), shots=64, reps=1,
+                                budget_s=15.0, job_estimate_s=10.0, ledger_path=str(tmp_path / "budget.json"))
+    backend._param_cache[inst.costs] = (0.2, 0.1)
+    backend.submit("job-a", inst, now=0.0)  # reserves 10 s of 15 s
+    with pytest.raises(BudgetExhausted):
+        backend.submit("job-b", inst, now=0.1)  # 10 s more would exceed 15 s
+
+
+def test_failed_submit_releases_its_reservation(tmp_path):
+    from qiskit_ibm_runtime.fake_provider import FakeAlmadenV2
+    from quantum_ros.backends.ibm_runtime import IBMRuntimeBackend
+
+    class _Broken:
+        def run(self, pubs, shots):
+            raise RuntimeError("device unavailable")
+
+    inst = Instance(((2.0, 5.0), (4.0, 1.0)))
+    backend = IBMRuntimeBackend(device=FakeAlmadenV2(), sampler=_Broken(), shots=64, reps=1,
+                                ledger_path=str(tmp_path / "budget.json"))
+    backend._param_cache[inst.costs] = (0.2, 0.1)
+    with pytest.raises(RuntimeError):
+        backend.submit("job-x", inst, now=0.0)
+    assert backend.remaining_budget_s() == backend.budget_s
+    assert backend.ledger.pending_jobs() == []

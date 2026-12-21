@@ -13,18 +13,38 @@ this backend refuses submissions once the caller's budget is spent.
 from typing import Dict, List
 
 from quantum_ros.backends.base import Result
+from quantum_ros.backends.budget import DEFAULT_LEDGER, BudgetLedger
 from quantum_ros.problem import Instance, total_cost
 from quantum_ros.qaoa import solve_qaoa
 from quantum_ros.qubo import bits_from_bitstring, build_qubo, decode, to_ising
+
+# One 512-shot job on ibm_fez took 3.0 s of QPU time in the first hardware run. Reserve more
+# than that per job, so a job still in flight is not under-counted against the budget.
+DEFAULT_JOB_ESTIMATE_S = 10.0
+
+
+def _actual_usage_s(job):
+    """QPU seconds a finished job used, or None if the job does not report it."""
+    usage = getattr(job, "usage", None)
+    if callable(usage):
+        try:
+            value = usage()
+            if value:
+                return float(value)
+        except Exception:
+            pass
+    return None
 
 
 class IBMRuntimeBackend:
     """Submit QAOA sampling jobs to an IBM device, and poll them without blocking."""
 
     def __init__(self, backend_name: str = "", service=None, budget_s: float = 600.0, shots: int = 1024,
-                 reps: int = 1, device=None, sampler=None):
+                 reps: int = 1, device=None, sampler=None, ledger_path: str = DEFAULT_LEDGER,
+                 job_estimate_s: float = DEFAULT_JOB_ESTIMATE_S):
         """`device` and `sampler` are injected in tests, where no account or QPU is available.
-        Without them, the device comes from QiskitRuntimeService and jobs use SamplerV2 in job mode."""
+        Without them, the device comes from QiskitRuntimeService and jobs use SamplerV2 in job mode.
+        The budget is kept in `ledger_path`, so it survives restarts."""
         from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2
 
         if device is None:
@@ -34,14 +54,15 @@ class IBMRuntimeBackend:
         self._sampler = sampler
         self.sampler_cls = SamplerV2
         self.budget_s = budget_s
-        self.used_s = 0.0
+        self.ledger = BudgetLedger(ledger_path, budget_s=budget_s)
+        self.job_estimate_s = job_estimate_s
         self.shots = shots
         self.reps = reps
         self._jobs: Dict[str, dict] = {}
         self._param_cache: Dict[tuple, tuple] = {}
 
     def remaining_budget_s(self) -> float:
-        return self.budget_s - self.used_s
+        return self.ledger.remaining_s()
 
     def precompute(self, instance: Instance) -> tuple:
         """Optimise QAOA angles on the noisy simulator. Slow (minutes); call offline, not in the loop."""
@@ -67,7 +88,13 @@ class IBMRuntimeBackend:
         isa = pm.run(measured)
         bound = isa.assign_parameters(dict(zip(ansatz.parameters, trained_params)))
         sampler = self._sampler if self._sampler is not None else self.sampler_cls(mode=self.device)
-        job = sampler.run([bound], shots=self.shots)
+        # Reserve before the job leaves this process. BudgetExhausted stops the submission here.
+        self.ledger.reserve(job_id, self.job_estimate_s)
+        try:
+            job = sampler.run([bound], shots=self.shots)
+        except Exception:
+            self.ledger.settle(job_id, 0.0)  # nothing ran, so nothing is charged
+            raise
         self._jobs[job_id] = {"job": job, "instance": instance, "qubo": qubo, "submitted_at": now}
 
     def poll(self, now: float) -> List[Result]:
@@ -79,6 +106,9 @@ class IBMRuntimeBackend:
                 continue
             del self._jobs[job_id]
             if job.status() != "DONE":
+                # Failed or cancelled jobs may still have used QPU time: charge what is reported,
+                # otherwise keep the reserved estimate.
+                self.ledger.settle(job_id, _actual_usage_s(job))
                 continue
             pub = job.result()[0]
             counts = pub.data.meas.get_counts()
@@ -90,7 +120,6 @@ class IBMRuntimeBackend:
                 if a is not None:
                     samples.extend([a] * c)
             samples.sort(key=lambda a: total_cost(entry["instance"], a))
-            usage = job.usage() if hasattr(job, "usage") else 0.0
-            self.used_s += float(usage or 0.0)
+            self.ledger.settle(job_id, _actual_usage_s(job))
             out.append(Result(job_id=job_id, samples=tuple(samples), finished_at=now))
         return out

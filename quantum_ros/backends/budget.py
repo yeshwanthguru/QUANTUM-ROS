@@ -1,0 +1,78 @@
+"""Persistent QPU budget for the IBM Open Plan (10 minutes per rolling 28 days).
+
+Each submitted job reserves an estimate before it runs, so jobs still in flight count against
+the budget. When a job finishes, its reservation is replaced by the measured usage. Reservations
+and settled charges are written to a JSON file, so a restarted node cannot reset the count.
+A reservation whose job never settled (for example, the node was killed) stays counted.
+"""
+
+import json
+import os
+import time
+from typing import Dict, List, Optional
+
+WINDOW_S = 28 * 24 * 3600.0
+DEFAULT_LEDGER = os.path.join(os.path.expanduser("~"), ".quantum_ros", "ibm_budget.json")
+
+
+class BudgetExhausted(RuntimeError):
+    """Raised when a submission would exceed the rolling QPU budget."""
+
+
+class BudgetLedger:
+    def __init__(self, path: str = DEFAULT_LEDGER, budget_s: float = 600.0, clock=time.time):
+        self.path = path
+        self.budget_s = budget_s
+        self._clock = clock
+        self._charges: List[List[float]] = []  # [timestamp, seconds] of settled jobs
+        self._pending: Dict[str, List[float]] = {}  # job_id -> [timestamp, reserved seconds]
+        self._load()
+
+    # ---- persistence -------------------------------------------------------------------
+    def _load(self) -> None:
+        if not os.path.exists(self.path):
+            return
+        with open(self.path) as f:
+            data = json.load(f)
+        self._charges = [list(c) for c in data.get("charges", [])]
+        self._pending = {k: list(v) for k, v in data.get("pending", {}).items()}
+
+    def _save(self) -> None:
+        os.makedirs(os.path.dirname(self.path) or ".", exist_ok=True)
+        tmp = self.path + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump({"charges": self._charges, "pending": self._pending}, f, indent=2)
+        os.replace(tmp, self.path)  # atomic on the same filesystem
+
+    # ---- accounting --------------------------------------------------------------------
+    def _prune(self) -> None:
+        cutoff = self._clock() - WINDOW_S
+        self._charges = [c for c in self._charges if c[0] >= cutoff]
+
+    def used_s(self) -> float:
+        self._prune()
+        return sum(c[1] for c in self._charges) + sum(p[1] for p in self._pending.values())
+
+    def remaining_s(self) -> float:
+        return self.budget_s - self.used_s()
+
+    def reserve(self, job_id: str, estimate_s: float) -> None:
+        if self.remaining_s() < estimate_s:
+            raise BudgetExhausted(
+                f"QPU budget too low for another job: {self.remaining_s():.1f}s left, "
+                f"job estimate {estimate_s:.1f}s"
+            )
+        self._pending[job_id] = [self._clock(), float(estimate_s)]
+        self._save()
+
+    def settle(self, job_id: str, actual_s: Optional[float]) -> None:
+        """Replace a reservation with the measured usage. None keeps the reserved estimate."""
+        entry = self._pending.pop(job_id, None)
+        if entry is None:
+            return
+        seconds = entry[1] if actual_s is None else float(actual_s)
+        self._charges.append([entry[0], seconds])
+        self._save()
+
+    def pending_jobs(self) -> List[str]:
+        return list(self._pending)
