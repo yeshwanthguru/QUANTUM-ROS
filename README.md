@@ -210,3 +210,12 @@ Reading the table:
 | perm p=3 | 0.897 | +0.014 | [+0.002, +0.027] | 0.049 | beats |
 
 The n=7 result is just above the decision threshold. Across the depth 3 runs, the gain over random is +0.020 (n=6, seed 2026), +0.022 (n=6, seed 7) and +0.014 (n=7). At n=5 depth 3 showed no difference. This is a consistent small effect at 6 and 7 robots, not a large one. Its size on hardware is untested.
+
+## First run on IBM hardware (smoke test)
+
+`examples/ibm_smoke.py`, device `ibm_fez`, 3 robots, 512 shots, fixed angles (0.4, 0.3), no optimisation.
+- Valid assignments: 23 of 512 shots (4.5%). Every returned plan was a valid assignment.
+- Best measured plan (0, 1, 2) has cost 5.5, which is the optimum for that instance.
+- QPU time used: 3.0 s of the 10-minute Open Plan budget.
+
+This confirms the cloud path works end to end. It is not a performance result. The fixed angles were not trained, and the valid fraction is far below the simulated 37% with optimised angles, so noise and the untrained angles both matter. The next run should use angles trained on the noisy simulator.
