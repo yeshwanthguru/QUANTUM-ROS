@@ -178,3 +178,8 @@ Four robots, 30 instances (uniform 1/24 for a unique optimum, mean 0.042):
 | XY QAOA p=2 | 0.009 | 0.21 | p = 4e-6 | 0.14 |
 
 At four robots the XY mixer is even further below uniform. The permutation mixer gives 0.11 to 0.12 (about 2.7 times uniform) at the same size.
+
+## Tests and timing without hardware
+
+- `tests/test_ibm_backend.py` runs the IBM backend's submit and poll path on a 20-qubit fake device with an ideal Aer sampler. It uses no token and no QPU, so it checks the code path, not hardware behaviour.
+- `examples/tick_timing.py` measures the planner's own CPU time per control cycle: at most about 0.3 ms at the 99th percentile for 3 to 8 robots, against a 50 ms budget at 20 Hz. This excludes ROS executor overhead, which is not measured here.

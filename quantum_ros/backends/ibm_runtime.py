@@ -21,12 +21,17 @@ from quantum_ros.qubo import bits_from_bitstring, build_qubo, decode, to_ising
 class IBMRuntimeBackend:
     """Submit QAOA sampling jobs to an IBM device, and poll them without blocking."""
 
-    def __init__(self, backend_name: str, service=None, budget_s: float = 600.0, shots: int = 1024,
-                 reps: int = 1):
+    def __init__(self, backend_name: str = "", service=None, budget_s: float = 600.0, shots: int = 1024,
+                 reps: int = 1, device=None, sampler=None):
+        """`device` and `sampler` are injected in tests, where no account or QPU is available.
+        Without them, the device comes from QiskitRuntimeService and jobs use SamplerV2 in job mode."""
         from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2
 
-        self.service = service or QiskitRuntimeService()
-        self.device = self.service.backend(backend_name)
+        if device is None:
+            self.service = service or QiskitRuntimeService()
+            device = self.service.backend(backend_name)
+        self.device = device
+        self._sampler = sampler
         self.sampler_cls = SamplerV2
         self.budget_s = budget_s
         self.used_s = 0.0
@@ -61,7 +66,7 @@ class IBMRuntimeBackend:
         pm = generate_preset_pass_manager(backend=self.device, optimization_level=1)
         isa = pm.run(measured)
         bound = isa.assign_parameters(dict(zip(ansatz.parameters, trained_params)))
-        sampler = self.sampler_cls(mode=self.device)
+        sampler = self._sampler if self._sampler is not None else self.sampler_cls(mode=self.device)
         job = sampler.run([bound], shots=self.shots)
         self._jobs[job_id] = {"job": job, "instance": instance, "qubo": qubo, "submitted_at": now}
 

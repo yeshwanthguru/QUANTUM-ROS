@@ -1,0 +1,75 @@
+"""Exercises the IBM backend's submit/poll path with a 20-qubit fake device and an ideal Aer sampler.
+
+No account, token or QPU is used. The angles are injected into the parameter cache, so the
+noisy training step (slow) is skipped. This tests the code path, not the hardware.
+"""
+
+import numpy as np
+import pytest
+
+from quantum_ros.problem import Instance, is_valid
+
+pytest.importorskip("qiskit_ibm_runtime")
+pytest.importorskip("qiskit_aer")
+
+
+class _AerJobAdapter:
+    """Gives an Aer job the status()/result()/usage() interface that IBMRuntimeBackend polls."""
+
+    def __init__(self, job):
+        self._job = job
+
+    def status(self):
+        return "DONE"
+
+    def result(self):
+        return self._job.result()
+
+    def usage(self):
+        return 0.0
+
+
+class _AerSamplerAdapter:
+    def __init__(self):
+        from qiskit_aer.primitives import SamplerV2
+
+        self._sampler = SamplerV2()
+
+    def run(self, pubs, shots):
+        return _AerJobAdapter(self._sampler.run(pubs, shots=shots))
+
+
+def test_submit_and_poll_return_valid_assignments():
+    from qiskit_ibm_runtime.fake_provider import FakeAlmadenV2
+    from quantum_ros.backends.ibm_runtime import IBMRuntimeBackend
+
+    inst = Instance(((2.0, 5.0, 7.0), (4.0, 1.0, 6.0), (3.0, 8.0, 2.5)))
+    backend = IBMRuntimeBackend(device=FakeAlmadenV2(), sampler=_AerSamplerAdapter(), shots=256, reps=1)
+    backend._param_cache[inst.costs] = (0.4, 0.3)  # angles fixed; no noisy training in the test
+
+    backend.submit("job-1", inst, now=0.0)
+    results = backend.poll(now=1.0)
+
+    assert [r.job_id for r in results] == ["job-1"]
+    assert backend.remaining_budget_s() <= backend.budget_s
+    assert all(is_valid(inst, a) for a in results[0].samples)
+    assert results[0].samples  # at least one valid assignment was measured
+
+
+def test_poll_skips_unfinished_jobs():
+    from qiskit_ibm_runtime.fake_provider import FakeAlmadenV2
+    from quantum_ros.backends.ibm_runtime import IBMRuntimeBackend
+
+    class _Pending(_AerJobAdapter):
+        def status(self):
+            return "RUNNING"
+
+    class _PendingSampler:
+        def run(self, pubs, shots):
+            return _Pending(_AerSamplerAdapter().run(pubs, shots)._job)
+
+    inst = Instance(((2.0, 5.0), (4.0, 1.0)))
+    backend = IBMRuntimeBackend(device=FakeAlmadenV2(), sampler=_PendingSampler(), shots=64, reps=1)
+    backend._param_cache[inst.costs] = (0.2, 0.1)
+    backend.submit("job-2", inst, now=0.0)
+    assert backend.poll(now=0.5) == []
