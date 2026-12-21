@@ -15,6 +15,7 @@ from typing import Dict, List
 from quantum_ros.backends.base import Result
 import json
 import os
+import uuid
 
 from quantum_ros.backends.budget import DEFAULT_LEDGER, BudgetLedger
 from quantum_ros.problem import Instance, total_cost
@@ -85,7 +86,7 @@ class IBMRuntimeBackend:
         """Settle reservations whose IBM job has finished. Jobs still running stay reserved."""
         settled = []
         for job_id, ibm_job_id in self.ledger.pending_ibm_ids().items():
-            if not ibm_job_id or job_id in self._jobs:
+            if not ibm_job_id or job_id in {e["ledger_key"] for e in self._jobs.values()}:
                 continue
             try:
                 job = self.service.job(ibm_job_id)
@@ -146,16 +147,19 @@ class IBMRuntimeBackend:
         bound = isa.assign_parameters(dict(zip(ansatz.parameters, trained_params)))
         sampler = self._sampler if self._sampler is not None else self.sampler_cls(mode=self.device)
         # Reserve before the job leaves this process. BudgetExhausted stops the submission here.
-        self.ledger.reserve(job_id, self.job_estimate_s)
+        # The ledger key is unique across runs: planner job IDs restart at job-1 on every start.
+        ledger_key = uuid.uuid4().hex
+        self.ledger.reserve(ledger_key, self.job_estimate_s)
         try:
             job = sampler.run([bound], shots=self.shots)
         except Exception:
-            self.ledger.settle(job_id, 0.0)  # nothing ran, so nothing is charged
+            self.ledger.settle(ledger_key, 0.0)  # nothing ran, so nothing is charged
             raise
         ibm_job_id = job.job_id() if hasattr(job, "job_id") else None
         if ibm_job_id:
-            self.ledger.attach_ibm_id(job_id, str(ibm_job_id))
-        self._jobs[job_id] = {"job": job, "instance": instance, "qubo": qubo, "submitted_at": now}
+            self.ledger.attach_ibm_id(ledger_key, str(ibm_job_id))
+        self._jobs[job_id] = {"job": job, "instance": instance, "qubo": qubo, "submitted_at": now,
+                              "ledger_key": ledger_key}
 
     def poll(self, now: float) -> List[Result]:
         out = []
@@ -172,7 +176,7 @@ class IBMRuntimeBackend:
             if job.status() != "DONE":
                 # Failed or cancelled jobs may still have used QPU time: charge what is reported,
                 # otherwise keep the reserved estimate.
-                self.ledger.settle(job_id, _actual_usage_s(job))
+                self.ledger.settle(entry["ledger_key"], _actual_usage_s(job))
                 continue
             pub = job.result()[0]
             counts = pub.data.meas.get_counts()
@@ -184,6 +188,6 @@ class IBMRuntimeBackend:
                 if a is not None:
                     samples.extend([a] * c)
             samples.sort(key=lambda a: total_cost(entry["instance"], a))
-            self.ledger.settle(job_id, _actual_usage_s(job))
+            self.ledger.settle(entry["ledger_key"], _actual_usage_s(job))
             out.append(Result(job_id=job_id, samples=tuple(samples), finished_at=now))
         return out

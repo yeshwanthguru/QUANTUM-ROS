@@ -196,3 +196,20 @@ def test_angles_are_cached_on_disk_across_restarts(tmp_path, monkeypatch):
                                angle_cache_path=cache)
     assert second.precompute(inst) == (0.7, 0.2)
     assert len(calls) == 1  # the restart reused the saved angles
+
+
+def test_job_names_from_a_new_run_do_not_overwrite_pending_charges(tmp_path):
+    from qiskit_ibm_runtime.fake_provider import FakeAlmadenV2
+    from quantum_ros.backends.ibm_runtime import IBMRuntimeBackend
+
+    inst = Instance(((2.0, 5.0), (4.0, 1.0)))
+    ledger = str(tmp_path / "budget.json")
+    first = IBMRuntimeBackend(device=FakeAlmadenV2(), sampler=_AerSamplerAdapter(), shots=64,
+                              reps=1, ledger_path=ledger)
+    first._param_cache[first._angle_key(inst, 1)] = (0.2, 0.1)
+    first.submit("job-1", inst, now=0.0)  # left in flight, as after a restart
+    second = IBMRuntimeBackend(device=FakeAlmadenV2(), sampler=_AerSamplerAdapter(), shots=64,
+                               reps=1, ledger_path=ledger)
+    second._param_cache[second._angle_key(inst, 1)] = (0.2, 0.1)
+    second.submit("job-1", inst, now=0.0)  # a new run reuses the name job-1
+    assert len(second.ledger.pending_jobs()) == 2  # neither reservation was overwritten
