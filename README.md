@@ -155,3 +155,17 @@ Reading the table:
 - The single-shot probability of the optimum is 2 to 4 times the uniform value at n=5 and n=6 at depth 1. Depth 2 and 3 do not raise it further.
 - At n=6, no quantum variant beats the random control on the ratio (0.957 to 0.966 against 0.966). Greedy is also close.
 - Conclusion for now: the feasibility-preserving mixer does concentrate probability on good plans, but that has not yet translated into a better final plan than sampling. The earlier XY-mixer tables were not run against this random control, so their "optimal" rates should be read with the same caution.
+
+## Single-shot check for the XY mixer (correction to the XY tables)
+
+The XY tables above report "optimal" as the best of 256 shots. At n=3 and n=4, uniform random sampling already reaches the optimum that often, so those rates say little about the mixer. `examples/xy_popt.py` measures the exact single-shot probability of an optimal assignment instead.
+
+Three robots, 30 instances, same instances as the XY benchmark:
+
+| method | single-shot p_opt | ratio to uniform | paired test vs uniform | valid mass |
+|---|---|---|---|---|
+| uniform random (1/6 for a unique optimum) | 0.167 | 1.00 | — | 1.00 |
+| XY QAOA p=1 | 0.080 | 0.48 | p = 2e-5 | 0.37 |
+| XY QAOA p=2 | 0.078 | 0.47 | p = 2e-4 | 0.41 |
+
+At n=3 the XY mixer puts less probability on the optimum than uniform sampling does, because most of its mass falls on assignments that break the column constraint. The permutation mixer at the same size gives 0.41 to 0.58 (about 2.5 to 3.5 times uniform). Four-robot results: `results/xy_popt_n4/` (pending when this section was written).
