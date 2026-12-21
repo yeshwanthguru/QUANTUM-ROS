@@ -85,3 +85,23 @@ def test_slow_backend_never_applies_a_late_plan():
     backend = SimulatedBackend(latency_s=5.0, shots=128, seed=3)
     for _, plan, inst in _run(backend, instances):
         assert plan.source == "greedy"
+
+
+def test_late_results_still_teach_the_planner_the_latency():
+    # A backend slower than the 1 s cold-start deadline: every result is late, but each one
+    # must still be measured, or the planner never learns the latency and never recovers.
+    from quantum_ros.planner import Plan  # noqa: F401  (import check)
+
+    instances = list(_scenario_instances(seed=4, count=3))
+    backend = SimulatedBackend(latency_s=5.0, shots=64, seed=4)
+    planner = AsyncPlanner(backend, batch_duration_s=BATCH_S, queue=Queue.PARALLEL)
+    t = 0.0
+    for k, inst in enumerate(instances):
+        planner.request(inst, now=t)
+        for _ in range(int(REQUESTS_EVERY_S / TICK_S)):
+            t += TICK_S
+            planner.tick(now=t)
+    t += 6.0  # let the last job finish
+    planner.tick(now=t)
+    assert len(planner.monitor.samples) >= 2
+    assert all(abs(x - 5.0) < 0.3 for x in planner.monitor.samples)

@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 from statistics import median
-from typing import Deque, List, Optional
+from typing import Deque, Dict, List, Optional
 from collections import deque
 import itertools
 
@@ -75,6 +75,9 @@ class AsyncPlanner:
         self.decision: Optional[Decision] = None
         self.stall_s: float = 0.0  # total time robots waited on blocking calls
         self._pending: Optional[_Pending] = None
+        # Submit time of every job, including ones whose deadline has passed. A late result
+        # still measures the backend's latency, so the planner can learn how slow it is.
+        self._submitted: Dict[str, float] = {}
         self.late_results: List[str] = []  # job ids that arrived after their deadline
 
     def request(self, instance: Instance, now: float) -> Plan:
@@ -94,6 +97,7 @@ class AsyncPlanner:
 
         job_id = f"job-{next(self._job_ids)}"
         self.backend.submit(job_id, instance, now)
+        self._submitted[job_id] = now
         if self.decision.mode is Mode.BLOCKING:
             # The robots wait for the result, so the stall is the expected round trip.
             self.stall_s += latency or 0.0
@@ -108,22 +112,23 @@ class AsyncPlanner:
             return self.current  # type: ignore[return-value]
 
         for result in self.backend.poll(now):
-            if result.job_id != self._pending.job_id:
-                continue
+            submitted_at = self._submitted.pop(result.job_id, None)
+            if submitted_at is not None:
+                self.monitor.observe(result.finished_at - submitted_at)
+            if self._pending is None or result.job_id != self._pending.job_id:
+                continue  # superseded or already late: measured above, not applied
             pending = self._pending
             self._pending = None
-            self.monitor.observe(result.finished_at - pending.submitted_at)
 
             if now > pending.deadline:
                 self.late_results.append(result.job_id)
-                break
+                continue
 
             best = result.samples[0] if result.samples else None
             if best is not None and is_valid(pending.instance, best):
                 cost = total_cost(pending.instance, best)
                 if cost < pending.fallback_cost:
                     self.current = Plan(best, "quantum", cost, now)
-            break
 
         if self._pending is not None and now > self._pending.deadline:
             self.late_results.append(self._pending.job_id)
