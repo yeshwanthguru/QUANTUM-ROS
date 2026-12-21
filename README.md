@@ -165,7 +165,16 @@ Three robots, 30 instances, same instances as the XY benchmark:
 | method | single-shot p_opt | ratio to uniform | paired test vs uniform | valid mass |
 |---|---|---|---|---|
 | uniform random (1/6 for a unique optimum) | 0.167 | 1.00 | — | 1.00 |
-| XY QAOA p=1 | 0.080 | 0.48 | p = 2e-5 | 0.37 |
-| XY QAOA p=2 | 0.078 | 0.47 | p = 2e-4 | 0.41 |
+| XY QAOA p=1 | 0.075 | 0.45 | p = 1e-5 | 0.37 |
+| XY QAOA p=2 | 0.089 | 0.53 | p = 3e-3 | 0.41 |
 
-At n=3 the XY mixer puts less probability on the optimum than uniform sampling does, because most of its mass falls on assignments that break the column constraint. The permutation mixer at the same size gives 0.41 to 0.58 (about 2.5 to 3.5 times uniform). Four-robot results: `results/xy_popt_n4/` (pending when this section was written).
+At n=3 the XY mixer puts less probability on the optimum than uniform sampling does, because most of its mass falls on assignments that break the column constraint. The permutation mixer at the same size gives 0.41 to 0.58 (about 2.5 to 3.5 times uniform). A rerun on a different machine gave slightly different n=3 values (p=1 0.080, p=2 0.078 at 0.48 and 0.47 times uniform); the conclusion is the same. The earlier run is not kept.
+
+Four robots, 30 instances (uniform 1/24 for a unique optimum, mean 0.042):
+
+| method | single-shot p_opt | ratio to uniform | paired test vs uniform | valid mass |
+|---|---|---|---|---|
+| XY QAOA p=1 | 0.011 | 0.26 | p = 4e-6 | 0.14 |
+| XY QAOA p=2 | 0.009 | 0.21 | p = 4e-6 | 0.14 |
+
+At four robots the XY mixer is even further below uniform. The permutation mixer gives 0.11 to 0.12 (about 2.7 times uniform) at the same size.

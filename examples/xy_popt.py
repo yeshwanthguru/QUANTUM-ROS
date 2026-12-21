@@ -44,7 +44,7 @@ def xy_popt(instance, reps, seed, maxiter):
     res = solve_xy_qaoa(instance, reps=reps, shots=256, maxiter=maxiter, seed=seed)
     qc, _, gammas, betas = build_xy_ansatz(instance, reps)
     mapping = dict(zip(gammas + betas, res.params))
-    probs = Statevector(qc.assign_parameters(mapping)).probabilities_dict()
+    probs = Statevector(qc.assign_parameters(mapping).decompose(reps=3)).probabilities_dict()
     best = min(total_cost(instance, p) for p in _all_perms(n))
     p_opt, p_valid = 0.0, 0.0
     for bitstring, p in probs.items():
