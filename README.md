@@ -136,3 +136,22 @@ Here L is the round-trip latency of the QPU service and T is the duration of one
 - Open Plan gives 10 minutes of QPU time per rolling 28-day window. The backend tracks usage against a budget you set.
 - Job mode only. Sessions are not available on Open Plan.
 - Angles are optimised on the noise-calibrated simulator first (paper's "train ideal, execute noisy"), then the job runs on the device once. `precompute()` is slow, so call it offline.
+
+## Permutation-subspace QAOA (row and column feasible)
+
+`quantum_ros/qaoa_perm.py` keeps the state on the n! valid assignments. The mixer swaps the waypoints of two robots, which maps valid assignments to valid ones, so both constraints hold exactly. This is a classical simulation of the valid subspace, not a gate-level circuit.
+
+Benchmark: 30 instances per size, same seed and generator as the XY benchmark. Controls: `random_best` is the best of 256 uniformly random permutations, with no quantum part. `p_opt` is the exact single-shot probability of an optimal permutation.
+
+| robots | greedy | random_best | perm p=1 | perm p=2 | perm p=3 | p_opt uniform | p_opt perm p=1 / p=2 / p=3 |
+|---|---|---|---|---|---|---|---|
+| 3 | 0.920 | 1.000 | 1.000 | 1.000 | 1.000 | 0.167 | 0.408 / 0.530 / 0.581 |
+| 4 | 0.854 | 1.000 | 1.000 | 1.000 | 1.000 | 0.042 | 0.114 / 0.123 / 0.119 |
+| 5 | 0.861 | 1.000 | 0.988 | 0.997 | 0.995 | 0.008 | 0.021 / 0.019 / 0.023 |
+| 6 | 0.859 | 0.966 | 0.966 | 0.959 | 0.962 | 0.001 | 0.006 / 0.002 / 0.003 |
+
+Reading the table:
+- Best-of-256 saturates at n=3 and n=4 even for uniform random sampling. Those sizes don't test the method.
+- The single-shot probability of the optimum is 2 to 4 times the uniform value at n=5 and n=6 at depth 1. Depth 2 and 3 do not raise it further.
+- At n=6, no quantum variant beats the random control on the ratio (0.957 to 0.966 against 0.966). Greedy is also close.
+- Conclusion for now: the feasibility-preserving mixer does concentrate probability on good plans, but that has not yet translated into a better final plan than sampling. The earlier XY-mixer tables were not run against this random control, so their "optimal" rates should be read with the same caution.
