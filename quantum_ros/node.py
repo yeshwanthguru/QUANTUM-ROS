@@ -18,6 +18,12 @@ Parameters:
   queue             parallel | serial
   sim_latency_s     simulated round-trip latency for the local backends
   ibm_backend_name  IBM device name, used only when backend is ibm
+  ibm_shots         shots per IBM job (default 512, as in examples/robot_demo.py)
+  ibm_reps          QAOA repetitions (default 1); must match the angles already cached
+
+Before starting the node with backend ibm, warm the angle cache for the scenario:
+  python3 examples/ros_bridge_check.py --warm-cache
+Otherwise the first request trains angles inside the timer callback, which stalls the node.
 """
 
 from quantum_ros.backends.simulator import SimulatedBackend
@@ -33,7 +39,8 @@ def _instance_from_flat(data, n):
     return Instance(tuple(tuple(float(data[r * n + w]) for w in range(n)) for r in range(n)))
 
 
-def make_backend(name: str, latency_s: float, queue: str, ibm_backend_name: str = ""):
+def make_backend(name: str, latency_s: float, queue: str, ibm_backend_name: str = "",
+                 ibm_shots: int = 512, ibm_reps: int = 1):
     if name == "simulated":
         return SimulatedBackend(latency_s=latency_s, queue=queue)
     if name == "qaoa":
@@ -43,7 +50,7 @@ def make_backend(name: str, latency_s: float, queue: str, ibm_backend_name: str 
     if name == "ibm":
         from quantum_ros.backends.ibm_runtime import IBMRuntimeBackend
 
-        return IBMRuntimeBackend(backend_name=ibm_backend_name)
+        return IBMRuntimeBackend(backend_name=ibm_backend_name, shots=ibm_shots, reps=ibm_reps)
     raise ValueError(f"unknown backend {name!r}")
 
 
@@ -60,12 +67,16 @@ def main(args=None):
             self.declare_parameter("queue", "parallel")
             self.declare_parameter("sim_latency_s", 0.5)
             self.declare_parameter("ibm_backend_name", "")
+            self.declare_parameter("ibm_shots", 512)
+            self.declare_parameter("ibm_reps", 1)
             queue = Queue(self.get_parameter("queue").value)
             backend = make_backend(
                 self.get_parameter("backend").value,
                 self.get_parameter("sim_latency_s").value,
                 queue.value,
                 self.get_parameter("ibm_backend_name").value,
+                ibm_shots=self.get_parameter("ibm_shots").value,
+                ibm_reps=self.get_parameter("ibm_reps").value,
             )
             self.planner = AsyncPlanner(backend, batch_duration_s=self.get_parameter("batch_duration_s").value,
                                         queue=queue)
