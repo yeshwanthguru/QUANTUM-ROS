@@ -1,8 +1,12 @@
 """ROS 2 wrapper around AsyncPlanner.
 
-NOT TESTED: this workspace has no ROS 2 install, so the node has never been run. The
-planning logic lives in planner.py, qaoa.py and the backends, and pytest covers that.
-This file only wires it to topics and parameters. Verify on ROS 2 Jazzy before use.
+Tested on ROS 2 Lyrical (Ubuntu 26.04, WSL2): the simulated backend returns the optimal plan
+for a 3-robot cost matrix, and the ibm backend has run one request on ibm_fez. The planning
+logic lives in planner.py, qaoa.py and the backends, and pytest covers that. This file only
+wires it to topics and parameters.
+
+Install note: the package needs a setup.cfg that sends console scripts to lib/quantum_ros,
+otherwise `ros2 run` cannot find quantum_planner.
 
 Topics (placeholder types, to be replaced by a custom message package):
   subscribe  ~/waypoint_request  std_msgs/Float64MultiArray  flattened n x n cost matrix
