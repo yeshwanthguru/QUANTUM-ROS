@@ -24,7 +24,17 @@ DEFAULT_JOB_ESTIMATE_S = 10.0
 
 
 def _actual_usage_s(job):
-    """QPU seconds a finished job used, or None if the job does not report it."""
+    """QPU seconds a finished job used, or None if IBM does not report it.
+
+    IBM reports usage in the job's metrics (`usage.qpu_charge_time_seconds`), which is what the
+    first hardware run returned. Falls back to a `usage()` method if a version provides one."""
+    try:
+        metrics = job.metrics()
+        seconds = (metrics or {}).get("usage", {}).get("qpu_charge_time_seconds")
+        if seconds is not None:
+            return float(seconds)
+    except Exception:
+        pass
     usage = getattr(job, "usage", None)
     if callable(usage):
         try:
@@ -47,6 +57,7 @@ class IBMRuntimeBackend:
         The budget is kept in `ledger_path`, so it survives restarts."""
         from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2
 
+        self.service = service
         if device is None:
             self.service = service or QiskitRuntimeService()
             device = self.service.backend(backend_name)
@@ -60,6 +71,25 @@ class IBMRuntimeBackend:
         self.reps = reps
         self._jobs: Dict[str, dict] = {}
         self._param_cache: Dict[tuple, tuple] = {}
+        # Settle reservations left by earlier runs, using the usage IBM reports for them.
+        self.reconciled = self.reconcile() if self.service is not None else []
+
+    def reconcile(self) -> List[str]:
+        """Settle reservations whose IBM job has finished. Jobs still running stay reserved."""
+        settled = []
+        for job_id, ibm_job_id in self.ledger.pending_ibm_ids().items():
+            if not ibm_job_id or job_id in self._jobs:
+                continue
+            try:
+                job = self.service.job(ibm_job_id)
+                status = job.status()
+            except Exception:
+                continue  # unknown job or IBM unreachable: keep the reservation
+            if status not in ("DONE", "ERROR", "CANCELLED"):
+                continue
+            self.ledger.settle(job_id, _actual_usage_s(job))
+            settled.append(job_id)
+        return settled
 
     def remaining_budget_s(self) -> float:
         return self.ledger.remaining_s()
@@ -95,6 +125,9 @@ class IBMRuntimeBackend:
         except Exception:
             self.ledger.settle(job_id, 0.0)  # nothing ran, so nothing is charged
             raise
+        ibm_job_id = job.job_id() if hasattr(job, "job_id") else None
+        if ibm_job_id:
+            self.ledger.attach_ibm_id(job_id, str(ibm_job_id))
         self._jobs[job_id] = {"job": job, "instance": instance, "qubo": qubo, "submitted_at": now}
 
     def poll(self, now: float) -> List[Result]:

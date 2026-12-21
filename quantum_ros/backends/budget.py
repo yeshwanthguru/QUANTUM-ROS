@@ -3,7 +3,8 @@
 Each submitted job reserves an estimate before it runs, so jobs still in flight count against
 the budget. When a job finishes, its reservation is replaced by the measured usage. Reservations
 and settled charges are written to a JSON file, so a restarted node cannot reset the count.
-A reservation whose job never settled (for example, the node was killed) stays counted.
+A reservation whose job never settles stays counted until it is settled (for example, by
+reconciling it against IBM on the next start).
 """
 
 import json
@@ -25,7 +26,7 @@ class BudgetLedger:
         self.budget_s = budget_s
         self._clock = clock
         self._charges: List[List[float]] = []  # [timestamp, seconds] of settled jobs
-        self._pending: Dict[str, List[float]] = {}  # job_id -> [timestamp, reserved seconds]
+        self._pending: Dict[str, list] = {}  # job_id -> [timestamp, reserved seconds, ibm_job_id|None]
         self._load()
 
     # ---- persistence -------------------------------------------------------------------
@@ -35,7 +36,7 @@ class BudgetLedger:
         with open(self.path) as f:
             data = json.load(f)
         self._charges = [list(c) for c in data.get("charges", [])]
-        self._pending = {k: list(v) for k, v in data.get("pending", {}).items()}
+        self._pending = {k: list(v) + [None] * (3 - len(v)) for k, v in data.get("pending", {}).items()}
 
     def _save(self) -> None:
         os.makedirs(os.path.dirname(self.path) or ".", exist_ok=True)
@@ -62,8 +63,14 @@ class BudgetLedger:
                 f"QPU budget too low for another job: {self.remaining_s():.1f}s left, "
                 f"job estimate {estimate_s:.1f}s"
             )
-        self._pending[job_id] = [self._clock(), float(estimate_s)]
+        self._pending[job_id] = [self._clock(), float(estimate_s), None]
         self._save()
+
+    def attach_ibm_id(self, job_id: str, ibm_job_id: str) -> None:
+        """Record IBM's own job ID, so a later start can ask IBM what the job used."""
+        if job_id in self._pending:
+            self._pending[job_id][2] = ibm_job_id
+            self._save()
 
     def settle(self, job_id: str, actual_s: Optional[float]) -> None:
         """Replace a reservation with the measured usage. None keeps the reserved estimate."""
@@ -76,3 +83,6 @@ class BudgetLedger:
 
     def pending_jobs(self) -> List[str]:
         return list(self._pending)
+
+    def pending_ibm_ids(self) -> Dict[str, Optional[str]]:
+        return {job_id: entry[2] for job_id, entry in self._pending.items()}

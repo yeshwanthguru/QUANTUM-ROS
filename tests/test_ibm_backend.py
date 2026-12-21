@@ -107,3 +107,66 @@ def test_failed_submit_releases_its_reservation(tmp_path):
         backend.submit("job-x", inst, now=0.0)
     assert backend.remaining_budget_s() == backend.budget_s
     assert backend.ledger.pending_jobs() == []
+
+
+class _FakeMetricsJob:
+    def __init__(self, status="DONE", seconds=3):
+        self._status = status
+        self._seconds = seconds
+
+    def status(self):
+        return self._status
+
+    def metrics(self):
+        return {"usage": {"qpu_charge_time_seconds": self._seconds, "value": 0.04}}
+
+
+def test_actual_usage_is_read_from_metrics():
+    from quantum_ros.backends.ibm_runtime import _actual_usage_s
+
+    assert _actual_usage_s(_FakeMetricsJob(seconds=3)) == 3.0
+    assert _actual_usage_s(object()) is None
+
+
+def test_startup_settles_finished_jobs_from_an_earlier_run(tmp_path):
+    import json
+    import time
+
+    from qiskit_ibm_runtime.fake_provider import FakeAlmadenV2
+    from quantum_ros.backends.ibm_runtime import IBMRuntimeBackend
+
+    path = tmp_path / "budget.json"
+    path.write_text(json.dumps({
+        "charges": [], "pending": {"job-1": [time.time(), 10.0, "ibm-abc"]}
+    }))
+
+    class _Service:
+        def job(self, job_id):
+            assert job_id == "ibm-abc"
+            return _FakeMetricsJob(status="DONE", seconds=3)
+
+    backend = IBMRuntimeBackend(device=FakeAlmadenV2(), service=_Service(), ledger_path=str(path))
+    assert backend.reconciled == ["job-1"]
+    assert backend.ledger.pending_jobs() == []
+    assert backend.remaining_budget_s() == pytest.approx(597.0)
+
+
+def test_startup_keeps_reservation_for_jobs_still_running(tmp_path):
+    import json
+    import time
+
+    from qiskit_ibm_runtime.fake_provider import FakeAlmadenV2
+    from quantum_ros.backends.ibm_runtime import IBMRuntimeBackend
+
+    path = tmp_path / "budget.json"
+    path.write_text(json.dumps({
+        "charges": [], "pending": {"job-2": [time.time(), 10.0, "ibm-def"]}
+    }))
+
+    class _Service:
+        def job(self, job_id):
+            return _FakeMetricsJob(status="RUNNING")
+
+    backend = IBMRuntimeBackend(device=FakeAlmadenV2(), service=_Service(), ledger_path=str(path))
+    assert backend.reconciled == []
+    assert backend.ledger.pending_jobs() == ["job-2"]

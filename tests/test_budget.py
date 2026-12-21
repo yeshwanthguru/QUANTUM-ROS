@@ -58,3 +58,23 @@ def test_settle_without_actual_keeps_estimate(tmp_path):
     ledger.reserve("j1", 10.0)
     ledger.settle("j1", None)
     assert ledger.remaining_s() == pytest.approx(590.0)
+
+
+def test_attached_ibm_id_is_kept_across_restart(tmp_path):
+    path = str(tmp_path / "b.json")
+    clock = _Clock()
+    first = BudgetLedger(path, budget_s=600.0, clock=clock)
+    first.reserve("job-1", 10.0)
+    first.attach_ibm_id("job-1", "dcklc4sf4m3s73cgd0cg")
+    second = BudgetLedger(path, budget_s=600.0, clock=clock)
+    assert second.pending_ibm_ids() == {"job-1": "dcklc4sf4m3s73cgd0cg"}
+
+
+def test_entries_from_before_ibm_ids_still_load(tmp_path):
+    import json
+
+    path = tmp_path / "b.json"
+    path.write_text(json.dumps({"charges": [], "pending": {"job-old": [1_000_000.0, 10.0]}}))
+    ledger = BudgetLedger(str(path), budget_s=600.0, clock=_Clock())
+    assert ledger.pending_ibm_ids() == {"job-old": None}
+    assert ledger.remaining_s() == pytest.approx(590.0)
