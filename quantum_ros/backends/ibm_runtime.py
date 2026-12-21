@@ -13,6 +13,9 @@ this backend refuses submissions once the caller's budget is spent.
 from typing import Dict, List
 
 from quantum_ros.backends.base import Result
+import json
+import os
+
 from quantum_ros.backends.budget import DEFAULT_LEDGER, BudgetLedger
 from quantum_ros.problem import Instance, total_cost
 from quantum_ros.qaoa import solve_qaoa
@@ -21,6 +24,7 @@ from quantum_ros.qubo import bits_from_bitstring, build_qubo, decode, to_ising
 # One 512-shot job on ibm_fez took 3.0 s of QPU time in the first hardware run. Reserve more
 # than that per job, so a job still in flight is not under-counted against the budget.
 DEFAULT_JOB_ESTIMATE_S = 10.0
+DEFAULT_ANGLE_CACHE = os.path.join(os.path.dirname(DEFAULT_LEDGER), "angle_cache.json")
 
 
 def _actual_usage_s(job):
@@ -51,7 +55,7 @@ class IBMRuntimeBackend:
 
     def __init__(self, backend_name: str = "", service=None, budget_s: float = 600.0, shots: int = 1024,
                  reps: int = 1, device=None, sampler=None, ledger_path: str = DEFAULT_LEDGER,
-                 job_estimate_s: float = DEFAULT_JOB_ESTIMATE_S):
+                 job_estimate_s: float = DEFAULT_JOB_ESTIMATE_S, angle_cache_path: str = DEFAULT_ANGLE_CACHE):
         """`device` and `sampler` are injected in tests, where no account or QPU is available.
         Without them, the device comes from QiskitRuntimeService and jobs use SamplerV2 in job mode.
         The budget is kept in `ledger_path`, so it survives restarts."""
@@ -71,6 +75,8 @@ class IBMRuntimeBackend:
         self.reps = reps
         self._jobs: Dict[str, dict] = {}
         self._param_cache: Dict[tuple, tuple] = {}
+        self.angle_cache_path = angle_cache_path
+        self._load_angle_cache()
         # Settle reservations left by earlier runs, using the usage IBM reports for them.
         self.reconciled = self.reconcile() if self.service is not None else []
 
@@ -94,11 +100,31 @@ class IBMRuntimeBackend:
     def remaining_budget_s(self) -> float:
         return self.ledger.remaining_s()
 
+    @staticmethod
+    def _angle_key(instance: Instance, reps: int) -> str:
+        return json.dumps({"costs": instance.costs, "reps": reps})
+
+    def _load_angle_cache(self) -> None:
+        if not os.path.exists(self.angle_cache_path):
+            return
+        with open(self.angle_cache_path) as f:
+            for key, params in json.load(f).items():
+                self._param_cache[key] = tuple(params)
+
+    def _save_angle_cache(self) -> None:
+        os.makedirs(os.path.dirname(self.angle_cache_path) or ".", exist_ok=True)
+        tmp = self.angle_cache_path + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump({k: list(v) for k, v in self._param_cache.items() if isinstance(k, str)}, f, indent=2)
+        os.replace(tmp, self.angle_cache_path)
+
     def precompute(self, instance: Instance) -> tuple:
-        """Optimise QAOA angles on the noisy simulator. Slow (minutes); call offline, not in the loop."""
-        key = instance.costs
+        """Optimise QAOA angles on the noisy simulator, once per instance. Cached on disk, so a
+        restarted node reuses earlier angles instead of retraining them (minutes per instance)."""
+        key = self._angle_key(instance, self.reps)
         if key not in self._param_cache:
-            self._param_cache[key] = solve_qaoa(instance, reps=self.reps, noisy=True, maxiter=40).params
+            self._param_cache[key] = tuple(solve_qaoa(instance, reps=self.reps, noisy=True, maxiter=40).params)
+            self._save_angle_cache()
         return self._param_cache[key]
 
     def submit(self, job_id: str, instance: Instance, now: float) -> None:

@@ -46,7 +46,7 @@ def test_submit_and_poll_return_valid_assignments(tmp_path):
     inst = Instance(((2.0, 5.0, 7.0), (4.0, 1.0, 6.0), (3.0, 8.0, 2.5)))
     backend = IBMRuntimeBackend(device=FakeAlmadenV2(), sampler=_AerSamplerAdapter(), shots=256, reps=1,
                                  ledger_path=str(tmp_path / "budget.json"))
-    backend._param_cache[inst.costs] = (0.4, 0.3)  # angles fixed; no noisy training in the test
+    backend._param_cache[backend._angle_key(inst, backend.reps)] = (0.4, 0.3)  # angles fixed; no noisy training in the test
 
     backend.submit("job-1", inst, now=0.0)
     results = backend.poll(now=1.0)
@@ -72,7 +72,7 @@ def test_poll_skips_unfinished_jobs(tmp_path):
     inst = Instance(((2.0, 5.0), (4.0, 1.0)))
     backend = IBMRuntimeBackend(device=FakeAlmadenV2(), sampler=_PendingSampler(), shots=64, reps=1,
                                  ledger_path=str(tmp_path / "budget.json"))
-    backend._param_cache[inst.costs] = (0.2, 0.1)
+    backend._param_cache[backend._angle_key(inst, backend.reps)] = (0.2, 0.1)
     backend.submit("job-2", inst, now=0.0)
     assert backend.poll(now=0.5) == []
 
@@ -85,7 +85,7 @@ def test_submit_refuses_when_budget_is_spent(tmp_path):
     inst = Instance(((2.0, 5.0), (4.0, 1.0)))
     backend = IBMRuntimeBackend(device=FakeAlmadenV2(), sampler=_AerSamplerAdapter(), shots=64, reps=1,
                                 budget_s=15.0, job_estimate_s=10.0, ledger_path=str(tmp_path / "budget.json"))
-    backend._param_cache[inst.costs] = (0.2, 0.1)
+    backend._param_cache[backend._angle_key(inst, backend.reps)] = (0.2, 0.1)
     backend.submit("job-a", inst, now=0.0)  # reserves 10 s of 15 s
     with pytest.raises(BudgetExhausted):
         backend.submit("job-b", inst, now=0.1)  # 10 s more would exceed 15 s
@@ -102,7 +102,7 @@ def test_failed_submit_releases_its_reservation(tmp_path):
     inst = Instance(((2.0, 5.0), (4.0, 1.0)))
     backend = IBMRuntimeBackend(device=FakeAlmadenV2(), sampler=_Broken(), shots=64, reps=1,
                                 ledger_path=str(tmp_path / "budget.json"))
-    backend._param_cache[inst.costs] = (0.2, 0.1)
+    backend._param_cache[backend._angle_key(inst, backend.reps)] = (0.2, 0.1)
     with pytest.raises(RuntimeError):
         backend.submit("job-x", inst, now=0.0)
     assert backend.remaining_budget_s() == backend.budget_s
@@ -170,3 +170,29 @@ def test_startup_keeps_reservation_for_jobs_still_running(tmp_path):
     backend = IBMRuntimeBackend(device=FakeAlmadenV2(), service=_Service(), ledger_path=str(path))
     assert backend.reconciled == []
     assert backend.ledger.pending_jobs() == ["job-2"]
+
+
+def test_angles_are_cached_on_disk_across_restarts(tmp_path, monkeypatch):
+    from qiskit_ibm_runtime.fake_provider import FakeAlmadenV2
+    from quantum_ros.backends import ibm_runtime
+    from quantum_ros.backends.ibm_runtime import IBMRuntimeBackend
+
+    calls = []
+
+    class _Result:
+        params = (0.7, 0.2)
+
+    def _fake_solve(instance, reps, noisy, maxiter):
+        calls.append(1)
+        return _Result()
+
+    monkeypatch.setattr(ibm_runtime, "solve_qaoa", _fake_solve)
+    inst = Instance(((2.0, 5.0), (4.0, 1.0)))
+    cache = str(tmp_path / "angles.json")
+    first = IBMRuntimeBackend(device=FakeAlmadenV2(), ledger_path=str(tmp_path / "b.json"),
+                              angle_cache_path=cache)
+    assert first.precompute(inst) == (0.7, 0.2)
+    second = IBMRuntimeBackend(device=FakeAlmadenV2(), ledger_path=str(tmp_path / "b.json"),
+                               angle_cache_path=cache)
+    assert second.precompute(inst) == (0.7, 0.2)
+    assert len(calls) == 1  # the restart reused the saved angles
