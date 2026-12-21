@@ -24,6 +24,7 @@ from quantum_ros.qubo import bits_from_bitstring, build_qubo, decode, to_ising
 # One 512-shot job on ibm_fez took 3.0 s of QPU time in the first hardware run. Reserve more
 # than that per job, so a job still in flight is not under-counted against the budget.
 DEFAULT_JOB_ESTIMATE_S = 10.0
+STATUS_CHECK_S = 1.0
 DEFAULT_ANGLE_CACHE = os.path.join(os.path.dirname(DEFAULT_LEDGER), "angle_cache.json")
 
 
@@ -161,6 +162,10 @@ class IBMRuntimeBackend:
         for job_id in list(self._jobs):
             entry = self._jobs[job_id]
             job = entry["job"]
+            # Ask IBM at most once a second per job: each status call is a network round trip.
+            if now - entry.get("last_check", float("-inf")) < STATUS_CHECK_S:
+                continue
+            entry["last_check"] = now
             if job.status() not in ("DONE", "ERROR", "CANCELLED"):
                 continue
             del self._jobs[job_id]

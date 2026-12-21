@@ -20,6 +20,7 @@ import json
 import math
 import random
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,7 +73,13 @@ def run(args):
     request_times = []
     t, k, next_request = 0.0, 0, 0.0
     current = 0
+    # Simulated backend: time advances in steps. Hardware: time is the wall clock, so that
+    # real job latency and the planner's deadlines mean what they do on the robot.
+    live = args.backend == "ibm"
+    start_wall = time.monotonic()
     while t <= args.duration + 1e-9:
+        if live:
+            t = time.monotonic() - start_wall
         if k < len(scenario) and t + 1e-9 >= next_request:
             planner.request(scenario[k][2], now=t)
             request_times.append(t)
@@ -92,7 +99,10 @@ def run(args):
             "greedy_cost": round(total_cost(inst, greedy(inst)), 6),
             "valid": is_valid(inst, plan.assignment),
         })
-        t += TICK_S
+        if live:
+            time.sleep(TICK_S)  # keep the 20 Hz control rate
+        else:
+            t += TICK_S
 
     with open(out_dir / "log.csv", "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
