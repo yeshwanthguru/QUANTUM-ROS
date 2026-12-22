@@ -141,6 +141,25 @@ class IBMRuntimeBackend:
         return self._param_cache[key]
 
     def submit(self, job_id: str, instance: Instance, now: float) -> None:
+        """With async_submit set, queue the submission on a worker thread, so the control loop never waits for
+        transpile or precompute. A failure is re-raised by the next poll()."""
+        if not getattr(self, "async_submit", False):
+            return self._submit_blocking(job_id, instance, now)
+        if not hasattr(self, "_submit_pool"):
+            from concurrent.futures import ThreadPoolExecutor
+
+            self._submit_pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="ibm-submit")
+            self._submitting = {}
+        self._submitting[job_id] = self._submit_pool.submit(self._submit_blocking, job_id, instance, now)
+
+    def _reap_submissions(self) -> None:
+        for jid in list(getattr(self, "_submitting", {})):
+            fut = self._submitting[jid]
+            if fut.done():
+                del self._submitting[jid]
+                fut.result()  # re-raises BudgetExhausted or IBM errors in the caller
+
+    def _submit_blocking(self, job_id: str, instance: Instance, now: float) -> None:
         from qiskit import transpile
         from qiskit.circuit.library import QAOAAnsatz
         from qiskit.transpiler import generate_preset_pass_manager
@@ -174,37 +193,105 @@ class IBMRuntimeBackend:
                               "submitted_wall": time.time()}
 
     def poll(self, now: float) -> List[Result]:
+        self._reap_submissions()
         out = []
         for job_id in list(self._jobs):
             entry = self._jobs[job_id]
-            job = entry["job"]
-            # Ask IBM at most once a second per job: each status call is a network round trip.
-            if now - entry.get("last_check", float("-inf")) < STATUS_CHECK_S:
-                continue
-            entry["last_check"] = now
-            if job.status() not in ("DONE", "ERROR", "CANCELLED"):
-                continue
+            # Waiting for IBM and fetching counts run on a watcher thread, so this
+            # control-loop call only reads finished futures and settles the ledger.
+            if "watch" not in entry:
+                entry["watch"] = self._start_watch(entry["job"], entry["instance"], entry["qubo"])
+            if getattr(self, "async_submit", False):
+                if not entry["watch"].done():
+                    continue
+            else:
+                try:
+                    entry["watch"].result(timeout=5.0)  # blocking mode: wait briefly, then skip
+                except TimeoutError:
+                    continue
             del self._jobs[job_id]
-            if job.status() != "DONE":
-                # Failed or cancelled jobs may still have used QPU time: charge what is reported,
-                # otherwise keep the reserved estimate.
-                self.ledger.settle(entry["ledger_key"], _actual_usage_s(job))
+            status, samples, usage_s, timings = entry["watch"].result()
+            self.ledger.settle(entry["ledger_key"], usage_s)
+            if status != "DONE":
                 continue
-            pub = job.result()[0]
-            counts = pub.data.meas.get_counts()
-            n = entry["instance"].size
-            samples = []
-            for bitstring, c in sorted(counts.items(), key=lambda kv: -kv[1]):
-                bits = bits_from_bitstring(bitstring, entry["qubo"].num_qubits)
-                a = decode(bits, n)
-                if a is not None:
-                    samples.extend([a] * c)
-            samples.sort(key=lambda a: total_cost(entry["instance"], a))
-            self.ledger.settle(entry["ledger_key"], _actual_usage_s(job))
             self.job_timings.append({
                 "job_id": job_id, "ibm_job_id": entry.get("ibm_job_id"),
                 "submitted_wall": entry.get("submitted_wall"), "seen_wall": time.time(),
-                "ibm": _ibm_timestamps(job),
+                "ibm": timings,
             })
             out.append(Result(job_id=job_id, samples=tuple(samples), finished_at=now))
         return out
+
+    def shutdown(self, wait_s: float = 30.0) -> List[dict]:
+        """Drain submissions, wait up to wait_s for running jobs, cancel the rest,
+        and settle the ledger with the usage each job consumed. Jobs that never
+        report back keep their reservation, which reconcile() handles on restart."""
+        pool = getattr(self, "_submit_pool", None)
+        if pool is not None:
+            pool.shutdown(wait=True)
+            self._reap_submissions()
+        records = []
+        deadline = time.monotonic() + wait_s
+        for job_id in list(self._jobs):
+            entry = self._jobs[job_id]
+            base = {"job_id": job_id, "submitted_at": entry.get("submitted_at"),
+                    "ibm_job_id": entry.get("ibm_job_id")}
+            try:
+                if "watch" not in entry:
+                    entry["watch"] = self._start_watch(entry["job"], entry["instance"], entry["qubo"])
+                try:
+                    status, _s, usage_s, _t = entry["watch"].result(
+                        timeout=max(0.0, deadline - time.monotonic()))
+                except TimeoutError:
+                    try:
+                        entry["job"].cancel()
+                    except Exception as exc:
+                        print(f"cancel failed for {job_id}: {exc}", flush=True)
+                    try:
+                        status, _s, usage_s, _t = entry["watch"].result(timeout=60.0)
+                    except TimeoutError:
+                        records.append({**base, "outcome": "unresolved at shutdown"})
+                        continue
+                self.ledger.settle(entry["ledger_key"], usage_s)
+                del self._jobs[job_id]
+                records.append({**base, "outcome": f"ended at shutdown: {status}", "usage_s": usage_s})
+            except Exception as exc:
+                records.append({**base, "outcome": f"error at shutdown: {exc}"})
+        return records
+
+    def _start_watch(self, job, instance, qubo):
+        """Watch one job on a daemon thread, so an unfinished job never blocks interpreter exit."""
+        import threading
+        from concurrent.futures import Future
+
+        fut = Future()
+
+        def run():
+            try:
+                fut.set_result(self._fetch_outcome(job, instance, qubo))
+            except BaseException as exc:
+                fut.set_exception(exc)
+
+        threading.Thread(target=run, daemon=True, name="ibm-watch").start()
+        return fut
+
+    def _fetch_outcome(self, job, instance, qubo):
+        """Runs on a watcher thread: waits for IBM, then decodes counts and reads usage."""
+        while job.status() not in ("DONE", "ERROR", "CANCELLED"):
+            time.sleep(STATUS_CHECK_S)
+        status = job.status()
+        usage_s = _actual_usage_s(job)
+        timings = _ibm_timestamps(job)
+        if status != "DONE":
+            return status, [], usage_s, timings
+        pub = job.result()[0]
+        counts = pub.data.meas.get_counts()
+        n = instance.size
+        samples = []
+        for bitstring, c in sorted(counts.items(), key=lambda kv: -kv[1]):
+            bits = bits_from_bitstring(bitstring, qubo.num_qubits)
+            a = decode(bits, n)
+            if a is not None:
+                samples.extend([a] * c)
+        samples.sort(key=lambda a: total_cost(instance, a))
+        return status, samples, usage_s, timings

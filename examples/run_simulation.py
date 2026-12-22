@@ -45,7 +45,8 @@ def main():
 
         now = ep * 100.0
         planner.request(inst, now=now)
-        plan = planner.tick(now=now + args.latency + args.batch)
+        plan = planner.tick(now=now + args.latency)
+        e = planner.results_log[-1] if planner.results_log else {}; print(ep, e.get("outcome"), e.get("samples"), e.get("best_cost"), e.get("fallback_cost"), flush=True)
         opt = optimum(inst)
 
         log.add(Record(

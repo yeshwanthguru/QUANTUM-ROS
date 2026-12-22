@@ -20,7 +20,22 @@ class BudgetExhausted(RuntimeError):
     """Raised when a submission would exceed the rolling QPU budget."""
 
 
+import threading
+
+
+def _locked(method):
+    import functools
+
+    @functools.wraps(method)
+    def wrapper(self, *args, **kwargs):
+        with self._lock:
+            return method(self, *args, **kwargs)
+    return wrapper
+
+
 class BudgetLedger:
+    _lock = threading.RLock()  # shared: submit thread and control loop both write
+
     def __init__(self, path: str = DEFAULT_LEDGER, budget_s: float = 600.0, clock=time.time):
         self.path = path
         self.budget_s = budget_s
@@ -30,6 +45,7 @@ class BudgetLedger:
         self._load()
 
     # ---- persistence -------------------------------------------------------------------
+    @_locked
     def _load(self) -> None:
         if not os.path.exists(self.path):
             return
@@ -38,6 +54,7 @@ class BudgetLedger:
         self._charges = [list(c) for c in data.get("charges", [])]
         self._pending = {k: list(v) + [None] * (3 - len(v)) for k, v in data.get("pending", {}).items()}
 
+    @_locked
     def _save(self) -> None:
         os.makedirs(os.path.dirname(self.path) or ".", exist_ok=True)
         tmp = self.path + ".tmp"
@@ -46,17 +63,21 @@ class BudgetLedger:
         os.replace(tmp, self.path)  # atomic on the same filesystem
 
     # ---- accounting --------------------------------------------------------------------
+    @_locked
     def _prune(self) -> None:
         cutoff = self._clock() - WINDOW_S
         self._charges = [c for c in self._charges if c[0] >= cutoff]
 
+    @_locked
     def used_s(self) -> float:
         self._prune()
         return sum(c[1] for c in self._charges) + sum(p[1] for p in self._pending.values())
 
+    @_locked
     def remaining_s(self) -> float:
         return self.budget_s - self.used_s()
 
+    @_locked
     def reserve(self, job_id: str, estimate_s: float) -> None:
         if self.remaining_s() < estimate_s:
             raise BudgetExhausted(
@@ -66,12 +87,14 @@ class BudgetLedger:
         self._pending[job_id] = [self._clock(), float(estimate_s), None]
         self._save()
 
+    @_locked
     def attach_ibm_id(self, job_id: str, ibm_job_id: str) -> None:
         """Record IBM's own job ID, so a later start can ask IBM what the job used."""
         if job_id in self._pending:
             self._pending[job_id][2] = ibm_job_id
             self._save()
 
+    @_locked
     def settle(self, job_id: str, actual_s: Optional[float]) -> None:
         """Replace a reservation with the measured usage. None keeps the reserved estimate."""
         entry = self._pending.pop(job_id, None)
@@ -81,8 +104,10 @@ class BudgetLedger:
         self._charges.append([entry[0], seconds])
         self._save()
 
+    @_locked
     def pending_jobs(self) -> List[str]:
         return list(self._pending)
 
+    @_locked
     def pending_ibm_ids(self) -> Dict[str, Optional[str]]:
         return {job_id: entry[2] for job_id, entry in self._pending.items()}

@@ -50,7 +50,9 @@ def make_backend(name: str, latency_s: float, queue: str, ibm_backend_name: str 
     if name == "ibm":
         from quantum_ros.backends.ibm_runtime import IBMRuntimeBackend
 
-        return IBMRuntimeBackend(backend_name=ibm_backend_name, shots=ibm_shots, reps=ibm_reps)
+        backend = IBMRuntimeBackend(backend_name=ibm_backend_name, shots=ibm_shots, reps=ibm_reps)
+        backend.async_submit = True  # submit on a worker thread so the control loop does not stall
+        return backend
     raise ValueError(f"unknown backend {name!r}")
 
 
@@ -106,6 +108,24 @@ def main(args=None):
     try:
         rclpy.spin(node)
     finally:
+        import json
+        from pathlib import Path as _Path
+
+        backend = node.planner.backend
+        if hasattr(backend, "shutdown"):
+            for rec in backend.shutdown(wait_s=30.0):
+                node.planner.late_results.append(rec["job_id"])
+                node.planner.results_log.append(rec)
+        late = node.planner.late_results
+        log = node.planner.results_log
+        print(f"late results: {len(late)}", flush=True)
+        for entry in log:
+            print(f"result: {entry}", flush=True)
+        out_dir = _Path("results")
+        out_dir.mkdir(exist_ok=True)
+        (out_dir / "planner_log.json").write_text(
+            json.dumps({"late_results": late, "results_log": log, "job_timings": getattr(node.planner.backend, "job_timings", [])}, indent=2, default=str)
+        )
         node.destroy_node()
         rclpy.shutdown()
 
