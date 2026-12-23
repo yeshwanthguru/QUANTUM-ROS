@@ -44,8 +44,15 @@ class ThreadedQAOABackend:
             del self._futures[job_id]
             result = fut.result()  # re-raises worker errors in the caller
             self.last_result = result
-            out.append(Result(job_id=job_id, samples=result.samples, finished_at=self._clock()))
+            # Stamp with the planner's clock (now), not the backend's monotonic clock: the planner
+            # measures latency as finished_at - submitted_at on that clock.
+            out.append(Result(job_id=job_id, samples=result.samples, finished_at=now))
         return out
 
-    def shutdown(self) -> None:
+    def shutdown(self, wait_s: float = 30.0) -> List[dict]:
+        """Cancel queued solves and report the ones that were still unfinished, as records."""
         self._pool.shutdown(wait=False, cancel_futures=True)
+        unfinished = [{"job_id": job_id, "status": "unfinished_at_shutdown"}
+                      for job_id in self._futures]
+        self._futures.clear()
+        return unfinished
