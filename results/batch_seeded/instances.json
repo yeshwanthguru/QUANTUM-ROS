@@ -1,0 +1,3002 @@
+[
+ {
+  "instance": 0,
+  "greedy_cost": 14.763002847080916,
+  "optimum_cost": 14.763002847080916,
+  "quantum_valid": true,
+  "quantum_cost": 15.025862403524709,
+  "applied": false,
+  "final_cost": 14.763002847080916,
+  "solve_s": 0.8437
+ },
+ {
+  "instance": 1,
+  "greedy_cost": 9.779642009995767,
+  "optimum_cost": 8.16674006207411,
+  "quantum_valid": true,
+  "quantum_cost": 13.325909448684612,
+  "applied": false,
+  "final_cost": 9.779642009995767,
+  "solve_s": 0.385
+ },
+ {
+  "instance": 2,
+  "greedy_cost": 13.302553000733317,
+  "optimum_cost": 13.302553000733317,
+  "quantum_valid": true,
+  "quantum_cost": 13.302553000733317,
+  "applied": false,
+  "final_cost": 13.302553000733317,
+  "solve_s": 0.3998
+ },
+ {
+  "instance": 3,
+  "greedy_cost": 10.377947457922353,
+  "optimum_cost": 10.377947457922353,
+  "quantum_valid": true,
+  "quantum_cost": 14.69951784780632,
+  "applied": false,
+  "final_cost": 10.377947457922353,
+  "solve_s": 0.4077
+ },
+ {
+  "instance": 4,
+  "greedy_cost": 13.937610267271623,
+  "optimum_cost": 13.937610267271623,
+  "quantum_valid": true,
+  "quantum_cost": 13.937610267271623,
+  "applied": false,
+  "final_cost": 13.937610267271623,
+  "solve_s": 0.3245
+ },
+ {
+  "instance": 5,
+  "greedy_cost": 15.70029725388391,
+  "optimum_cost": 13.674213972336752,
+  "quantum_valid": true,
+  "quantum_cost": 17.33550374761723,
+  "applied": false,
+  "final_cost": 15.70029725388391,
+  "solve_s": 0.4874
+ },
+ {
+  "instance": 6,
+  "greedy_cost": 12.733635195307324,
+  "optimum_cost": 12.385548291710933,
+  "quantum_valid": true,
+  "quantum_cost": 13.312836625049101,
+  "applied": false,
+  "final_cost": 12.733635195307324,
+  "solve_s": 0.3372
+ },
+ {
+  "instance": 7,
+  "greedy_cost": 4.567256027285307,
+  "optimum_cost": 4.567256027285307,
+  "quantum_valid": true,
+  "quantum_cost": 9.556159764450374,
+  "applied": false,
+  "final_cost": 4.567256027285307,
+  "solve_s": 0.852
+ },
+ {
+  "instance": 8,
+  "greedy_cost": 9.140818000063131,
+  "optimum_cost": 9.140818000063131,
+  "quantum_valid": true,
+  "quantum_cost": 14.431303926362173,
+  "applied": false,
+  "final_cost": 9.140818000063131,
+  "solve_s": 0.3545
+ },
+ {
+  "instance": 9,
+  "greedy_cost": 16.78504723987853,
+  "optimum_cost": 11.40421495366822,
+  "quantum_valid": true,
+  "quantum_cost": 11.40421495366822,
+  "applied": true,
+  "final_cost": 11.40421495366822,
+  "solve_s": 0.2958
+ },
+ {
+  "instance": 10,
+  "greedy_cost": 11.838885336841948,
+  "optimum_cost": 11.53602937580085,
+  "quantum_valid": true,
+  "quantum_cost": 11.796483413555151,
+  "applied": true,
+  "final_cost": 11.796483413555151,
+  "solve_s": 0.4805
+ },
+ {
+  "instance": 11,
+  "greedy_cost": 11.705313376095678,
+  "optimum_cost": 11.705313376095678,
+  "quantum_valid": true,
+  "quantum_cost": 15.361899977397055,
+  "applied": false,
+  "final_cost": 11.705313376095678,
+  "solve_s": 0.3396
+ },
+ {
+  "instance": 12,
+  "greedy_cost": 17.34136786018715,
+  "optimum_cost": 17.34136786018715,
+  "quantum_valid": true,
+  "quantum_cost": 22.36070747634937,
+  "applied": false,
+  "final_cost": 17.34136786018715,
+  "solve_s": 0.3079
+ },
+ {
+  "instance": 13,
+  "greedy_cost": 16.18957255612485,
+  "optimum_cost": 16.18957255612485,
+  "quantum_valid": true,
+  "quantum_cost": 16.18957255612485,
+  "applied": false,
+  "final_cost": 16.18957255612485,
+  "solve_s": 0.3259
+ },
+ {
+  "instance": 14,
+  "greedy_cost": 8.294081529659547,
+  "optimum_cost": 8.294081529659547,
+  "quantum_valid": true,
+  "quantum_cost": 11.83676816784594,
+  "applied": false,
+  "final_cost": 8.294081529659547,
+  "solve_s": 0.8419
+ },
+ {
+  "instance": 15,
+  "greedy_cost": 11.230495949952209,
+  "optimum_cost": 10.912295826275598,
+  "quantum_valid": true,
+  "quantum_cost": 14.577280265854146,
+  "applied": false,
+  "final_cost": 11.230495949952209,
+  "solve_s": 0.3042
+ },
+ {
+  "instance": 16,
+  "greedy_cost": 10.522292849840468,
+  "optimum_cost": 7.830409338983332,
+  "quantum_valid": true,
+  "quantum_cost": 8.023114687505782,
+  "applied": true,
+  "final_cost": 8.023114687505782,
+  "solve_s": 0.3281
+ },
+ {
+  "instance": 17,
+  "greedy_cost": 16.41544720557666,
+  "optimum_cost": 14.335067782408341,
+  "quantum_valid": true,
+  "quantum_cost": 14.555467242750275,
+  "applied": true,
+  "final_cost": 14.555467242750275,
+  "solve_s": 0.3195
+ },
+ {
+  "instance": 18,
+  "greedy_cost": 9.274339315565594,
+  "optimum_cost": 9.033059858489198,
+  "quantum_valid": true,
+  "quantum_cost": 9.274339315565594,
+  "applied": false,
+  "final_cost": 9.274339315565594,
+  "solve_s": 0.3361
+ },
+ {
+  "instance": 19,
+  "greedy_cost": 18.413968927425074,
+  "optimum_cost": 18.39922018477303,
+  "quantum_valid": true,
+  "quantum_cost": 20.736943142048418,
+  "applied": false,
+  "final_cost": 18.413968927425074,
+  "solve_s": 0.3282
+ },
+ {
+  "instance": 20,
+  "greedy_cost": 5.746050557036761,
+  "optimum_cost": 5.746050557036761,
+  "quantum_valid": true,
+  "quantum_cost": 5.746050557036761,
+  "applied": false,
+  "final_cost": 5.746050557036761,
+  "solve_s": 0.3922
+ },
+ {
+  "instance": 21,
+  "greedy_cost": 20.59025298583212,
+  "optimum_cost": 18.54681032951099,
+  "quantum_valid": true,
+  "quantum_cost": 18.630831122743007,
+  "applied": true,
+  "final_cost": 18.630831122743007,
+  "solve_s": 0.4515
+ },
+ {
+  "instance": 22,
+  "greedy_cost": 14.106683113806902,
+  "optimum_cost": 14.106683113806902,
+  "quantum_valid": true,
+  "quantum_cost": 14.622266882660602,
+  "applied": false,
+  "final_cost": 14.106683113806902,
+  "solve_s": 0.4043
+ },
+ {
+  "instance": 23,
+  "greedy_cost": 15.536963884285182,
+  "optimum_cost": 15.536963884285182,
+  "quantum_valid": true,
+  "quantum_cost": 15.536963884285182,
+  "applied": false,
+  "final_cost": 15.536963884285182,
+  "solve_s": 0.3478
+ },
+ {
+  "instance": 24,
+  "greedy_cost": 10.4655117156356,
+  "optimum_cost": 10.4655117156356,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 10.4655117156356,
+  "solve_s": 0.3477
+ },
+ {
+  "instance": 25,
+  "greedy_cost": 12.667622705964732,
+  "optimum_cost": 12.667622705964732,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 12.667622705964732,
+  "solve_s": 0.312
+ },
+ {
+  "instance": 26,
+  "greedy_cost": 18.995515629784304,
+  "optimum_cost": 18.919925146525074,
+  "quantum_valid": true,
+  "quantum_cost": 18.995515629784304,
+  "applied": false,
+  "final_cost": 18.995515629784304,
+  "solve_s": 0.3128
+ },
+ {
+  "instance": 27,
+  "greedy_cost": 10.741096515161503,
+  "optimum_cost": 10.741096515161503,
+  "quantum_valid": true,
+  "quantum_cost": 11.715179936672152,
+  "applied": false,
+  "final_cost": 10.741096515161503,
+  "solve_s": 0.7952
+ },
+ {
+  "instance": 28,
+  "greedy_cost": 19.305367018188175,
+  "optimum_cost": 19.25785112798846,
+  "quantum_valid": true,
+  "quantum_cost": 23.83732436706289,
+  "applied": false,
+  "final_cost": 19.305367018188175,
+  "solve_s": 0.4078
+ },
+ {
+  "instance": 29,
+  "greedy_cost": 9.179273436185778,
+  "optimum_cost": 9.179273436185778,
+  "quantum_valid": true,
+  "quantum_cost": 18.588913685161923,
+  "applied": false,
+  "final_cost": 9.179273436185778,
+  "solve_s": 0.3241
+ },
+ {
+  "instance": 30,
+  "greedy_cost": 11.077910293534032,
+  "optimum_cost": 9.927823596248778,
+  "quantum_valid": true,
+  "quantum_cost": 17.01183466756338,
+  "applied": false,
+  "final_cost": 11.077910293534032,
+  "solve_s": 0.3041
+ },
+ {
+  "instance": 31,
+  "greedy_cost": 14.657588478744733,
+  "optimum_cost": 14.080630104302198,
+  "quantum_valid": true,
+  "quantum_cost": 16.80107046546861,
+  "applied": false,
+  "final_cost": 14.657588478744733,
+  "solve_s": 0.3878
+ },
+ {
+  "instance": 32,
+  "greedy_cost": 13.079131639770074,
+  "optimum_cost": 11.83022363720888,
+  "quantum_valid": true,
+  "quantum_cost": 15.450009556515107,
+  "applied": false,
+  "final_cost": 13.079131639770074,
+  "solve_s": 0.3239
+ },
+ {
+  "instance": 33,
+  "greedy_cost": 19.10787321847571,
+  "optimum_cost": 18.746748393142997,
+  "quantum_valid": true,
+  "quantum_cost": 18.924942806840644,
+  "applied": true,
+  "final_cost": 18.924942806840644,
+  "solve_s": 0.3199
+ },
+ {
+  "instance": 34,
+  "greedy_cost": 10.107225497328944,
+  "optimum_cost": 10.107225497328944,
+  "quantum_valid": true,
+  "quantum_cost": 10.107225497328944,
+  "applied": false,
+  "final_cost": 10.107225497328944,
+  "solve_s": 0.2599
+ },
+ {
+  "instance": 35,
+  "greedy_cost": 9.300645724300482,
+  "optimum_cost": 9.300645724300482,
+  "quantum_valid": true,
+  "quantum_cost": 9.732523338911818,
+  "applied": false,
+  "final_cost": 9.300645724300482,
+  "solve_s": 0.316
+ },
+ {
+  "instance": 36,
+  "greedy_cost": 14.55380879930463,
+  "optimum_cost": 12.54883002942103,
+  "quantum_valid": true,
+  "quantum_cost": 12.612409673522398,
+  "applied": true,
+  "final_cost": 12.612409673522398,
+  "solve_s": 0.3244
+ },
+ {
+  "instance": 37,
+  "greedy_cost": 9.472117571023539,
+  "optimum_cost": 9.472117571023539,
+  "quantum_valid": true,
+  "quantum_cost": 9.472117571023539,
+  "applied": false,
+  "final_cost": 9.472117571023539,
+  "solve_s": 0.3156
+ },
+ {
+  "instance": 38,
+  "greedy_cost": 10.159568360746668,
+  "optimum_cost": 8.278725334697054,
+  "quantum_valid": true,
+  "quantum_cost": 8.278725334697054,
+  "applied": true,
+  "final_cost": 8.278725334697054,
+  "solve_s": 0.32
+ },
+ {
+  "instance": 39,
+  "greedy_cost": 13.747639852780061,
+  "optimum_cost": 11.259021155840545,
+  "quantum_valid": true,
+  "quantum_cost": 13.747639852780061,
+  "applied": false,
+  "final_cost": 13.747639852780061,
+  "solve_s": 0.303
+ },
+ {
+  "instance": 40,
+  "greedy_cost": 14.520265697531904,
+  "optimum_cost": 12.35984706941512,
+  "quantum_valid": true,
+  "quantum_cost": 12.35984706941512,
+  "applied": true,
+  "final_cost": 12.35984706941512,
+  "solve_s": 0.2951
+ },
+ {
+  "instance": 41,
+  "greedy_cost": 12.567156137001056,
+  "optimum_cost": 11.017201766736669,
+  "quantum_valid": true,
+  "quantum_cost": 11.017201766736669,
+  "applied": true,
+  "final_cost": 11.017201766736669,
+  "solve_s": 0.3175
+ },
+ {
+  "instance": 42,
+  "greedy_cost": 6.484057881060003,
+  "optimum_cost": 6.484057881060003,
+  "quantum_valid": true,
+  "quantum_cost": 11.188826565567066,
+  "applied": false,
+  "final_cost": 6.484057881060003,
+  "solve_s": 0.328
+ },
+ {
+  "instance": 43,
+  "greedy_cost": 5.640857582514439,
+  "optimum_cost": 5.640857582514439,
+  "quantum_valid": true,
+  "quantum_cost": 5.640857582514439,
+  "applied": false,
+  "final_cost": 5.640857582514439,
+  "solve_s": 0.3158
+ },
+ {
+  "instance": 44,
+  "greedy_cost": 11.042320902479695,
+  "optimum_cost": 11.042320902479695,
+  "quantum_valid": true,
+  "quantum_cost": 11.042320902479695,
+  "applied": false,
+  "final_cost": 11.042320902479695,
+  "solve_s": 0.32
+ },
+ {
+  "instance": 45,
+  "greedy_cost": 17.374464870669165,
+  "optimum_cost": 17.231487858904117,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 17.374464870669165,
+  "solve_s": 0.3119
+ },
+ {
+  "instance": 46,
+  "greedy_cost": 13.874565846403527,
+  "optimum_cost": 13.874565846403527,
+  "quantum_valid": true,
+  "quantum_cost": 13.874565846403527,
+  "applied": false,
+  "final_cost": 13.874565846403527,
+  "solve_s": 0.3161
+ },
+ {
+  "instance": 47,
+  "greedy_cost": 6.752178255263324,
+  "optimum_cost": 6.752178255263324,
+  "quantum_valid": true,
+  "quantum_cost": 11.546946198319223,
+  "applied": false,
+  "final_cost": 6.752178255263324,
+  "solve_s": 0.3078
+ },
+ {
+  "instance": 48,
+  "greedy_cost": 13.693706670155786,
+  "optimum_cost": 13.14079442189911,
+  "quantum_valid": true,
+  "quantum_cost": 13.214382915366956,
+  "applied": true,
+  "final_cost": 13.214382915366956,
+  "solve_s": 0.3321
+ },
+ {
+  "instance": 49,
+  "greedy_cost": 18.439568434804258,
+  "optimum_cost": 16.19321984952878,
+  "quantum_valid": true,
+  "quantum_cost": 18.439568434804258,
+  "applied": false,
+  "final_cost": 18.439568434804258,
+  "solve_s": 0.308
+ },
+ {
+  "instance": 50,
+  "greedy_cost": 14.908289113249825,
+  "optimum_cost": 14.115629219693773,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 14.908289113249825,
+  "solve_s": 0.3399
+ },
+ {
+  "instance": 51,
+  "greedy_cost": 4.777415263618856,
+  "optimum_cost": 4.777415263618856,
+  "quantum_valid": true,
+  "quantum_cost": 13.663790716326433,
+  "applied": false,
+  "final_cost": 4.777415263618856,
+  "solve_s": 0.312
+ },
+ {
+  "instance": 52,
+  "greedy_cost": 15.272703080876376,
+  "optimum_cost": 15.272703080876376,
+  "quantum_valid": true,
+  "quantum_cost": 16.329724721959302,
+  "applied": false,
+  "final_cost": 15.272703080876376,
+  "solve_s": 0.3403
+ },
+ {
+  "instance": 53,
+  "greedy_cost": 7.981330224540204,
+  "optimum_cost": 7.981330224540204,
+  "quantum_valid": true,
+  "quantum_cost": 7.981330224540204,
+  "applied": false,
+  "final_cost": 7.981330224540204,
+  "solve_s": 0.3197
+ },
+ {
+  "instance": 54,
+  "greedy_cost": 11.123574422329408,
+  "optimum_cost": 11.123574422329408,
+  "quantum_valid": true,
+  "quantum_cost": 15.41163863983399,
+  "applied": false,
+  "final_cost": 11.123574422329408,
+  "solve_s": 0.3758
+ },
+ {
+  "instance": 55,
+  "greedy_cost": 14.396837313823811,
+  "optimum_cost": 14.396837313823811,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 14.396837313823811,
+  "solve_s": 0.3164
+ },
+ {
+  "instance": 56,
+  "greedy_cost": 11.458975207345354,
+  "optimum_cost": 11.458975207345354,
+  "quantum_valid": true,
+  "quantum_cost": 14.964221938582764,
+  "applied": false,
+  "final_cost": 11.458975207345354,
+  "solve_s": 0.3154
+ },
+ {
+  "instance": 57,
+  "greedy_cost": 13.72012155063273,
+  "optimum_cost": 13.334200890333648,
+  "quantum_valid": true,
+  "quantum_cost": 13.334200890333648,
+  "applied": true,
+  "final_cost": 13.334200890333648,
+  "solve_s": 0.3885
+ },
+ {
+  "instance": 58,
+  "greedy_cost": 9.409981968935304,
+  "optimum_cost": 9.409981968935304,
+  "quantum_valid": true,
+  "quantum_cost": 14.047407291162838,
+  "applied": false,
+  "final_cost": 9.409981968935304,
+  "solve_s": 0.3619
+ },
+ {
+  "instance": 59,
+  "greedy_cost": 12.293060648727192,
+  "optimum_cost": 11.77369851303757,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 12.293060648727192,
+  "solve_s": 0.3498
+ },
+ {
+  "instance": 60,
+  "greedy_cost": 8.450474261027031,
+  "optimum_cost": 8.450474261027031,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 8.450474261027031,
+  "solve_s": 0.3398
+ },
+ {
+  "instance": 61,
+  "greedy_cost": 9.561306753082883,
+  "optimum_cost": 9.15066837566538,
+  "quantum_valid": true,
+  "quantum_cost": 12.79298766191211,
+  "applied": false,
+  "final_cost": 9.561306753082883,
+  "solve_s": 0.3119
+ },
+ {
+  "instance": 62,
+  "greedy_cost": 13.966354218399964,
+  "optimum_cost": 13.966354218399964,
+  "quantum_valid": true,
+  "quantum_cost": 15.437328825552692,
+  "applied": false,
+  "final_cost": 13.966354218399964,
+  "solve_s": 0.2241
+ },
+ {
+  "instance": 63,
+  "greedy_cost": 11.372708043513741,
+  "optimum_cost": 11.372708043513741,
+  "quantum_valid": true,
+  "quantum_cost": 13.260441223992384,
+  "applied": false,
+  "final_cost": 11.372708043513741,
+  "solve_s": 0.3358
+ },
+ {
+  "instance": 64,
+  "greedy_cost": 14.797706941745226,
+  "optimum_cost": 14.477369980611238,
+  "quantum_valid": true,
+  "quantum_cost": 14.477369980611238,
+  "applied": true,
+  "final_cost": 14.477369980611238,
+  "solve_s": 0.4064
+ },
+ {
+  "instance": 65,
+  "greedy_cost": 10.212911291641005,
+  "optimum_cost": 10.212911291641005,
+  "quantum_valid": true,
+  "quantum_cost": 10.212911291641005,
+  "applied": false,
+  "final_cost": 10.212911291641005,
+  "solve_s": 0.358
+ },
+ {
+  "instance": 66,
+  "greedy_cost": 10.114391868056215,
+  "optimum_cost": 10.114391868056215,
+  "quantum_valid": true,
+  "quantum_cost": 15.412749453428917,
+  "applied": false,
+  "final_cost": 10.114391868056215,
+  "solve_s": 0.3396
+ },
+ {
+  "instance": 67,
+  "greedy_cost": 8.743137533480468,
+  "optimum_cost": 8.743137533480468,
+  "quantum_valid": true,
+  "quantum_cost": 10.42344135855259,
+  "applied": false,
+  "final_cost": 8.743137533480468,
+  "solve_s": 0.3281
+ },
+ {
+  "instance": 68,
+  "greedy_cost": 10.508036749388095,
+  "optimum_cost": 10.508036749388095,
+  "quantum_valid": true,
+  "quantum_cost": 10.508036749388095,
+  "applied": false,
+  "final_cost": 10.508036749388095,
+  "solve_s": 0.312
+ },
+ {
+  "instance": 69,
+  "greedy_cost": 15.285918048994159,
+  "optimum_cost": 15.285918048994159,
+  "quantum_valid": true,
+  "quantum_cost": 17.978851717915173,
+  "applied": false,
+  "final_cost": 15.285918048994159,
+  "solve_s": 0.3117
+ },
+ {
+  "instance": 70,
+  "greedy_cost": 8.296019363481099,
+  "optimum_cost": 6.278902490014254,
+  "quantum_valid": true,
+  "quantum_cost": 6.278902490014254,
+  "applied": true,
+  "final_cost": 6.278902490014254,
+  "solve_s": 0.316
+ },
+ {
+  "instance": 71,
+  "greedy_cost": 12.082146385445961,
+  "optimum_cost": 10.887441663628628,
+  "quantum_valid": true,
+  "quantum_cost": 13.60150675689631,
+  "applied": false,
+  "final_cost": 12.082146385445961,
+  "solve_s": 0.3279
+ },
+ {
+  "instance": 72,
+  "greedy_cost": 13.788963789432794,
+  "optimum_cost": 12.313764138161504,
+  "quantum_valid": true,
+  "quantum_cost": 12.313764138161504,
+  "applied": true,
+  "final_cost": 12.313764138161504,
+  "solve_s": 0.3201
+ },
+ {
+  "instance": 73,
+  "greedy_cost": 9.48378125828303,
+  "optimum_cost": 9.179304224284547,
+  "quantum_valid": true,
+  "quantum_cost": 9.179304224284547,
+  "applied": true,
+  "final_cost": 9.179304224284547,
+  "solve_s": 0.3357
+ },
+ {
+  "instance": 74,
+  "greedy_cost": 18.86068483413387,
+  "optimum_cost": 18.67001442407809,
+  "quantum_valid": true,
+  "quantum_cost": 20.443904953816933,
+  "applied": false,
+  "final_cost": 18.86068483413387,
+  "solve_s": 0.3041
+ },
+ {
+  "instance": 75,
+  "greedy_cost": 16.463556933473946,
+  "optimum_cost": 13.484813128142076,
+  "quantum_valid": true,
+  "quantum_cost": 13.484813128142076,
+  "applied": true,
+  "final_cost": 13.484813128142076,
+  "solve_s": 0.3239
+ },
+ {
+  "instance": 76,
+  "greedy_cost": 12.89783353013383,
+  "optimum_cost": 12.761111481312657,
+  "quantum_valid": true,
+  "quantum_cost": 14.521199772783687,
+  "applied": false,
+  "final_cost": 12.89783353013383,
+  "solve_s": 0.308
+ },
+ {
+  "instance": 77,
+  "greedy_cost": 8.030592027620825,
+  "optimum_cost": 8.030592027620825,
+  "quantum_valid": true,
+  "quantum_cost": 8.030592027620825,
+  "applied": false,
+  "final_cost": 8.030592027620825,
+  "solve_s": 0.3063
+ },
+ {
+  "instance": 78,
+  "greedy_cost": 10.760337983901877,
+  "optimum_cost": 10.760337983901877,
+  "quantum_valid": true,
+  "quantum_cost": 15.846715690243784,
+  "applied": false,
+  "final_cost": 10.760337983901877,
+  "solve_s": 0.3098
+ },
+ {
+  "instance": 79,
+  "greedy_cost": 10.464265735967773,
+  "optimum_cost": 10.464265735967773,
+  "quantum_valid": true,
+  "quantum_cost": 18.993234424513055,
+  "applied": false,
+  "final_cost": 10.464265735967773,
+  "solve_s": 0.3138
+ },
+ {
+  "instance": 80,
+  "greedy_cost": 14.28926974117212,
+  "optimum_cost": 11.843065031092113,
+  "quantum_valid": true,
+  "quantum_cost": 12.526535376293115,
+  "applied": true,
+  "final_cost": 12.526535376293115,
+  "solve_s": 0.3261
+ },
+ {
+  "instance": 81,
+  "greedy_cost": 18.836574234573202,
+  "optimum_cost": 12.541460773570314,
+  "quantum_valid": true,
+  "quantum_cost": 18.180303376224842,
+  "applied": true,
+  "final_cost": 18.180303376224842,
+  "solve_s": 0.4041
+ },
+ {
+  "instance": 82,
+  "greedy_cost": 16.47502319266861,
+  "optimum_cost": 13.05435551722952,
+  "quantum_valid": true,
+  "quantum_cost": 13.05435551722952,
+  "applied": true,
+  "final_cost": 13.05435551722952,
+  "solve_s": 0.3051
+ },
+ {
+  "instance": 83,
+  "greedy_cost": 14.451645108469258,
+  "optimum_cost": 13.725887625172726,
+  "quantum_valid": true,
+  "quantum_cost": 14.451645108469258,
+  "applied": false,
+  "final_cost": 14.451645108469258,
+  "solve_s": 0.3064
+ },
+ {
+  "instance": 84,
+  "greedy_cost": 9.14685859676169,
+  "optimum_cost": 9.14685859676169,
+  "quantum_valid": true,
+  "quantum_cost": 14.385735944892124,
+  "applied": false,
+  "final_cost": 9.14685859676169,
+  "solve_s": 0.304
+ },
+ {
+  "instance": 85,
+  "greedy_cost": 6.7300120332188715,
+  "optimum_cost": 5.876805103047261,
+  "quantum_valid": true,
+  "quantum_cost": 10.419998016893253,
+  "applied": false,
+  "final_cost": 6.7300120332188715,
+  "solve_s": 0.32
+ },
+ {
+  "instance": 86,
+  "greedy_cost": 13.084255054702176,
+  "optimum_cost": 13.084255054702176,
+  "quantum_valid": true,
+  "quantum_cost": 15.075742162276878,
+  "applied": false,
+  "final_cost": 13.084255054702176,
+  "solve_s": 0.3641
+ },
+ {
+  "instance": 87,
+  "greedy_cost": 17.32994983556188,
+  "optimum_cost": 12.815912135010239,
+  "quantum_valid": true,
+  "quantum_cost": 13.379230823594163,
+  "applied": true,
+  "final_cost": 13.379230823594163,
+  "solve_s": 0.376
+ },
+ {
+  "instance": 88,
+  "greedy_cost": 12.508511536153735,
+  "optimum_cost": 10.644983057283183,
+  "quantum_valid": true,
+  "quantum_cost": 10.644983057283183,
+  "applied": true,
+  "final_cost": 10.644983057283183,
+  "solve_s": 0.3759
+ },
+ {
+  "instance": 89,
+  "greedy_cost": 6.284416989137584,
+  "optimum_cost": 6.284416989137584,
+  "quantum_valid": true,
+  "quantum_cost": 6.284416989137584,
+  "applied": false,
+  "final_cost": 6.284416989137584,
+  "solve_s": 0.312
+ },
+ {
+  "instance": 90,
+  "greedy_cost": 15.03569652199758,
+  "optimum_cost": 10.887763669074989,
+  "quantum_valid": true,
+  "quantum_cost": 20.580402831383147,
+  "applied": false,
+  "final_cost": 15.03569652199758,
+  "solve_s": 0.323
+ },
+ {
+  "instance": 91,
+  "greedy_cost": 15.865704677373495,
+  "optimum_cost": 15.865704677373495,
+  "quantum_valid": true,
+  "quantum_cost": 22.80570324491032,
+  "applied": false,
+  "final_cost": 15.865704677373495,
+  "solve_s": 0.3169
+ },
+ {
+  "instance": 92,
+  "greedy_cost": 11.456645747963133,
+  "optimum_cost": 11.456645747963133,
+  "quantum_valid": true,
+  "quantum_cost": 16.216956697658354,
+  "applied": false,
+  "final_cost": 11.456645747963133,
+  "solve_s": 0.3122
+ },
+ {
+  "instance": 93,
+  "greedy_cost": 17.224001689817097,
+  "optimum_cost": 15.909090605280499,
+  "quantum_valid": true,
+  "quantum_cost": 17.224001689817097,
+  "applied": false,
+  "final_cost": 17.224001689817097,
+  "solve_s": 0.3597
+ },
+ {
+  "instance": 94,
+  "greedy_cost": 14.051889395380547,
+  "optimum_cost": 13.568329577649248,
+  "quantum_valid": true,
+  "quantum_cost": 17.561364450277765,
+  "applied": false,
+  "final_cost": 14.051889395380547,
+  "solve_s": 0.3157
+ },
+ {
+  "instance": 95,
+  "greedy_cost": 12.5266532681959,
+  "optimum_cost": 10.931525961544047,
+  "quantum_valid": true,
+  "quantum_cost": 20.731610786359568,
+  "applied": false,
+  "final_cost": 12.5266532681959,
+  "solve_s": 0.3202
+ },
+ {
+  "instance": 96,
+  "greedy_cost": 11.364258163708785,
+  "optimum_cost": 11.364258163708785,
+  "quantum_valid": true,
+  "quantum_cost": 11.364258163708785,
+  "applied": false,
+  "final_cost": 11.364258163708785,
+  "solve_s": 0.3239
+ },
+ {
+  "instance": 97,
+  "greedy_cost": 9.516740320946191,
+  "optimum_cost": 8.867170762322528,
+  "quantum_valid": true,
+  "quantum_cost": 13.014365564915138,
+  "applied": false,
+  "final_cost": 9.516740320946191,
+  "solve_s": 0.3318
+ },
+ {
+  "instance": 98,
+  "greedy_cost": 9.988706561307366,
+  "optimum_cost": 9.988706561307366,
+  "quantum_valid": true,
+  "quantum_cost": 9.988706561307366,
+  "applied": false,
+  "final_cost": 9.988706561307366,
+  "solve_s": 0.3282
+ },
+ {
+  "instance": 99,
+  "greedy_cost": 2.5825764938475184,
+  "optimum_cost": 2.5825764938475184,
+  "quantum_valid": true,
+  "quantum_cost": 2.5825764938475184,
+  "applied": false,
+  "final_cost": 2.5825764938475184,
+  "solve_s": 0.3155
+ },
+ {
+  "instance": 100,
+  "greedy_cost": 16.965428299767325,
+  "optimum_cost": 16.965428299767325,
+  "quantum_valid": true,
+  "quantum_cost": 19.729817625567037,
+  "applied": false,
+  "final_cost": 16.965428299767325,
+  "solve_s": 0.34
+ },
+ {
+  "instance": 101,
+  "greedy_cost": 14.742787741868582,
+  "optimum_cost": 13.791496442671981,
+  "quantum_valid": true,
+  "quantum_cost": 18.870584788303248,
+  "applied": false,
+  "final_cost": 14.742787741868582,
+  "solve_s": 0.3119
+ },
+ {
+  "instance": 102,
+  "greedy_cost": 6.70111293137346,
+  "optimum_cost": 6.70111293137346,
+  "quantum_valid": true,
+  "quantum_cost": 15.24428088367222,
+  "applied": false,
+  "final_cost": 6.70111293137346,
+  "solve_s": 0.3403
+ },
+ {
+  "instance": 103,
+  "greedy_cost": 7.333006950045258,
+  "optimum_cost": 7.333006950045258,
+  "quantum_valid": true,
+  "quantum_cost": 15.983167814134237,
+  "applied": false,
+  "final_cost": 7.333006950045258,
+  "solve_s": 0.3438
+ },
+ {
+  "instance": 104,
+  "greedy_cost": 13.670500107021498,
+  "optimum_cost": 13.670500107021498,
+  "quantum_valid": true,
+  "quantum_cost": 13.670500107021498,
+  "applied": false,
+  "final_cost": 13.670500107021498,
+  "solve_s": 0.428
+ },
+ {
+  "instance": 105,
+  "greedy_cost": 10.476696251539414,
+  "optimum_cost": 10.476696251539414,
+  "quantum_valid": true,
+  "quantum_cost": 10.87867936024358,
+  "applied": false,
+  "final_cost": 10.476696251539414,
+  "solve_s": 0.336
+ },
+ {
+  "instance": 106,
+  "greedy_cost": 8.247779357240987,
+  "optimum_cost": 5.708466611877456,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 8.247779357240987,
+  "solve_s": 0.3243
+ },
+ {
+  "instance": 107,
+  "greedy_cost": 8.33257908239885,
+  "optimum_cost": 8.33257908239885,
+  "quantum_valid": true,
+  "quantum_cost": 16.6481435501654,
+  "applied": false,
+  "final_cost": 8.33257908239885,
+  "solve_s": 0.5153
+ },
+ {
+  "instance": 108,
+  "greedy_cost": 14.923557629210546,
+  "optimum_cost": 14.923557629210546,
+  "quantum_valid": true,
+  "quantum_cost": 14.923557629210546,
+  "applied": false,
+  "final_cost": 14.923557629210546,
+  "solve_s": 0.324
+ },
+ {
+  "instance": 109,
+  "greedy_cost": 15.338510564489429,
+  "optimum_cost": 15.338510564489429,
+  "quantum_valid": true,
+  "quantum_cost": 18.88041012212304,
+  "applied": false,
+  "final_cost": 15.338510564489429,
+  "solve_s": 0.34
+ },
+ {
+  "instance": 110,
+  "greedy_cost": 7.471941830359,
+  "optimum_cost": 7.471941830359,
+  "quantum_valid": true,
+  "quantum_cost": 7.471941830359,
+  "applied": false,
+  "final_cost": 7.471941830359,
+  "solve_s": 0.328
+ },
+ {
+  "instance": 111,
+  "greedy_cost": 10.95649562566082,
+  "optimum_cost": 10.95649562566082,
+  "quantum_valid": true,
+  "quantum_cost": 13.410783708992245,
+  "applied": false,
+  "final_cost": 10.95649562566082,
+  "solve_s": 0.3199
+ },
+ {
+  "instance": 112,
+  "greedy_cost": 15.86328440122661,
+  "optimum_cost": 15.86328440122661,
+  "quantum_valid": true,
+  "quantum_cost": 15.86328440122661,
+  "applied": false,
+  "final_cost": 15.86328440122661,
+  "solve_s": 0.3239
+ },
+ {
+  "instance": 113,
+  "greedy_cost": 15.394281228906246,
+  "optimum_cost": 15.364796731033156,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 15.394281228906246,
+  "solve_s": 0.3041
+ },
+ {
+  "instance": 114,
+  "greedy_cost": 11.571085633686618,
+  "optimum_cost": 11.571085633686618,
+  "quantum_valid": true,
+  "quantum_cost": 11.743826186767823,
+  "applied": false,
+  "final_cost": 11.571085633686618,
+  "solve_s": 0.3639
+ },
+ {
+  "instance": 115,
+  "greedy_cost": 17.44684645598784,
+  "optimum_cost": 14.295241562370009,
+  "quantum_valid": true,
+  "quantum_cost": 23.798591274418207,
+  "applied": false,
+  "final_cost": 17.44684645598784,
+  "solve_s": 0.3465
+ },
+ {
+  "instance": 116,
+  "greedy_cost": 18.319348492559737,
+  "optimum_cost": 15.383519588289802,
+  "quantum_valid": true,
+  "quantum_cost": 17.35575644661855,
+  "applied": true,
+  "final_cost": 17.35575644661855,
+  "solve_s": 0.3012
+ },
+ {
+  "instance": 117,
+  "greedy_cost": 7.9385023143276685,
+  "optimum_cost": 7.9385023143276685,
+  "quantum_valid": true,
+  "quantum_cost": 23.21600433340359,
+  "applied": false,
+  "final_cost": 7.9385023143276685,
+  "solve_s": 0.296
+ },
+ {
+  "instance": 118,
+  "greedy_cost": 20.577321269898153,
+  "optimum_cost": 15.844296617525782,
+  "quantum_valid": true,
+  "quantum_cost": 20.833889074510466,
+  "applied": false,
+  "final_cost": 20.577321269898153,
+  "solve_s": 0.2961
+ },
+ {
+  "instance": 119,
+  "greedy_cost": 11.047946627184503,
+  "optimum_cost": 11.047946627184503,
+  "quantum_valid": true,
+  "quantum_cost": 11.047946627184503,
+  "applied": false,
+  "final_cost": 11.047946627184503,
+  "solve_s": 0.308
+ },
+ {
+  "instance": 120,
+  "greedy_cost": 14.619535689339138,
+  "optimum_cost": 7.711287552907013,
+  "quantum_valid": true,
+  "quantum_cost": 10.536497365548078,
+  "applied": true,
+  "final_cost": 10.536497365548078,
+  "solve_s": 0.324
+ },
+ {
+  "instance": 121,
+  "greedy_cost": 12.54608373672601,
+  "optimum_cost": 7.40846998898227,
+  "quantum_valid": true,
+  "quantum_cost": 15.481845313945177,
+  "applied": false,
+  "final_cost": 12.54608373672601,
+  "solve_s": 0.3199
+ },
+ {
+  "instance": 122,
+  "greedy_cost": 14.011085024582144,
+  "optimum_cost": 14.011085024582144,
+  "quantum_valid": true,
+  "quantum_cost": 14.011085024582144,
+  "applied": false,
+  "final_cost": 14.011085024582144,
+  "solve_s": 0.3439
+ },
+ {
+  "instance": 123,
+  "greedy_cost": 19.91268612732605,
+  "optimum_cost": 15.483956871720887,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 19.91268612732605,
+  "solve_s": 0.3639
+ },
+ {
+  "instance": 124,
+  "greedy_cost": 8.564446634593462,
+  "optimum_cost": 8.564446634593462,
+  "quantum_valid": true,
+  "quantum_cost": 20.680219983516707,
+  "applied": false,
+  "final_cost": 8.564446634593462,
+  "solve_s": 0.3245
+ },
+ {
+  "instance": 125,
+  "greedy_cost": 10.625316975791486,
+  "optimum_cost": 10.625316975791486,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 10.625316975791486,
+  "solve_s": 0.3394
+ },
+ {
+  "instance": 126,
+  "greedy_cost": 24.243045787396937,
+  "optimum_cost": 23.896943598690967,
+  "quantum_valid": true,
+  "quantum_cost": 24.243045787396937,
+  "applied": false,
+  "final_cost": 24.243045787396937,
+  "solve_s": 0.4522
+ },
+ {
+  "instance": 127,
+  "greedy_cost": 13.770943228986503,
+  "optimum_cost": 13.380414888356803,
+  "quantum_valid": true,
+  "quantum_cost": 14.218771490616025,
+  "applied": false,
+  "final_cost": 13.770943228986503,
+  "solve_s": 0.3158
+ },
+ {
+  "instance": 128,
+  "greedy_cost": 17.90859876045227,
+  "optimum_cost": 17.90859876045227,
+  "quantum_valid": true,
+  "quantum_cost": 18.193194856236296,
+  "applied": false,
+  "final_cost": 17.90859876045227,
+  "solve_s": 0.3199
+ },
+ {
+  "instance": 129,
+  "greedy_cost": 19.443991177534855,
+  "optimum_cost": 16.261240891913843,
+  "quantum_valid": true,
+  "quantum_cost": 19.443991177534855,
+  "applied": false,
+  "final_cost": 19.443991177534855,
+  "solve_s": 0.4039
+ },
+ {
+  "instance": 130,
+  "greedy_cost": 8.955849671686051,
+  "optimum_cost": 8.955849671686051,
+  "quantum_valid": true,
+  "quantum_cost": 8.955849671686051,
+  "applied": false,
+  "final_cost": 8.955849671686051,
+  "solve_s": 0.4119
+ },
+ {
+  "instance": 131,
+  "greedy_cost": 12.930476763799968,
+  "optimum_cost": 12.82405079090028,
+  "quantum_valid": true,
+  "quantum_cost": 12.826915212044026,
+  "applied": true,
+  "final_cost": 12.826915212044026,
+  "solve_s": 0.3481
+ },
+ {
+  "instance": 132,
+  "greedy_cost": 15.332889008370259,
+  "optimum_cost": 15.331936651618534,
+  "quantum_valid": true,
+  "quantum_cost": 18.746126496650003,
+  "applied": false,
+  "final_cost": 15.332889008370259,
+  "solve_s": 0.3241
+ },
+ {
+  "instance": 133,
+  "greedy_cost": 9.501088792862427,
+  "optimum_cost": 9.501088792862427,
+  "quantum_valid": true,
+  "quantum_cost": 15.968303344072611,
+  "applied": false,
+  "final_cost": 9.501088792862427,
+  "solve_s": 0.3838
+ },
+ {
+  "instance": 134,
+  "greedy_cost": 10.235031960833792,
+  "optimum_cost": 10.235031960833792,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 10.235031960833792,
+  "solve_s": 0.3279
+ },
+ {
+  "instance": 135,
+  "greedy_cost": 10.38088785540159,
+  "optimum_cost": 7.439850004026328,
+  "quantum_valid": true,
+  "quantum_cost": 9.077196892561691,
+  "applied": true,
+  "final_cost": 9.077196892561691,
+  "solve_s": 0.3319
+ },
+ {
+  "instance": 136,
+  "greedy_cost": 8.945414047766313,
+  "optimum_cost": 8.945414047766313,
+  "quantum_valid": true,
+  "quantum_cost": 8.945414047766313,
+  "applied": false,
+  "final_cost": 8.945414047766313,
+  "solve_s": 0.3084
+ },
+ {
+  "instance": 137,
+  "greedy_cost": 9.790917583753806,
+  "optimum_cost": 9.790917583753806,
+  "quantum_valid": true,
+  "quantum_cost": 15.509686463729878,
+  "applied": false,
+  "final_cost": 9.790917583753806,
+  "solve_s": 0.3206
+ },
+ {
+  "instance": 138,
+  "greedy_cost": 13.024213277043145,
+  "optimum_cost": 10.955009049550817,
+  "quantum_valid": true,
+  "quantum_cost": 12.714844565294598,
+  "applied": true,
+  "final_cost": 12.714844565294598,
+  "solve_s": 0.3232
+ },
+ {
+  "instance": 139,
+  "greedy_cost": 17.98453736003553,
+  "optimum_cost": 10.407075020359938,
+  "quantum_valid": true,
+  "quantum_cost": 10.407075020359938,
+  "applied": true,
+  "final_cost": 10.407075020359938,
+  "solve_s": 0.3038
+ },
+ {
+  "instance": 140,
+  "greedy_cost": 6.456998606607069,
+  "optimum_cost": 6.456998606607069,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 6.456998606607069,
+  "solve_s": 0.32
+ },
+ {
+  "instance": 141,
+  "greedy_cost": 12.498395489891427,
+  "optimum_cost": 11.675481256425334,
+  "quantum_valid": true,
+  "quantum_cost": 11.675481256425334,
+  "applied": true,
+  "final_cost": 11.675481256425334,
+  "solve_s": 0.316
+ },
+ {
+  "instance": 142,
+  "greedy_cost": 11.636106169227055,
+  "optimum_cost": 11.636106169227055,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 11.636106169227055,
+  "solve_s": 0.2999
+ },
+ {
+  "instance": 143,
+  "greedy_cost": 17.5047177179486,
+  "optimum_cost": 10.328623189201036,
+  "quantum_valid": true,
+  "quantum_cost": 16.973417208513766,
+  "applied": true,
+  "final_cost": 16.973417208513766,
+  "solve_s": 0.32
+ },
+ {
+  "instance": 144,
+  "greedy_cost": 7.726791518035271,
+  "optimum_cost": 7.726791518035271,
+  "quantum_valid": true,
+  "quantum_cost": 7.726791518035271,
+  "applied": false,
+  "final_cost": 7.726791518035271,
+  "solve_s": 0.3361
+ },
+ {
+  "instance": 145,
+  "greedy_cost": 11.04467449542601,
+  "optimum_cost": 8.060499005974739,
+  "quantum_valid": true,
+  "quantum_cost": 11.04467449542601,
+  "applied": false,
+  "final_cost": 11.04467449542601,
+  "solve_s": 0.3959
+ },
+ {
+  "instance": 146,
+  "greedy_cost": 14.31641960500779,
+  "optimum_cost": 13.15764865769476,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 14.31641960500779,
+  "solve_s": 0.3159
+ },
+ {
+  "instance": 147,
+  "greedy_cost": 11.202646108260126,
+  "optimum_cost": 11.202646108260126,
+  "quantum_valid": true,
+  "quantum_cost": 15.513440930351134,
+  "applied": false,
+  "final_cost": 11.202646108260126,
+  "solve_s": 0.328
+ },
+ {
+  "instance": 148,
+  "greedy_cost": 8.045654216793714,
+  "optimum_cost": 8.045654216793714,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 8.045654216793714,
+  "solve_s": 0.328
+ },
+ {
+  "instance": 149,
+  "greedy_cost": 12.627992977487036,
+  "optimum_cost": 12.627992977487036,
+  "quantum_valid": true,
+  "quantum_cost": 15.295665650168539,
+  "applied": false,
+  "final_cost": 12.627992977487036,
+  "solve_s": 0.3359
+ },
+ {
+  "instance": 150,
+  "greedy_cost": 12.264021236133933,
+  "optimum_cost": 11.55548882444419,
+  "quantum_valid": true,
+  "quantum_cost": 11.55548882444419,
+  "applied": true,
+  "final_cost": 11.55548882444419,
+  "solve_s": 0.3081
+ },
+ {
+  "instance": 151,
+  "greedy_cost": 15.306489124820109,
+  "optimum_cost": 9.23648928854642,
+  "quantum_valid": true,
+  "quantum_cost": 9.641876427449638,
+  "applied": true,
+  "final_cost": 9.641876427449638,
+  "solve_s": 0.3119
+ },
+ {
+  "instance": 152,
+  "greedy_cost": 9.70426108395919,
+  "optimum_cost": 9.666125806285482,
+  "quantum_valid": true,
+  "quantum_cost": 9.666125806285482,
+  "applied": true,
+  "final_cost": 9.666125806285482,
+  "solve_s": 0.308
+ },
+ {
+  "instance": 153,
+  "greedy_cost": 18.923255418383174,
+  "optimum_cost": 15.776004131937436,
+  "quantum_valid": true,
+  "quantum_cost": 15.776004131937436,
+  "applied": true,
+  "final_cost": 15.776004131937436,
+  "solve_s": 0.3459
+ },
+ {
+  "instance": 154,
+  "greedy_cost": 19.1316701926787,
+  "optimum_cost": 16.07828538063133,
+  "quantum_valid": true,
+  "quantum_cost": 18.25956136645309,
+  "applied": true,
+  "final_cost": 18.25956136645309,
+  "solve_s": 0.3107
+ },
+ {
+  "instance": 155,
+  "greedy_cost": 19.612999250550764,
+  "optimum_cost": 19.612999250550764,
+  "quantum_valid": true,
+  "quantum_cost": 19.664298988750758,
+  "applied": false,
+  "final_cost": 19.612999250550764,
+  "solve_s": 0.6073
+ },
+ {
+  "instance": 156,
+  "greedy_cost": 13.213257149783479,
+  "optimum_cost": 11.392975959790922,
+  "quantum_valid": true,
+  "quantum_cost": 17.548191384951167,
+  "applied": false,
+  "final_cost": 13.213257149783479,
+  "solve_s": 0.4038
+ },
+ {
+  "instance": 157,
+  "greedy_cost": 10.36925604191187,
+  "optimum_cost": 10.36925604191187,
+  "quantum_valid": true,
+  "quantum_cost": 17.69567771936534,
+  "applied": false,
+  "final_cost": 10.36925604191187,
+  "solve_s": 0.32
+ },
+ {
+  "instance": 158,
+  "greedy_cost": 16.28923628552569,
+  "optimum_cost": 10.850059503531309,
+  "quantum_valid": true,
+  "quantum_cost": 10.850059503531309,
+  "applied": true,
+  "final_cost": 10.850059503531309,
+  "solve_s": 0.3838
+ },
+ {
+  "instance": 159,
+  "greedy_cost": 11.305263345709982,
+  "optimum_cost": 8.301572682447365,
+  "quantum_valid": true,
+  "quantum_cost": 8.348361003818045,
+  "applied": true,
+  "final_cost": 8.348361003818045,
+  "solve_s": 0.3763
+ },
+ {
+  "instance": 160,
+  "greedy_cost": 13.456289099844671,
+  "optimum_cost": 11.670470661072518,
+  "quantum_valid": true,
+  "quantum_cost": 11.670470661072518,
+  "applied": true,
+  "final_cost": 11.670470661072518,
+  "solve_s": 0.3838
+ },
+ {
+  "instance": 161,
+  "greedy_cost": 14.79370525136504,
+  "optimum_cost": 10.551624711817286,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 14.79370525136504,
+  "solve_s": 0.3407
+ },
+ {
+  "instance": 162,
+  "greedy_cost": 14.581966909699066,
+  "optimum_cost": 13.263656954439814,
+  "quantum_valid": true,
+  "quantum_cost": 15.275751885187063,
+  "applied": false,
+  "final_cost": 14.581966909699066,
+  "solve_s": 0.3388
+ },
+ {
+  "instance": 163,
+  "greedy_cost": 11.762714197758658,
+  "optimum_cost": 11.658774345417545,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 11.762714197758658,
+  "solve_s": 0.3366
+ },
+ {
+  "instance": 164,
+  "greedy_cost": 9.411720789955401,
+  "optimum_cost": 8.763177220143675,
+  "quantum_valid": true,
+  "quantum_cost": 9.411720789955401,
+  "applied": false,
+  "final_cost": 9.411720789955401,
+  "solve_s": 0.3439
+ },
+ {
+  "instance": 165,
+  "greedy_cost": 10.075682032780737,
+  "optimum_cost": 8.59308957146382,
+  "quantum_valid": true,
+  "quantum_cost": 15.730797891515154,
+  "applied": false,
+  "final_cost": 10.075682032780737,
+  "solve_s": 0.3999
+ },
+ {
+  "instance": 166,
+  "greedy_cost": 17.672563388907484,
+  "optimum_cost": 13.680391643075726,
+  "quantum_valid": true,
+  "quantum_cost": 17.269429910513,
+  "applied": true,
+  "final_cost": 17.269429910513,
+  "solve_s": 0.3962
+ },
+ {
+  "instance": 167,
+  "greedy_cost": 11.35316398048183,
+  "optimum_cost": 9.132212174788151,
+  "quantum_valid": true,
+  "quantum_cost": 9.132212174788151,
+  "applied": true,
+  "final_cost": 9.132212174788151,
+  "solve_s": 0.4759
+ },
+ {
+  "instance": 168,
+  "greedy_cost": 12.315027306155933,
+  "optimum_cost": 12.315027306155933,
+  "quantum_valid": true,
+  "quantum_cost": 14.213214875254119,
+  "applied": false,
+  "final_cost": 12.315027306155933,
+  "solve_s": 0.3675
+ },
+ {
+  "instance": 169,
+  "greedy_cost": 16.21893379725787,
+  "optimum_cost": 14.296047223687703,
+  "quantum_valid": true,
+  "quantum_cost": 18.974438105878793,
+  "applied": false,
+  "final_cost": 16.21893379725787,
+  "solve_s": 0.3241
+ },
+ {
+  "instance": 170,
+  "greedy_cost": 10.759670670025011,
+  "optimum_cost": 10.147729038586476,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 10.759670670025011,
+  "solve_s": 0.316
+ },
+ {
+  "instance": 171,
+  "greedy_cost": 11.037314706733103,
+  "optimum_cost": 10.16602614178265,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 11.037314706733103,
+  "solve_s": 0.3518
+ },
+ {
+  "instance": 172,
+  "greedy_cost": 15.790061091170957,
+  "optimum_cost": 12.237484001356393,
+  "quantum_valid": true,
+  "quantum_cost": 12.314651725374613,
+  "applied": true,
+  "final_cost": 12.314651725374613,
+  "solve_s": 0.3642
+ },
+ {
+  "instance": 173,
+  "greedy_cost": 14.454729915918477,
+  "optimum_cost": 14.454729915918477,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 14.454729915918477,
+  "solve_s": 0.3158
+ },
+ {
+  "instance": 174,
+  "greedy_cost": 14.302051755855377,
+  "optimum_cost": 14.302051755855377,
+  "quantum_valid": true,
+  "quantum_cost": 15.144604267720585,
+  "applied": false,
+  "final_cost": 14.302051755855377,
+  "solve_s": 0.324
+ },
+ {
+  "instance": 175,
+  "greedy_cost": 8.930701622666064,
+  "optimum_cost": 8.930701622666064,
+  "quantum_valid": true,
+  "quantum_cost": 8.930701622666064,
+  "applied": false,
+  "final_cost": 8.930701622666064,
+  "solve_s": 0.3241
+ },
+ {
+  "instance": 176,
+  "greedy_cost": 14.173003859511983,
+  "optimum_cost": 11.196864636814785,
+  "quantum_valid": true,
+  "quantum_cost": 20.10062399504171,
+  "applied": false,
+  "final_cost": 14.173003859511983,
+  "solve_s": 0.3517
+ },
+ {
+  "instance": 177,
+  "greedy_cost": 5.937773677390295,
+  "optimum_cost": 5.889500860077617,
+  "quantum_valid": true,
+  "quantum_cost": 5.889500860077617,
+  "applied": true,
+  "final_cost": 5.889500860077617,
+  "solve_s": 0.3603
+ },
+ {
+  "instance": 178,
+  "greedy_cost": 17.602769263867337,
+  "optimum_cost": 16.800840367447986,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 17.602769263867337,
+  "solve_s": 0.3396
+ },
+ {
+  "instance": 179,
+  "greedy_cost": 16.27738757925282,
+  "optimum_cost": 11.004726440979173,
+  "quantum_valid": true,
+  "quantum_cost": 11.004726440979173,
+  "applied": true,
+  "final_cost": 11.004726440979173,
+  "solve_s": 0.2722
+ },
+ {
+  "instance": 180,
+  "greedy_cost": 15.180091635939881,
+  "optimum_cost": 9.717271875804554,
+  "quantum_valid": true,
+  "quantum_cost": 10.977159997734047,
+  "applied": true,
+  "final_cost": 10.977159997734047,
+  "solve_s": 0.3438
+ },
+ {
+  "instance": 181,
+  "greedy_cost": 16.958726885963138,
+  "optimum_cost": 15.722176480965288,
+  "quantum_valid": true,
+  "quantum_cost": 15.853721994376116,
+  "applied": true,
+  "final_cost": 15.853721994376116,
+  "solve_s": 0.3239
+ },
+ {
+  "instance": 182,
+  "greedy_cost": 9.94040821333201,
+  "optimum_cost": 9.824504456196959,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 9.94040821333201,
+  "solve_s": 0.3199
+ },
+ {
+  "instance": 183,
+  "greedy_cost": 13.939400045866147,
+  "optimum_cost": 12.77430398463068,
+  "quantum_valid": true,
+  "quantum_cost": 12.77430398463068,
+  "applied": true,
+  "final_cost": 12.77430398463068,
+  "solve_s": 0.312
+ },
+ {
+  "instance": 184,
+  "greedy_cost": 12.558763478242632,
+  "optimum_cost": 11.278372799069192,
+  "quantum_valid": true,
+  "quantum_cost": 11.795396979897982,
+  "applied": true,
+  "final_cost": 11.795396979897982,
+  "solve_s": 0.3201
+ },
+ {
+  "instance": 185,
+  "greedy_cost": 14.226959656794355,
+  "optimum_cost": 13.914245297259422,
+  "quantum_valid": true,
+  "quantum_cost": 14.226959656794355,
+  "applied": false,
+  "final_cost": 14.226959656794355,
+  "solve_s": 0.3722
+ },
+ {
+  "instance": 186,
+  "greedy_cost": 10.568725213314226,
+  "optimum_cost": 10.568725213314226,
+  "quantum_valid": true,
+  "quantum_cost": 13.959620314377828,
+  "applied": false,
+  "final_cost": 10.568725213314226,
+  "solve_s": 0.3317
+ },
+ {
+  "instance": 187,
+  "greedy_cost": 15.386594244670443,
+  "optimum_cost": 15.03461347596107,
+  "quantum_valid": true,
+  "quantum_cost": 15.03461347596107,
+  "applied": true,
+  "final_cost": 15.03461347596107,
+  "solve_s": 0.3119
+ },
+ {
+  "instance": 188,
+  "greedy_cost": 6.602655790116948,
+  "optimum_cost": 6.602655790116948,
+  "quantum_valid": true,
+  "quantum_cost": 9.02824152528384,
+  "applied": false,
+  "final_cost": 6.602655790116948,
+  "solve_s": 0.3278
+ },
+ {
+  "instance": 189,
+  "greedy_cost": 16.696254746260266,
+  "optimum_cost": 15.351303745215812,
+  "quantum_valid": true,
+  "quantum_cost": 15.689563341812068,
+  "applied": true,
+  "final_cost": 15.689563341812068,
+  "solve_s": 0.3241
+ },
+ {
+  "instance": 190,
+  "greedy_cost": 11.71687823830094,
+  "optimum_cost": 11.71687823830094,
+  "quantum_valid": true,
+  "quantum_cost": 18.716970529693405,
+  "applied": false,
+  "final_cost": 11.71687823830094,
+  "solve_s": 0.3161
+ },
+ {
+  "instance": 191,
+  "greedy_cost": 14.692833994262015,
+  "optimum_cost": 14.692833994262015,
+  "quantum_valid": true,
+  "quantum_cost": 18.694941388615906,
+  "applied": false,
+  "final_cost": 14.692833994262015,
+  "solve_s": 0.3397
+ },
+ {
+  "instance": 192,
+  "greedy_cost": 12.979160270543387,
+  "optimum_cost": 12.599686816412078,
+  "quantum_valid": true,
+  "quantum_cost": 12.599686816412078,
+  "applied": true,
+  "final_cost": 12.599686816412078,
+  "solve_s": 0.324
+ },
+ {
+  "instance": 193,
+  "greedy_cost": 8.364598361543607,
+  "optimum_cost": 8.364598361543607,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 8.364598361543607,
+  "solve_s": 0.3323
+ },
+ {
+  "instance": 194,
+  "greedy_cost": 10.08881539022956,
+  "optimum_cost": 7.554009583653876,
+  "quantum_valid": true,
+  "quantum_cost": 7.554009583653876,
+  "applied": true,
+  "final_cost": 7.554009583653876,
+  "solve_s": 0.4795
+ },
+ {
+  "instance": 195,
+  "greedy_cost": 10.721140562500837,
+  "optimum_cost": 10.721140562500837,
+  "quantum_valid": true,
+  "quantum_cost": 10.721140562500837,
+  "applied": false,
+  "final_cost": 10.721140562500837,
+  "solve_s": 0.3279
+ },
+ {
+  "instance": 196,
+  "greedy_cost": 8.682614973103092,
+  "optimum_cost": 8.682614973103092,
+  "quantum_valid": true,
+  "quantum_cost": 8.682614973103092,
+  "applied": false,
+  "final_cost": 8.682614973103092,
+  "solve_s": 0.3562
+ },
+ {
+  "instance": 197,
+  "greedy_cost": 17.263412180167226,
+  "optimum_cost": 17.263412180167226,
+  "quantum_valid": true,
+  "quantum_cost": 17.263412180167226,
+  "applied": false,
+  "final_cost": 17.263412180167226,
+  "solve_s": 0.3602
+ },
+ {
+  "instance": 198,
+  "greedy_cost": 10.72542235297685,
+  "optimum_cost": 10.72542235297685,
+  "quantum_valid": true,
+  "quantum_cost": 16.659299184467265,
+  "applied": false,
+  "final_cost": 10.72542235297685,
+  "solve_s": 0.576
+ },
+ {
+  "instance": 199,
+  "greedy_cost": 9.07776549247471,
+  "optimum_cost": 7.315181200418092,
+  "quantum_valid": true,
+  "quantum_cost": 13.298376941588584,
+  "applied": false,
+  "final_cost": 9.07776549247471,
+  "solve_s": 0.3165
+ },
+ {
+  "instance": 200,
+  "greedy_cost": 11.960498524953831,
+  "optimum_cost": 11.960498524953831,
+  "quantum_valid": true,
+  "quantum_cost": 12.461826176277594,
+  "applied": false,
+  "final_cost": 11.960498524953831,
+  "solve_s": 0.363
+ },
+ {
+  "instance": 201,
+  "greedy_cost": 14.41571983253117,
+  "optimum_cost": 14.41571983253117,
+  "quantum_valid": true,
+  "quantum_cost": 15.122111174568582,
+  "applied": false,
+  "final_cost": 14.41571983253117,
+  "solve_s": 0.3199
+ },
+ {
+  "instance": 202,
+  "greedy_cost": 14.453573617035145,
+  "optimum_cost": 14.453573617035145,
+  "quantum_valid": true,
+  "quantum_cost": 18.266861898704615,
+  "applied": false,
+  "final_cost": 14.453573617035145,
+  "solve_s": 0.3124
+ },
+ {
+  "instance": 203,
+  "greedy_cost": 20.626526473397064,
+  "optimum_cost": 20.03924525361464,
+  "quantum_valid": true,
+  "quantum_cost": 20.03924525361464,
+  "applied": true,
+  "final_cost": 20.03924525361464,
+  "solve_s": 0.3463
+ },
+ {
+  "instance": 204,
+  "greedy_cost": 14.457849267043159,
+  "optimum_cost": 14.457849267043159,
+  "quantum_valid": true,
+  "quantum_cost": 17.428119525869736,
+  "applied": false,
+  "final_cost": 14.457849267043159,
+  "solve_s": 0.3213
+ },
+ {
+  "instance": 205,
+  "greedy_cost": 8.97602103201786,
+  "optimum_cost": 8.648668343191117,
+  "quantum_valid": true,
+  "quantum_cost": 8.97602103201786,
+  "applied": false,
+  "final_cost": 8.97602103201786,
+  "solve_s": 0.3143
+ },
+ {
+  "instance": 206,
+  "greedy_cost": 9.879876172878605,
+  "optimum_cost": 8.218545330378447,
+  "quantum_valid": true,
+  "quantum_cost": 8.218545330378447,
+  "applied": true,
+  "final_cost": 8.218545330378447,
+  "solve_s": 0.4791
+ },
+ {
+  "instance": 207,
+  "greedy_cost": 5.969127260523226,
+  "optimum_cost": 5.969127260523226,
+  "quantum_valid": true,
+  "quantum_cost": 13.830101201168091,
+  "applied": false,
+  "final_cost": 5.969127260523226,
+  "solve_s": 0.3375
+ },
+ {
+  "instance": 208,
+  "greedy_cost": 5.968592101408245,
+  "optimum_cost": 5.968592101408245,
+  "quantum_valid": true,
+  "quantum_cost": 18.27868671414052,
+  "applied": false,
+  "final_cost": 5.968592101408245,
+  "solve_s": 0.4768
+ },
+ {
+  "instance": 209,
+  "greedy_cost": 15.56712854262933,
+  "optimum_cost": 12.431239706323343,
+  "quantum_valid": true,
+  "quantum_cost": 14.305985033487495,
+  "applied": true,
+  "final_cost": 14.305985033487495,
+  "solve_s": 0.3401
+ },
+ {
+  "instance": 210,
+  "greedy_cost": 9.946968895359472,
+  "optimum_cost": 9.946968895359472,
+  "quantum_valid": true,
+  "quantum_cost": 13.104504094845003,
+  "applied": false,
+  "final_cost": 9.946968895359472,
+  "solve_s": 0.3487
+ },
+ {
+  "instance": 211,
+  "greedy_cost": 12.95997157888325,
+  "optimum_cost": 8.826081267043929,
+  "quantum_valid": true,
+  "quantum_cost": 18.576569622350295,
+  "applied": false,
+  "final_cost": 12.95997157888325,
+  "solve_s": 0.3674
+ },
+ {
+  "instance": 212,
+  "greedy_cost": 20.53508699063127,
+  "optimum_cost": 19.101165581074152,
+  "quantum_valid": true,
+  "quantum_cost": 19.101165581074152,
+  "applied": true,
+  "final_cost": 19.101165581074152,
+  "solve_s": 0.4199
+ },
+ {
+  "instance": 213,
+  "greedy_cost": 7.237904199252529,
+  "optimum_cost": 7.237904199252529,
+  "quantum_valid": true,
+  "quantum_cost": 18.071647786384464,
+  "applied": false,
+  "final_cost": 7.237904199252529,
+  "solve_s": 0.361
+ },
+ {
+  "instance": 214,
+  "greedy_cost": 14.91285878536085,
+  "optimum_cost": 14.858734968834483,
+  "quantum_valid": true,
+  "quantum_cost": 22.293088888283698,
+  "applied": false,
+  "final_cost": 14.91285878536085,
+  "solve_s": 0.3188
+ },
+ {
+  "instance": 215,
+  "greedy_cost": 11.080360831984681,
+  "optimum_cost": 10.706375338528927,
+  "quantum_valid": true,
+  "quantum_cost": 17.99056272515344,
+  "applied": false,
+  "final_cost": 11.080360831984681,
+  "solve_s": 0.3359
+ },
+ {
+  "instance": 216,
+  "greedy_cost": 14.270556655955073,
+  "optimum_cost": 9.88022931983391,
+  "quantum_valid": true,
+  "quantum_cost": 9.88022931983391,
+  "applied": true,
+  "final_cost": 9.88022931983391,
+  "solve_s": 0.3568
+ },
+ {
+  "instance": 217,
+  "greedy_cost": 12.27325835439223,
+  "optimum_cost": 12.27325835439223,
+  "quantum_valid": true,
+  "quantum_cost": 12.27325835439223,
+  "applied": false,
+  "final_cost": 12.27325835439223,
+  "solve_s": 0.3915
+ },
+ {
+  "instance": 218,
+  "greedy_cost": 8.055709113472087,
+  "optimum_cost": 8.055709113472087,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 8.055709113472087,
+  "solve_s": 0.5999
+ },
+ {
+  "instance": 219,
+  "greedy_cost": 18.15482542538691,
+  "optimum_cost": 10.91841177287807,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 18.15482542538691,
+  "solve_s": 0.4476
+ },
+ {
+  "instance": 220,
+  "greedy_cost": 15.272144507778936,
+  "optimum_cost": 13.101038199578655,
+  "quantum_valid": true,
+  "quantum_cost": 13.11868419776812,
+  "applied": true,
+  "final_cost": 13.11868419776812,
+  "solve_s": 0.3199
+ },
+ {
+  "instance": 221,
+  "greedy_cost": 13.173767835789302,
+  "optimum_cost": 12.48993375096911,
+  "quantum_valid": true,
+  "quantum_cost": 13.173767835789302,
+  "applied": false,
+  "final_cost": 13.173767835789302,
+  "solve_s": 0.3361
+ },
+ {
+  "instance": 222,
+  "greedy_cost": 11.118888030155025,
+  "optimum_cost": 10.650654922173194,
+  "quantum_valid": true,
+  "quantum_cost": 10.650654922173194,
+  "applied": true,
+  "final_cost": 10.650654922173194,
+  "solve_s": 0.4247
+ },
+ {
+  "instance": 223,
+  "greedy_cost": 13.230707310868649,
+  "optimum_cost": 13.230707310868649,
+  "quantum_valid": true,
+  "quantum_cost": 13.230707310868649,
+  "applied": false,
+  "final_cost": 13.230707310868649,
+  "solve_s": 0.4631
+ },
+ {
+  "instance": 224,
+  "greedy_cost": 12.647836003490829,
+  "optimum_cost": 8.401167179717858,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 12.647836003490829,
+  "solve_s": 0.3758
+ },
+ {
+  "instance": 225,
+  "greedy_cost": 15.921488724216584,
+  "optimum_cost": 15.921488724216584,
+  "quantum_valid": true,
+  "quantum_cost": 17.968108111706613,
+  "applied": false,
+  "final_cost": 15.921488724216584,
+  "solve_s": 0.416
+ },
+ {
+  "instance": 226,
+  "greedy_cost": 8.790892164172046,
+  "optimum_cost": 8.790892164172046,
+  "quantum_valid": true,
+  "quantum_cost": 13.098261942796874,
+  "applied": false,
+  "final_cost": 8.790892164172046,
+  "solve_s": 0.3326
+ },
+ {
+  "instance": 227,
+  "greedy_cost": 19.692592709855965,
+  "optimum_cost": 17.442352989303732,
+  "quantum_valid": true,
+  "quantum_cost": 19.23856148473711,
+  "applied": true,
+  "final_cost": 19.23856148473711,
+  "solve_s": 0.3554
+ },
+ {
+  "instance": 228,
+  "greedy_cost": 6.754019133829693,
+  "optimum_cost": 6.754019133829693,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 6.754019133829693,
+  "solve_s": 0.3796
+ },
+ {
+  "instance": 229,
+  "greedy_cost": 12.530795946326869,
+  "optimum_cost": 11.122319116265151,
+  "quantum_valid": true,
+  "quantum_cost": 22.712019857614827,
+  "applied": false,
+  "final_cost": 12.530795946326869,
+  "solve_s": 0.316
+ },
+ {
+  "instance": 230,
+  "greedy_cost": 20.13239044120141,
+  "optimum_cost": 19.755014541096926,
+  "quantum_valid": true,
+  "quantum_cost": 20.025516111099453,
+  "applied": true,
+  "final_cost": 20.025516111099453,
+  "solve_s": 0.332
+ },
+ {
+  "instance": 231,
+  "greedy_cost": 9.432043624237764,
+  "optimum_cost": 9.432043624237764,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 9.432043624237764,
+  "solve_s": 0.348
+ },
+ {
+  "instance": 232,
+  "greedy_cost": 6.963702557134206,
+  "optimum_cost": 6.963702557134206,
+  "quantum_valid": true,
+  "quantum_cost": 14.273834302350407,
+  "applied": false,
+  "final_cost": 6.963702557134206,
+  "solve_s": 0.3759
+ },
+ {
+  "instance": 233,
+  "greedy_cost": 8.524440707258817,
+  "optimum_cost": 8.524440707258817,
+  "quantum_valid": true,
+  "quantum_cost": 20.376070385953025,
+  "applied": false,
+  "final_cost": 8.524440707258817,
+  "solve_s": 0.3441
+ },
+ {
+  "instance": 234,
+  "greedy_cost": 16.042016209930267,
+  "optimum_cost": 14.07054066449621,
+  "quantum_valid": true,
+  "quantum_cost": 14.07054066449621,
+  "applied": true,
+  "final_cost": 14.07054066449621,
+  "solve_s": 0.4441
+ },
+ {
+  "instance": 235,
+  "greedy_cost": 17.605492612388815,
+  "optimum_cost": 13.409137141484655,
+  "quantum_valid": true,
+  "quantum_cost": 13.700389834363305,
+  "applied": true,
+  "final_cost": 13.700389834363305,
+  "solve_s": 0.356
+ },
+ {
+  "instance": 236,
+  "greedy_cost": 8.027911928920503,
+  "optimum_cost": 8.027911928920503,
+  "quantum_valid": true,
+  "quantum_cost": 8.027911928920503,
+  "applied": false,
+  "final_cost": 8.027911928920503,
+  "solve_s": 0.396
+ },
+ {
+  "instance": 237,
+  "greedy_cost": 10.765817230767414,
+  "optimum_cost": 10.739043622074966,
+  "quantum_valid": true,
+  "quantum_cost": 10.765817230767414,
+  "applied": false,
+  "final_cost": 10.765817230767414,
+  "solve_s": 0.364
+ },
+ {
+  "instance": 238,
+  "greedy_cost": 10.916064963390456,
+  "optimum_cost": 9.604395263821646,
+  "quantum_valid": true,
+  "quantum_cost": 14.078383957882952,
+  "applied": false,
+  "final_cost": 10.916064963390456,
+  "solve_s": 0.4357
+ },
+ {
+  "instance": 239,
+  "greedy_cost": 13.015928771855595,
+  "optimum_cost": 9.724735078740975,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 13.015928771855595,
+  "solve_s": 0.3704
+ },
+ {
+  "instance": 240,
+  "greedy_cost": 12.979658161833354,
+  "optimum_cost": 12.08754236588264,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 12.979658161833354,
+  "solve_s": 0.4057
+ },
+ {
+  "instance": 241,
+  "greedy_cost": 6.7148350749204635,
+  "optimum_cost": 6.7148350749204635,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 6.7148350749204635,
+  "solve_s": 0.3481
+ },
+ {
+  "instance": 242,
+  "greedy_cost": 7.422619992306894,
+  "optimum_cost": 7.422619992306894,
+  "quantum_valid": true,
+  "quantum_cost": 12.207784571771239,
+  "applied": false,
+  "final_cost": 7.422619992306894,
+  "solve_s": 0.4438
+ },
+ {
+  "instance": 243,
+  "greedy_cost": 11.457498934444029,
+  "optimum_cost": 11.260868928329092,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 11.457498934444029,
+  "solve_s": 0.412
+ },
+ {
+  "instance": 244,
+  "greedy_cost": 12.03539555527236,
+  "optimum_cost": 12.03539555527236,
+  "quantum_valid": true,
+  "quantum_cost": 12.675448834261326,
+  "applied": false,
+  "final_cost": 12.03539555527236,
+  "solve_s": 0.3398
+ },
+ {
+  "instance": 245,
+  "greedy_cost": 8.337556148066275,
+  "optimum_cost": 8.08474590267028,
+  "quantum_valid": true,
+  "quantum_cost": 8.337556148066275,
+  "applied": false,
+  "final_cost": 8.337556148066275,
+  "solve_s": 0.3439
+ },
+ {
+  "instance": 246,
+  "greedy_cost": 15.546556842878129,
+  "optimum_cost": 15.546556842878129,
+  "quantum_valid": true,
+  "quantum_cost": 19.004774254320523,
+  "applied": false,
+  "final_cost": 15.546556842878129,
+  "solve_s": 0.4478
+ },
+ {
+  "instance": 247,
+  "greedy_cost": 17.85890210671647,
+  "optimum_cost": 17.548918628663053,
+  "quantum_valid": true,
+  "quantum_cost": 17.548918628663053,
+  "applied": true,
+  "final_cost": 17.548918628663053,
+  "solve_s": 0.3367
+ },
+ {
+  "instance": 248,
+  "greedy_cost": 19.27476976306034,
+  "optimum_cost": 17.498864167966296,
+  "quantum_valid": true,
+  "quantum_cost": 17.498864167966296,
+  "applied": true,
+  "final_cost": 17.498864167966296,
+  "solve_s": 0.4475
+ },
+ {
+  "instance": 249,
+  "greedy_cost": 8.453022770064505,
+  "optimum_cost": 8.453022770064505,
+  "quantum_valid": true,
+  "quantum_cost": 8.453022770064505,
+  "applied": false,
+  "final_cost": 8.453022770064505,
+  "solve_s": 0.3796
+ },
+ {
+  "instance": 250,
+  "greedy_cost": 14.308058788058785,
+  "optimum_cost": 13.662617399064032,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 14.308058788058785,
+  "solve_s": 0.3917
+ },
+ {
+  "instance": 251,
+  "greedy_cost": 11.151110541667254,
+  "optimum_cost": 11.151110541667254,
+  "quantum_valid": true,
+  "quantum_cost": 16.40841020890994,
+  "applied": false,
+  "final_cost": 11.151110541667254,
+  "solve_s": 0.3241
+ },
+ {
+  "instance": 252,
+  "greedy_cost": 16.19080274914456,
+  "optimum_cost": 10.770650666673589,
+  "quantum_valid": true,
+  "quantum_cost": 14.830464299425632,
+  "applied": true,
+  "final_cost": 14.830464299425632,
+  "solve_s": 0.3187
+ },
+ {
+  "instance": 253,
+  "greedy_cost": 6.116523345578699,
+  "optimum_cost": 6.116523345578699,
+  "quantum_valid": true,
+  "quantum_cost": 6.116523345578699,
+  "applied": false,
+  "final_cost": 6.116523345578699,
+  "solve_s": 0.3291
+ },
+ {
+  "instance": 254,
+  "greedy_cost": 10.09056644343255,
+  "optimum_cost": 10.09056644343255,
+  "quantum_valid": true,
+  "quantum_cost": 15.098139488157244,
+  "applied": false,
+  "final_cost": 10.09056644343255,
+  "solve_s": 0.308
+ },
+ {
+  "instance": 255,
+  "greedy_cost": 8.232655786151764,
+  "optimum_cost": 8.232655786151764,
+  "quantum_valid": true,
+  "quantum_cost": 8.232655786151764,
+  "applied": false,
+  "final_cost": 8.232655786151764,
+  "solve_s": 0.336
+ },
+ {
+  "instance": 256,
+  "greedy_cost": 12.562086677218932,
+  "optimum_cost": 10.217443244395998,
+  "quantum_valid": true,
+  "quantum_cost": 10.509686273598431,
+  "applied": true,
+  "final_cost": 10.509686273598431,
+  "solve_s": 0.316
+ },
+ {
+  "instance": 257,
+  "greedy_cost": 14.812913325928097,
+  "optimum_cost": 12.888081212480278,
+  "quantum_valid": true,
+  "quantum_cost": 12.888081212480278,
+  "applied": true,
+  "final_cost": 12.888081212480278,
+  "solve_s": 0.3239
+ },
+ {
+  "instance": 258,
+  "greedy_cost": 11.035296006015491,
+  "optimum_cost": 11.035296006015491,
+  "quantum_valid": true,
+  "quantum_cost": 15.611882460447143,
+  "applied": false,
+  "final_cost": 11.035296006015491,
+  "solve_s": 0.3359
+ },
+ {
+  "instance": 259,
+  "greedy_cost": 11.95788463723804,
+  "optimum_cost": 7.781113631560916,
+  "quantum_valid": true,
+  "quantum_cost": 7.781113631560916,
+  "applied": true,
+  "final_cost": 7.781113631560916,
+  "solve_s": 0.3204
+ },
+ {
+  "instance": 260,
+  "greedy_cost": 10.821124897390177,
+  "optimum_cost": 10.564832893577599,
+  "quantum_valid": true,
+  "quantum_cost": 18.416098537659813,
+  "applied": false,
+  "final_cost": 10.821124897390177,
+  "solve_s": 0.3247
+ },
+ {
+  "instance": 261,
+  "greedy_cost": 15.697512300599426,
+  "optimum_cost": 15.004743290438599,
+  "quantum_valid": true,
+  "quantum_cost": 15.107115572180708,
+  "applied": true,
+  "final_cost": 15.107115572180708,
+  "solve_s": 0.4552
+ },
+ {
+  "instance": 262,
+  "greedy_cost": 9.191536053865985,
+  "optimum_cost": 8.074635430819336,
+  "quantum_valid": true,
+  "quantum_cost": 14.910984442125947,
+  "applied": false,
+  "final_cost": 9.191536053865985,
+  "solve_s": 0.3558
+ },
+ {
+  "instance": 263,
+  "greedy_cost": 16.904379487854538,
+  "optimum_cost": 16.7306195732122,
+  "quantum_valid": true,
+  "quantum_cost": 17.879050574743708,
+  "applied": false,
+  "final_cost": 16.904379487854538,
+  "solve_s": 0.352
+ },
+ {
+  "instance": 264,
+  "greedy_cost": 17.47156955088952,
+  "optimum_cost": 13.951400330921782,
+  "quantum_valid": true,
+  "quantum_cost": 13.951400330921782,
+  "applied": true,
+  "final_cost": 13.951400330921782,
+  "solve_s": 0.3118
+ },
+ {
+  "instance": 265,
+  "greedy_cost": 7.06616514424363,
+  "optimum_cost": 7.06616514424363,
+  "quantum_valid": true,
+  "quantum_cost": 7.06616514424363,
+  "applied": false,
+  "final_cost": 7.06616514424363,
+  "solve_s": 0.3124
+ },
+ {
+  "instance": 266,
+  "greedy_cost": 15.704333912597479,
+  "optimum_cost": 14.091804503574728,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 15.704333912597479,
+  "solve_s": 0.3236
+ },
+ {
+  "instance": 267,
+  "greedy_cost": 19.95982393761748,
+  "optimum_cost": 16.435345461175885,
+  "quantum_valid": true,
+  "quantum_cost": 19.95982393761748,
+  "applied": false,
+  "final_cost": 19.95982393761748,
+  "solve_s": 0.3638
+ },
+ {
+  "instance": 268,
+  "greedy_cost": 24.532191729276697,
+  "optimum_cost": 24.464860731114214,
+  "quantum_valid": true,
+  "quantum_cost": 25.118240226649547,
+  "applied": false,
+  "final_cost": 24.532191729276697,
+  "solve_s": 0.3478
+ },
+ {
+  "instance": 269,
+  "greedy_cost": 14.166966070397603,
+  "optimum_cost": 14.166966070397603,
+  "quantum_valid": true,
+  "quantum_cost": 14.166966070397603,
+  "applied": false,
+  "final_cost": 14.166966070397603,
+  "solve_s": 0.3203
+ },
+ {
+  "instance": 270,
+  "greedy_cost": 12.949039581069753,
+  "optimum_cost": 7.9746219030853025,
+  "quantum_valid": true,
+  "quantum_cost": 7.9746219030853025,
+  "applied": true,
+  "final_cost": 7.9746219030853025,
+  "solve_s": 0.3198
+ },
+ {
+  "instance": 271,
+  "greedy_cost": 9.245737800520239,
+  "optimum_cost": 8.592519084747678,
+  "quantum_valid": true,
+  "quantum_cost": 8.592519084747678,
+  "applied": true,
+  "final_cost": 8.592519084747678,
+  "solve_s": 0.3398
+ },
+ {
+  "instance": 272,
+  "greedy_cost": 17.57104233294811,
+  "optimum_cost": 16.625667176106916,
+  "quantum_valid": true,
+  "quantum_cost": 16.625667176106916,
+  "applied": true,
+  "final_cost": 16.625667176106916,
+  "solve_s": 0.3963
+ },
+ {
+  "instance": 273,
+  "greedy_cost": 16.98961762242926,
+  "optimum_cost": 16.642740079329748,
+  "quantum_valid": true,
+  "quantum_cost": 18.436703625567006,
+  "applied": false,
+  "final_cost": 16.98961762242926,
+  "solve_s": 0.3622
+ },
+ {
+  "instance": 274,
+  "greedy_cost": 9.184661954923003,
+  "optimum_cost": 8.770574007640267,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 9.184661954923003,
+  "solve_s": 0.3334
+ },
+ {
+  "instance": 275,
+  "greedy_cost": 17.409077314199475,
+  "optimum_cost": 17.409077314199475,
+  "quantum_valid": true,
+  "quantum_cost": 17.409077314199475,
+  "applied": false,
+  "final_cost": 17.409077314199475,
+  "solve_s": 0.3558
+ },
+ {
+  "instance": 276,
+  "greedy_cost": 14.658178633421919,
+  "optimum_cost": 13.755543405827089,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 14.658178633421919,
+  "solve_s": 0.324
+ },
+ {
+  "instance": 277,
+  "greedy_cost": 10.878595634470157,
+  "optimum_cost": 10.32033927014314,
+  "quantum_valid": true,
+  "quantum_cost": 10.32033927014314,
+  "applied": true,
+  "final_cost": 10.32033927014314,
+  "solve_s": 0.3076
+ },
+ {
+  "instance": 278,
+  "greedy_cost": 10.93435334434998,
+  "optimum_cost": 10.93435334434998,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 10.93435334434998,
+  "solve_s": 0.4003
+ },
+ {
+  "instance": 279,
+  "greedy_cost": 7.756944576297427,
+  "optimum_cost": 7.756944576297427,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 7.756944576297427,
+  "solve_s": 0.344
+ },
+ {
+  "instance": 280,
+  "greedy_cost": 19.49894630118837,
+  "optimum_cost": 12.486941072970271,
+  "quantum_valid": true,
+  "quantum_cost": 16.217385688386468,
+  "applied": true,
+  "final_cost": 16.217385688386468,
+  "solve_s": 0.328
+ },
+ {
+  "instance": 281,
+  "greedy_cost": 13.558447865993873,
+  "optimum_cost": 12.73626331360887,
+  "quantum_valid": true,
+  "quantum_cost": 12.73626331360887,
+  "applied": true,
+  "final_cost": 12.73626331360887,
+  "solve_s": 0.3239
+ },
+ {
+  "instance": 282,
+  "greedy_cost": 11.559818415786646,
+  "optimum_cost": 11.559818415786646,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 11.559818415786646,
+  "solve_s": 0.3422
+ },
+ {
+  "instance": 283,
+  "greedy_cost": 16.462681210978424,
+  "optimum_cost": 10.992433078406446,
+  "quantum_valid": true,
+  "quantum_cost": 10.992433078406446,
+  "applied": true,
+  "final_cost": 10.992433078406446,
+  "solve_s": 0.3303
+ },
+ {
+  "instance": 284,
+  "greedy_cost": 9.300418612856886,
+  "optimum_cost": 8.44630379750423,
+  "quantum_valid": true,
+  "quantum_cost": 9.75568663777965,
+  "applied": false,
+  "final_cost": 9.300418612856886,
+  "solve_s": 0.3797
+ },
+ {
+  "instance": 285,
+  "greedy_cost": 8.995651456944994,
+  "optimum_cost": 8.995651456944994,
+  "quantum_valid": true,
+  "quantum_cost": 8.995651456944994,
+  "applied": false,
+  "final_cost": 8.995651456944994,
+  "solve_s": 0.3799
+ },
+ {
+  "instance": 286,
+  "greedy_cost": 9.603088447529265,
+  "optimum_cost": 9.319436138583793,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 9.603088447529265,
+  "solve_s": 0.3675
+ },
+ {
+  "instance": 287,
+  "greedy_cost": 13.521422138417213,
+  "optimum_cost": 13.521422138417213,
+  "quantum_valid": true,
+  "quantum_cost": 13.521422138417213,
+  "applied": false,
+  "final_cost": 13.521422138417213,
+  "solve_s": 0.332
+ },
+ {
+  "instance": 288,
+  "greedy_cost": 13.10819809346731,
+  "optimum_cost": 7.815976088528816,
+  "quantum_valid": true,
+  "quantum_cost": 7.815976088528816,
+  "applied": true,
+  "final_cost": 7.815976088528816,
+  "solve_s": 0.3805
+ },
+ {
+  "instance": 289,
+  "greedy_cost": 11.732275136605505,
+  "optimum_cost": 11.732275136605505,
+  "quantum_valid": true,
+  "quantum_cost": 11.732275136605505,
+  "applied": false,
+  "final_cost": 11.732275136605505,
+  "solve_s": 0.316
+ },
+ {
+  "instance": 290,
+  "greedy_cost": 13.498897118580635,
+  "optimum_cost": 9.87369961958337,
+  "quantum_valid": true,
+  "quantum_cost": 13.498897118580635,
+  "applied": false,
+  "final_cost": 13.498897118580635,
+  "solve_s": 0.2561
+ },
+ {
+  "instance": 291,
+  "greedy_cost": 12.853516843298959,
+  "optimum_cost": 12.853516843298959,
+  "quantum_valid": true,
+  "quantum_cost": 12.853516843298959,
+  "applied": false,
+  "final_cost": 12.853516843298959,
+  "solve_s": 0.6265
+ },
+ {
+  "instance": 292,
+  "greedy_cost": 27.44085266931286,
+  "optimum_cost": 26.894369876225504,
+  "quantum_valid": true,
+  "quantum_cost": 27.04168350834099,
+  "applied": true,
+  "final_cost": 27.04168350834099,
+  "solve_s": 0.3249
+ },
+ {
+  "instance": 293,
+  "greedy_cost": 24.070660394443987,
+  "optimum_cost": 22.20709900118963,
+  "quantum_valid": true,
+  "quantum_cost": 22.20709900118963,
+  "applied": true,
+  "final_cost": 22.20709900118963,
+  "solve_s": 0.5142
+ },
+ {
+  "instance": 294,
+  "greedy_cost": 7.638608300933869,
+  "optimum_cost": 7.638608300933869,
+  "quantum_valid": true,
+  "quantum_cost": 7.6980076292326975,
+  "applied": false,
+  "final_cost": 7.638608300933869,
+  "solve_s": 0.3538
+ },
+ {
+  "instance": 295,
+  "greedy_cost": 17.977271967386077,
+  "optimum_cost": 17.393155772313325,
+  "quantum_valid": true,
+  "quantum_cost": 17.393379158440133,
+  "applied": true,
+  "final_cost": 17.393379158440133,
+  "solve_s": 0.3278
+ },
+ {
+  "instance": 296,
+  "greedy_cost": 14.732581429188754,
+  "optimum_cost": 14.732581429188754,
+  "quantum_valid": true,
+  "quantum_cost": 14.732581429188754,
+  "applied": false,
+  "final_cost": 14.732581429188754,
+  "solve_s": 0.4399
+ },
+ {
+  "instance": 297,
+  "greedy_cost": 13.544049943618198,
+  "optimum_cost": 13.435347948623225,
+  "quantum_valid": false,
+  "quantum_cost": null,
+  "applied": false,
+  "final_cost": 13.544049943618198,
+  "solve_s": 0.4283
+ },
+ {
+  "instance": 298,
+  "greedy_cost": 14.785798555003499,
+  "optimum_cost": 14.099575063020229,
+  "quantum_valid": true,
+  "quantum_cost": 18.651376084536427,
+  "applied": false,
+  "final_cost": 14.785798555003499,
+  "solve_s": 0.4599
+ },
+ {
+  "instance": 299,
+  "greedy_cost": 11.09528292983713,
+  "optimum_cost": 9.170902801249902,
+  "quantum_valid": true,
+  "quantum_cost": 13.43730421232949,
+  "applied": false,
+  "final_cost": 11.09528292983713,
+  "solve_s": 0.4364
+ }
+]

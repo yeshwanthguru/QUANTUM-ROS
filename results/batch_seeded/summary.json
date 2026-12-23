@@ -1,0 +1,27 @@
+{
+  "instances": 300,
+  "robots": 3,
+  "seed": 2026,
+  "solver": {
+    "reps": 1,
+    "shots": 128,
+    "maxiter": 40,
+    "seed": 0,
+    "noisy": false
+  },
+  "quantum_valid_fraction": 0.86,
+  "applied_fraction": 0.27,
+  "applied_fraction_ci95": [
+    0.22,
+    0.32
+  ],
+  "mean_relative_gain": 0.03565,
+  "mean_relative_gain_ci95": [
+    0.02672,
+    0.04539
+  ],
+  "greedy_optimal_fraction": 0.45,
+  "final_optimal_fraction": 0.6,
+  "median_solve_s": 0.3346,
+  "wall_s": 107.1
+}
