@@ -36,8 +36,9 @@ class QAOAResult:
 
 
 class _Executor:
-    def __init__(self, noisy: bool):
+    def __init__(self, noisy: bool, seed: int = 0):
         self.noisy = noisy
+        self._seed = seed  # fixes the sampler, so a solve with the same seed gives the same plan
         if noisy:
             from qiskit_ibm_runtime.fake_provider import FakeKingston
 
@@ -53,7 +54,7 @@ class _Executor:
         return transpile(circuit, self._sim, optimization_level=1)
 
     def counts(self, isa_circuit, shots: int) -> dict:
-        return self._sim.run(isa_circuit, shots=shots).result().get_counts()
+        return self._sim.run(isa_circuit, shots=shots, seed_simulator=self._seed).result().get_counts()
 
 
 def _expectation_exact(ansatz, params, qubo: QUBO) -> float:
@@ -74,7 +75,7 @@ def solve_qaoa(instance: Instance, reps: int = 2, shots: int = 128, noisy: bool 
     cost_op = to_ising(qubo)
     # Decompose once, so each optimiser step only rebinds angles instead of re-expanding Pauli gates.
     ansatz = QAOAAnsatz(cost_operator=cost_op, reps=reps).decompose(reps=3)
-    executor = _Executor(noisy)
+    executor = _Executor(noisy, seed)
     params_order = list(ansatz.parameters)
     # Shot-based objective needs a measured circuit; the exact objective uses the bare ansatz.
     isa_opt = executor.prepare(ansatz.measure_all(inplace=False)) if noisy else None
