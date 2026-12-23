@@ -1,0 +1,84 @@
+{
+  "late_results": [
+    "job-1"
+  ],
+  "results_log": [
+    {
+      "job_id": "job-1",
+      "submitted_at": 1798047024.3176222,
+      "returned_at": 1798047025.393126,
+      "deadline": 1798047025.3176222,
+      "fallback_cost": 14.773376579672915,
+      "best_cost": null,
+      "applied": false,
+      "samples": 2,
+      "outcome": "late: arrived after its deadline"
+    },
+    {
+      "job_id": "job-2",
+      "submitted_at": 1798047084.2362518,
+      "returned_at": 1798047084.4933953,
+      "deadline": 1798047086.2362518,
+      "fallback_cost": 19.09999211901238,
+      "best_cost": 18.471401,
+      "applied": true,
+      "samples": 2,
+      "outcome": "applied"
+    },
+    {
+      "job_id": "job-3",
+      "submitted_at": 1798047144.235548,
+      "returned_at": 1798047144.4934118,
+      "deadline": 1798047145.235548,
+      "fallback_cost": 7.19018951667552,
+      "best_cost": 7.19019,
+      "applied": false,
+      "samples": 6,
+      "outcome": "no better than greedy"
+    },
+    {
+      "job_id": "job-4",
+      "submitted_at": 1798047204.238741,
+      "returned_at": 1798047204.603488,
+      "deadline": 1798047205.238741,
+      "fallback_cost": 12.088075687605414,
+      "best_cost": 11.021762,
+      "applied": true,
+      "samples": 16,
+      "outcome": "applied"
+    },
+    {
+      "job_id": "job-5",
+      "submitted_at": 1798047264.2361686,
+      "returned_at": 1798047264.4931357,
+      "deadline": 1798047265.2361686,
+      "fallback_cost": 9.907364310989008,
+      "best_cost": 10.910174,
+      "applied": false,
+      "samples": 1,
+      "outcome": "no better than greedy"
+    }
+  ],
+  "job_timings": [
+    {
+      "job_id": "job-1",
+      "solve_s": 1.058
+    },
+    {
+      "job_id": "job-2",
+      "solve_s": 0.23
+    },
+    {
+      "job_id": "job-3",
+      "solve_s": 0.2143
+    },
+    {
+      "job_id": "job-4",
+      "solve_s": 0.3609
+    },
+    {
+      "job_id": "job-5",
+      "solve_s": 0.2093
+    }
+  ]
+}
