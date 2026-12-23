@@ -56,6 +56,22 @@ def make_backend(name: str, latency_s: float, queue: str, ibm_backend_name: str 
     raise ValueError(f"unknown backend {name!r}")
 
 
+def _write_log(planner, out_path=None):
+    """Write the planner's per-result log and solve timings to results/planner_log.json."""
+    import json
+    from pathlib import Path
+
+    out_dir = Path("results")
+    out_dir.mkdir(exist_ok=True)
+    path = out_path or (out_dir / "planner_log.json")
+    path.write_text(json.dumps({
+        "late_results": planner.late_results,
+        "results_log": planner.results_log,
+        "job_timings": getattr(planner.backend, "job_timings", []),
+    }, indent=2, default=str))
+    return path.resolve()
+
+
 def main(args=None):
     import rclpy
     from rclpy.node import Node
@@ -98,10 +114,13 @@ def main(args=None):
         def _on_tick(self):
             if self._n == 0:
                 return
+            before = len(self.planner.results_log)
             plan = self.planner.tick(now=self._now())
             out = Int32MultiArray()
             out.data = list(plan.assignment)
             self.pub.publish(out)
+            if len(self.planner.results_log) != before:
+                _write_log(self.planner)  # save after each result, so a killed node keeps its data
 
     rclpy.init(args=args)
     node = QuantumPlannerNode()
