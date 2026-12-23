@@ -126,6 +126,7 @@ def main(args=None):
         (out_dir / "planner_log.json").write_text(
             json.dumps({"late_results": late, "results_log": log, "job_timings": getattr(node.planner.backend, "job_timings", [])}, indent=2, default=str)
         )
+        print(f"planner log written to {(out_dir / 'planner_log.json').resolve()}", flush=True)
         node.destroy_node()
         rclpy.shutdown()
 
