@@ -13,5 +13,42 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: fast tests (skip the noisy simulation)
+      - name: fast tests (no network, no QPU)
         run: python -m pytest -m "not slow" -q
+
+  slow:
+    runs-on: ubuntu-24.04
+    if: github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: noisy simulation (FakeKingston)
+        run: python -m pytest -m slow -q
+
+  ros2:
+    # Builds and tests the ROS 2 package on each supported distribution.
+    # Not yet verified: the first run will show whether the container tags resolve.
+    strategy:
+      fail-fast: false
+      matrix:
+        distro: [jazzy, lyrical]
+    runs-on: ubuntu-24.04
+    container: ros:${{ matrix.distro }}-ros-base
+    steps:
+      - uses: actions/checkout@v4
+      - name: install Python dependencies
+        run: |
+          apt-get update && apt-get install -y python3-pip
+          pip3 install --break-system-packages -r requirements.txt
+      - name: build and test the ROS 2 package
+        shell: bash
+        run: |
+          source /opt/ros/${{ matrix.distro }}/setup.bash
+          mkdir -p /ws/src && cp -r . /ws/src/quantum_ros
+          cd /ws && colcon build --packages-select quantum_ros --symlink-install
+          source install/setup.bash
+          colcon test --packages-select quantum_ros --event-handler console_direct+
+          colcon test-result --verbose

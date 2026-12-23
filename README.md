@@ -15,12 +15,18 @@ The planner runs a classical fallback every control cycle. A quantum plan replac
 | Non-blocking QAOA backend for ROS | Implemented, tested |
 | Metrics (approximation ratio, P(optimal), gain) | Implemented, tested |
 | Bloch sphere and dashboard plots | Implemented, output checked by eye |
-| IBM Quantum backend (`ibm_runtime.py`) | **Not tested.** Needs an IBM token and a real device |
-| ROS 2 node (`node.py`) | **Not tested.** No ROS 2 install in the development environment |
+| IBM Quantum backend (`ibm_runtime.py`) | Run on `ibm_fez`: a 3-robot smoke test, and 120 jobs on 21–22 Dec 2026 (see `results/hardware_2122dec/`) |
+| ROS 2 node (`node.py`) | Built and run under ROS 2 Lyrical on WSL2 Ubuntu 26.04. Not verified under ROS 2 Jazzy. The end-to-end bridge run (`examples/ros_bridge_check.py`) has no committed results yet |
 
 Development used Python 3.13 and Qiskit 2.6.3, Aer 0.18.4, qiskit-ibm-runtime 0.53.0. ROS 2 Jazzy targets Python 3.12, so check the install on a Jazzy machine.
 
-Test count: 47 fast tests, plus one slow noisy-simulator test (`pytest -m slow`).
+Test count: 91 fast tests, plus one slow noisy-simulator test (`pytest -m slow`).
+
+## Documentation
+
+- `CONTRIBUTING.md`: setup, tests, pull requests.
+- `docs/writing_a_backend.md`: how to add a cloud quantum backend.
+- `CHANGELOG.md`: what has changed and what is verified.
 
 ## Layout
 
@@ -39,8 +45,8 @@ quantum_ros/
     simulator.py          random-sampling stand-in (no QAOA)
     qaoa_backend.py       QAOA on Aer, synchronous (for scripts)
     threaded.py           QAOA on a worker thread, non-blocking (for ROS)
-    ibm_runtime.py        IBM Quantum job mode (untested)
-  node.py                 ROS 2 wrapper (untested)
+    ibm_runtime.py        IBM Quantum job mode (run on ibm_fez)
+  node.py                 ROS 2 wrapper (run on ROS 2 Lyrical; bridge results pending)
 tests/                    pytest suite
 examples/
   run_simulation.py       planner runs with the random backend, writes CSV
