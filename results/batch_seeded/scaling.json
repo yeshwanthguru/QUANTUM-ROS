@@ -1,0 +1,5 @@
+{
+  "note": "Warm solve time of solve_qaoa on the same settings as the node (reps=1, shots=128, maxiter=40, seed=0, ideal Aer), measured on one sandbox CPU.",
+  "robots": {"3": {"qubits": 9, "solve_s_median_300_instances": 0.33}, "4": {"qubits": 16, "solve_s_two_solves": [50.9, 48.4]}},
+  "implication": "A one-second batch budget admits quantum plans at 3 robots only; at 4 robots every plan arrives after tens of seconds."
+}
