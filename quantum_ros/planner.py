@@ -64,13 +64,15 @@ class AsyncPlanner:
     _job_ids = itertools.count(1)
 
     def __init__(self, backend: QuantumBackend, batch_duration_s: float, queue: Queue,
-                 monitor: Optional[LatencyMonitor] = None):
+                 monitor: Optional[LatencyMonitor] = None, fallback=None):
         if batch_duration_s <= 0:
             raise ValueError("batch duration must be positive")
         self.backend = backend
         self.batch_duration_s = batch_duration_s
         self.queue = queue
         self.monitor = monitor or LatencyMonitor()
+        # Classical plan used every tick: any callable (instance) -> assignment. Default: greedy.
+        self.fallback = fallback or greedy
         self.current: Optional[Plan] = None
         self.decision: Optional[Decision] = None
         self.stall_s: float = 0.0  # total time robots waited on blocking calls
@@ -82,7 +84,7 @@ class AsyncPlanner:
         self.results_log: List[dict] = []  # one per returned result: on time, late, why not applied
 
     def request(self, instance: Instance, now: float) -> Plan:
-        fallback = greedy(instance)
+        fallback = self.fallback(instance)
         fallback_cost = total_cost(instance, fallback)
         self.current = Plan(fallback, "greedy", fallback_cost, now)
 
