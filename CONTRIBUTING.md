@@ -13,7 +13,7 @@ The fast suite needs no network, no IBM token, and no ROS 2. Keep it that way: a
 
 ## ROS 2
 
-The node is in `quantum_ros/node.py`. To build it, use a ROS 2 install (Jazzy or Lyrical) and `colcon build --packages-select quantum_ros`. CI builds both distributions.
+The node is in `quantum_ros/node.py`. To build it, use a ROS 2 install (Lyrical) and `colcon build --packages-select quantum_ros`. CI builds Lyrical.
 
 ## Adding a backend
 
