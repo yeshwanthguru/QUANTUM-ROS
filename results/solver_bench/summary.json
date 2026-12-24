@@ -1,0 +1,98 @@
+{
+  "instances": 300,
+  "robots": 3,
+  "seed": 2026,
+  "greedy_optimal_fraction": 0.45,
+  "solvers": {
+    "anneal": {
+      "valid_fraction": 1.0,
+      "applied_fraction": 0.55,
+      "applied_ci95": [
+        0.4933,
+        0.6067
+      ],
+      "mean_relative_gain": 0.07255,
+      "gain_ci95": [
+        0.0607,
+        0.08494
+      ],
+      "optimal_fraction": 1.0,
+      "median_solve_s": 0.0031
+    },
+    "exact": {
+      "valid_fraction": 1.0,
+      "applied_fraction": 0.55,
+      "applied_ci95": [
+        0.4933,
+        0.6067
+      ],
+      "mean_relative_gain": 0.07255,
+      "gain_ci95": [
+        0.0607,
+        0.08494
+      ],
+      "optimal_fraction": 1.0,
+      "median_solve_s": 0.0
+    },
+    "qaoa": {
+      "valid_fraction": 0.86,
+      "applied_fraction": 0.27,
+      "applied_ci95": [
+        0.22,
+        0.32
+      ],
+      "mean_relative_gain": 0.03565,
+      "gain_ci95": [
+        0.02672,
+        0.04539
+      ],
+      "optimal_fraction": 0.6,
+      "median_solve_s": 0.2322
+    },
+    "qaoa_perm": {
+      "valid_fraction": 1.0,
+      "applied_fraction": 0.5467,
+      "applied_ci95": [
+        0.49,
+        0.6033
+      ],
+      "mean_relative_gain": 0.07235,
+      "gain_ci95": [
+        0.0605,
+        0.08479
+      ],
+      "optimal_fraction": 0.9967,
+      "median_solve_s": 0.0214
+    },
+    "qaoa_xy": {
+      "valid_fraction": 1.0,
+      "applied_fraction": 0.5367,
+      "applied_ci95": [
+        0.48,
+        0.5933
+      ],
+      "mean_relative_gain": 0.06966,
+      "gain_ci95": [
+        0.05798,
+        0.08199
+      ],
+      "optimal_fraction": 0.96,
+      "median_solve_s": 0.3047
+    },
+    "random_best": {
+      "valid_fraction": 1.0,
+      "applied_fraction": 0.55,
+      "applied_ci95": [
+        0.4933,
+        0.6067
+      ],
+      "mean_relative_gain": 0.07255,
+      "gain_ci95": [
+        0.0607,
+        0.08494
+      ],
+      "optimal_fraction": 1.0,
+      "median_solve_s": 0.0002
+    }
+  }
+}
