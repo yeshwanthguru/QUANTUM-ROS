@@ -1,0 +1,68 @@
+{
+  "instances": 300,
+  "robots": 5,
+  "seed": 2026,
+  "greedy_optimal_fraction": 0.13,
+  "solvers": {
+    "exact": {
+      "valid_fraction": 1.0,
+      "applied_fraction": 0.87,
+      "applied_ci95": [
+        0.83,
+        0.9067
+      ],
+      "mean_relative_gain": 0.10389,
+      "gain_ci95": [
+        0.09323,
+        0.11456
+      ],
+      "optimal_fraction": 1.0,
+      "median_solve_s": 0.0001
+    },
+    "anneal": {
+      "valid_fraction": 1.0,
+      "applied_fraction": 0.87,
+      "applied_ci95": [
+        0.83,
+        0.9067
+      ],
+      "mean_relative_gain": 0.10389,
+      "gain_ci95": [
+        0.09323,
+        0.11456
+      ],
+      "optimal_fraction": 1.0,
+      "median_solve_s": 0.0036
+    },
+    "random_best": {
+      "valid_fraction": 1.0,
+      "applied_fraction": 0.85,
+      "applied_ci95": [
+        0.81,
+        0.89
+      ],
+      "mean_relative_gain": 0.10069,
+      "gain_ci95": [
+        0.09006,
+        0.11131
+      ],
+      "optimal_fraction": 0.8633,
+      "median_solve_s": 0.0003
+    },
+    "qaoa_perm": {
+      "valid_fraction": 1.0,
+      "applied_fraction": 0.8533,
+      "applied_ci95": [
+        0.8133,
+        0.89
+      ],
+      "mean_relative_gain": 0.0994,
+      "gain_ci95": [
+        0.08899,
+        0.10996
+      ],
+      "optimal_fraction": 0.8567,
+      "median_solve_s": 0.0227
+    }
+  }
+}
