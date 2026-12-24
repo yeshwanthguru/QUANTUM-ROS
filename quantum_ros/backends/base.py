@@ -1,7 +1,7 @@
 """Backend interface shared by simulators and cloud QPUs."""
 
 from dataclasses import dataclass, field
-from typing import List, Protocol, Tuple
+from typing import List, Optional, Protocol, Tuple
 
 from quantum_ros.problem import Assignment, Instance
 
@@ -23,8 +23,13 @@ class JobQueue:
 
 
 class QuantumBackend(Protocol):
-    def submit(self, job_id: str, instance: Instance, now: float) -> None:
-        """Start a job at clock time `now`. Must not block."""
+    def submit(self, job_id: str, instance: Instance, now: float,
+               warm_start: Optional[Assignment] = None) -> None:
+        """Start a job at clock time `now`. Must not block.
+
+        `warm_start`, when given, is a classical plan to start the quantum search from. Backends that cannot
+        use one must raise rather than ignore it.
+        """
         ...
 
     def poll(self, now: float) -> List[Result]:

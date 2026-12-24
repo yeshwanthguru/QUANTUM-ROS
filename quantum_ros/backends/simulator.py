@@ -25,7 +25,8 @@ class SimulatedBackend:
         self._pending: List[tuple] = []  # (job_id, ready_at, samples)
         self._busy_until = float("-inf")
 
-    def submit(self, job_id: str, instance: Instance, now: float) -> None:
+    def submit(self, job_id: str, instance: Instance, now: float, warm_start=None) -> None:
+        # The stand-in ignores warm_start: its samples are random, so there is nothing to start from.
         start = max(now, self._busy_until) if self.queue == "serial" else now
         ready_at = start + self.latency_s
         if self.queue == "serial":

@@ -41,3 +41,5 @@ def available() -> list:
 
 from quantum_ros.solvers import classical  # noqa: E402,F401  (registers the built-in classical solvers)
 from quantum_ros.solvers import quantum  # noqa: E402,F401  (registers the QAOA solver)
+
+from quantum_ros.solvers import assignment, annealing  # noqa: E402,F401  (register)

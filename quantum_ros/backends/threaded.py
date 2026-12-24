@@ -31,14 +31,15 @@ class ThreadedQAOABackend:
         self.last_result = None
         self.job_timings: List[dict] = []  # one per finished solve: measured inside the worker
 
-    def submit(self, job_id: str, instance: Instance, now: float) -> None:
-        self._futures[job_id] = self._pool.submit(self._solve, job_id, instance)
+    def submit(self, job_id: str, instance: Instance, now: float, warm_start=None) -> None:
+        self._futures[job_id] = self._pool.submit(self._solve, job_id, instance, warm_start)
 
-    def _solve(self, job_id: str, instance: Instance):
+    def _solve(self, job_id: str, instance: Instance, warm_start=None):
         import time
 
         t0 = time.perf_counter()
-        result = solve_qaoa(instance, self.reps, self.shots, self.noisy, self.maxiter, self.seed)
+        result = solve_qaoa(instance, self.reps, self.shots, self.noisy, self.maxiter, self.seed,
+                            warm_start=warm_start)
         self.job_timings.append({"job_id": job_id, "solve_s": round(time.perf_counter() - t0, 4)})
         return result
 

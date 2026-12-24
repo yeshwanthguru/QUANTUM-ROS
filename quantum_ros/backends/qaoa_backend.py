@@ -29,13 +29,13 @@ class QAOASimulatorBackend:
         self._pending: List[tuple] = []
         self._busy_until = float("-inf")
 
-    def submit(self, job_id: str, instance: Instance, now: float) -> None:
+    def submit(self, job_id: str, instance: Instance, now: float, warm_start=None) -> None:
         start = max(now, self._busy_until) if self.queue == "serial" else now
         ready_at = start + self.latency_s
         if self.queue == "serial":
             self._busy_until = ready_at
         result = solve_qaoa(instance, reps=self.reps, shots=self.shots, noisy=self.noisy,
-                            maxiter=self.maxiter, seed=self.seed)
+                            maxiter=self.maxiter, seed=self.seed, warm_start=warm_start)
         self.last_result = result
         self._pending.append((job_id, ready_at, result.samples))
 

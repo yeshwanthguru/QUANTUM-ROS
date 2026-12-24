@@ -140,9 +140,11 @@ class IBMRuntimeBackend:
             self._save_angle_cache()
         return self._param_cache[key]
 
-    def submit(self, job_id: str, instance: Instance, now: float) -> None:
+    def submit(self, job_id: str, instance: Instance, now: float, warm_start=None) -> None:
         """With async_submit set, queue the submission on a worker thread, so the control loop never waits for
         transpile or precompute. A failure is re-raised by the next poll()."""
+        if warm_start is not None:
+            raise NotImplementedError("warm-started submission is not wired for the IBM backend")
         if not getattr(self, "async_submit", False):
             return self._submit_blocking(job_id, instance, now)
         if not hasattr(self, "_submit_pool"):

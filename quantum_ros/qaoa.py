@@ -5,12 +5,13 @@ AerSimulator built from an IBM fake backend (FakeKingston, 156-qubit Heron r2), 
 the optimiser sees the same kind of noise a real device adds.
 """
 
+import math
 import time
 from dataclasses import dataclass
 from typing import Optional, Tuple
 
 import numpy as np
-from qiskit import transpile
+from qiskit import QuantumCircuit, transpile
 from qiskit.circuit.library import QAOAAnsatz
 from qiskit.quantum_info import Statevector
 from qiskit.transpiler import generate_preset_pass_manager
@@ -67,14 +68,34 @@ def _expectation_exact(ansatz, params, qubo: QUBO) -> float:
     return total
 
 
+def warm_start_circuit(qubo: QUBO, warm: Assignment, eps: float = 0.25) -> QuantumCircuit:
+    """Product state that starts the search near a classical assignment (Egger et al., warm-started QAOA).
+
+    Qubit q = r * n + w is set to |1> when robot r takes waypoint w in `warm`, and to |0> otherwise.
+    eps sets how far from the pure basis state each qubit starts: eps = 0 is the classical plan
+    exactly, eps = 0.5 is the uniform superposition of plain QAOA.
+    """
+    n = qubo.n
+    qc = QuantumCircuit(qubo.num_qubits)
+    base = 2.0 * math.asin(math.sqrt(eps))
+    for r, w in enumerate(warm):
+        for j in range(n):
+            q = r * n + j
+            theta = (math.pi - base) if j == w else base
+            qc.ry(theta, q)
+    return qc
+
+
 def solve_qaoa(instance: Instance, reps: int = 2, shots: int = 128, noisy: bool = False,
                maxiter: int = 60, seed: int = 0, penalty: Optional[float] = None,
-               opt_shots: int = 512) -> QAOAResult:
+               opt_shots: int = 512, warm_start: Optional[Assignment] = None,
+               warm_eps: float = 0.25) -> QAOAResult:
     start = time.perf_counter()
     qubo = build_qubo(instance, penalty=penalty)
     cost_op = to_ising(qubo)
+    initial = warm_start_circuit(qubo, warm_start, warm_eps) if warm_start is not None else None
     # Decompose once, so each optimiser step only rebinds angles instead of re-expanding Pauli gates.
-    ansatz = QAOAAnsatz(cost_operator=cost_op, reps=reps).decompose(reps=3)
+    ansatz = QAOAAnsatz(cost_operator=cost_op, reps=reps, initial_state=initial).decompose(reps=3)
     executor = _Executor(noisy, seed)
     params_order = list(ansatz.parameters)
     # Shot-based objective needs a measured circuit; the exact objective uses the bare ansatz.
