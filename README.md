@@ -16,7 +16,7 @@ The planner runs a classical fallback every control cycle. A quantum plan replac
 | Metrics (approximation ratio, P(optimal), gain) | Implemented, tested |
 | Bloch sphere and dashboard plots | Implemented, output checked by eye |
 | IBM Quantum backend (`ibm_runtime.py`) | Run on `ibm_fez`: a 3-robot smoke test, and 120 jobs on 21–22 Dec 2026 (see `results/hardware_2122dec/`) |
-| ROS 2 node (`node.py`) | Built and run under ROS 2 Lyrical on WSL2 Ubuntu 26.04. Not verified under ROS 2 Jazzy. The end-to-end bridge run (`examples/ros_bridge_check.py`) has no committed results yet |
+| ROS 2 node (`node.py`) | Built and run under ROS 2 Lyrical on WSL2 Ubuntu 26.04. Not verified under ROS 2 Jazzy. The bridge check (`examples/ros_bridge_check.py`) has committed simulated and local runs (`results/ros_bridge_check`, `results/ros_bridge_anneal_fallback`); the IBM hardware bridge run is in `results/ros_bridge_ibm_fez` |
 
 Development used Python 3.13 and Qiskit 2.6.3, Aer 0.18.4, qiskit-ibm-runtime 0.53.0. ROS 2 Jazzy targets Python 3.12, so check the install on a Jazzy machine.
 
@@ -28,6 +28,38 @@ Test count: 91 fast tests, plus one slow noisy-simulator test (`pytest -m slow`)
 - `docs/writing_a_backend.md`: how to add a cloud quantum backend.
 - `CHANGELOG.md`: what has changed and what is verified.
 
+## How a quantum plan is produced
+
+Each control cycle the planner runs the classical fallback. A quantum job is submitted only when the gate allows it. The quantum plan is applied only if it is valid, arrives before its deadline, and beats the fallback's cost.
+
+```mermaid
+flowchart LR
+    REQ["Waypoint request<br/>cost matrix: robots x waypoints"] --> GATE{"Gate (gate.py)<br/>L/T above 0.15?"}
+    GATE -->|"no: block"| FB
+    GATE -->|"yes: quantum allowed"| PLAN["AsyncPlanner (planner.py)"]
+    PLAN --> FB["Classical fallback<br/>every tick (greedy by default)"]
+    PLAN --> QB["Quantum backend (backends/)"]
+
+    subgraph QPATH ["Quantum path: one job"]
+        direction TB
+        QUBO["QUBO (qubo.py)<br/>cost + one-hot penalties<br/>n*n binary variables"] --> ISING["Ising cost operator<br/>to_ising"]
+        ISING --> CIRC["Parameterised circuit<br/>QAOA: cost layer + mixer, p layers<br/>one qubit per (robot, waypoint)"]
+        CIRC --> MEAS["Measure every qubit<br/>shots per job"]
+        MEAS --> DEC["Decode each bitstring<br/>keep only one-per-row, one-per-column"]
+    end
+
+    QB --> QUBO
+    QB -. "device choice" .-> DEV["Aer simulator (local)<br/>IBM ibm_fez (hardware)<br/>D-Wave sampler (dimod)"]
+    DEC --> CHECK{"Valid, before deadline,<br/>cheaper than fallback?"}
+    FB --> CHECK
+    CHECK -->|"yes"| APPLY["Apply quantum plan"]
+    CHECK -->|"no"| KEEP["Keep fallback plan"]
+    APPLY --> LOG["Log: results/planner_log.json"]
+    KEEP --> LOG
+```
+
+The qubit register is `n*n` qubits for `n` robots and `n` waypoints. Qubit `r*n + w` is `1` when robot `r` takes waypoint `w`. The cost operator comes from the QUBO. QAOA alternates the cost layer and the mixer, and the optimiser tunes their angles to lower the expected cost. Decoded bitstrings that break the one-per-row or one-per-column rule are dropped, which is why the `valid` fraction matters.
+
 ## Layout
 
 ```
@@ -35,7 +67,8 @@ quantum_ros/
   gate.py                 decision rule: blocking, async with lookahead, or skip
   problem.py              waypoint assignment: instance, greedy fallback, exact optimum
   qubo.py                 QUBO encoding, Ising cost operator, decoding
-  qaoa.py                 QAOA solver, ideal or FakeKingston-noisy
+  solvers/                solver registry: classical (hungarian, two_opt, anneal), QUBO (sb, gas), QAOA variants
+  qaoa.py                 QAOA solver, ideal or FakeKingston-noisy, optional warm start
   planner.py              AsyncPlanner: fallback every tick, quantum plan when it arrives in time
   metrics.py              approximation ratio, P(optimal), gain over greedy
   viz.py                  Bloch spheres and benchmark dashboards (matplotlib, headless)
@@ -46,7 +79,8 @@ quantum_ros/
     qaoa_backend.py       QAOA on Aer, synchronous (for scripts)
     threaded.py           QAOA on a worker thread, non-blocking (for ROS)
     ibm_runtime.py        IBM Quantum job mode (run on ibm_fez)
-  node.py                 ROS 2 wrapper (run on ROS 2 Lyrical; bridge results pending)
+    dwave.py              D-Wave backend via dimod (local neal sampler by default)
+  node.py                 ROS 2 wrapper (run on ROS 2 Lyrical; bridge results committed)
 tests/                    pytest suite
 examples/
   run_simulation.py       planner runs with the random backend, writes CSV
