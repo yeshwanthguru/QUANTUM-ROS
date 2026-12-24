@@ -1,0 +1,23 @@
+{
+  "instances": 20,
+  "robots": 4,
+  "seed": 2026,
+  "greedy_optimal_fraction": 0.35,
+  "solvers": {
+    "random_best": {
+      "valid_fraction": 1.0,
+      "applied_fraction": 0.65,
+      "applied_ci95": [
+        0.45,
+        0.85
+      ],
+      "mean_relative_gain": 0.08954,
+      "gain_ci95": [
+        0.04393,
+        0.14236
+      ],
+      "optimal_fraction": 1.0,
+      "median_solve_s": 0.0003
+    }
+  }
+}

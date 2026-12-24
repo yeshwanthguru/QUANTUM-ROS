@@ -1,0 +1,38 @@
+{
+  "instances": 20,
+  "robots": 4,
+  "seed": 2026,
+  "greedy_optimal_fraction": 0.35,
+  "solvers": {
+    "qaoa": {
+      "valid_fraction": 0.1,
+      "applied_fraction": 0.0,
+      "applied_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_relative_gain": 0.0,
+      "gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "optimal_fraction": 0.35,
+      "median_solve_s": 29.0178
+    },
+    "qaoa_xy": {
+      "valid_fraction": 1.0,
+      "applied_fraction": 0.55,
+      "applied_ci95": [
+        0.35,
+        0.75
+      ],
+      "mean_relative_gain": 0.07642,
+      "gain_ci95": [
+        0.03472,
+        0.12457
+      ],
+      "optimal_fraction": 0.7,
+      "median_solve_s": 8.6759
+    }
+  }
+}
