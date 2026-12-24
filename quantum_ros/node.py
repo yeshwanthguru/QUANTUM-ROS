@@ -56,6 +56,20 @@ def make_backend(name: str, latency_s: float, queue: str, ibm_backend_name: str 
     raise ValueError(f"unknown backend {name!r}")
 
 
+def _fallback_from_name(name: str):
+    """Classical plan used every control tick. Quantum solvers are refused: a slow solve
+    would block the 20 Hz loop."""
+    from quantum_ros.problem import greedy
+    from quantum_ros.solvers import get_solver
+
+    if name == "greedy":
+        return greedy
+    if name.startswith("qaoa"):
+        raise ValueError(f"fallback_solver {name!r} is quantum; the fallback must be classical")
+    solver = get_solver(name)
+    return lambda instance: solver.solve(instance, seed=0) or greedy(instance)
+
+
 def _write_log(planner, out_path=None):
     """Write the planner's per-result log and solve timings to results/planner_log.json."""
     import json
@@ -87,6 +101,7 @@ def main(args=None):
             self.declare_parameter("ibm_backend_name", "")
             self.declare_parameter("ibm_shots", 512)
             self.declare_parameter("ibm_reps", 1)
+            self.declare_parameter("fallback_solver", "greedy")
             queue = Queue(self.get_parameter("queue").value)
             backend = make_backend(
                 self.get_parameter("backend").value,
@@ -96,8 +111,9 @@ def main(args=None):
                 ibm_shots=self.get_parameter("ibm_shots").value,
                 ibm_reps=self.get_parameter("ibm_reps").value,
             )
+            fallback = _fallback_from_name(self.get_parameter("fallback_solver").value)
             self.planner = AsyncPlanner(backend, batch_duration_s=self.get_parameter("batch_duration_s").value,
-                                        queue=queue)
+                                        queue=queue, fallback=fallback)
             self.pub = self.create_publisher(Int32MultiArray, "assignment", 10)
             self.create_subscription(Float64MultiArray, "waypoint_request", self._on_request, 10)
             self.create_timer(0.05, self._on_tick)  # 20 Hz control tick
