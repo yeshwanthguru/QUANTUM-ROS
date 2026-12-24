@@ -1,0 +1,48 @@
+{
+  "classical_qubo_4robot": {
+    "hungarian": {
+      "valid": 1.0,
+      "optimal": 1.0,
+      "mean_gap": 0.0,
+      "median_s": 0.0
+    },
+    "two_opt": {
+      "valid": 1.0,
+      "optimal": 1.0,
+      "mean_gap": 0.0,
+      "median_s": 0.0
+    },
+    "sb": {
+      "valid": 1.0,
+      "optimal": 0.95,
+      "mean_gap": 0.0085,
+      "median_s": 0.0293
+    },
+    "gas": {
+      "valid": 1.0,
+      "optimal": 1.0,
+      "mean_gap": 0.0,
+      "median_s": 0.0359
+    },
+    "dwave_neal": {
+      "valid": 1.0,
+      "optimal": 1.0,
+      "mean_gap": 0.0,
+      "median_s": 0.0475
+    }
+  },
+  "qaoa_3robot": {
+    "qaoa_cold": {
+      "valid": 1.0,
+      "optimal": 0.4,
+      "mean_gap": 2.315,
+      "median_s": 0.328
+    },
+    "qaoa_warm_greedy": {
+      "valid": 1.0,
+      "optimal": 0.55,
+      "mean_gap": 1.371,
+      "median_s": 0.3279
+    }
+  }
+}
