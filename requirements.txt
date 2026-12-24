@@ -5,3 +5,5 @@ numpy
 scipy
 matplotlib
 pytest
+dimod
+dwave-neal
