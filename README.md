@@ -16,7 +16,7 @@ The planner runs a classical fallback every control cycle. A quantum plan replac
 | Metrics (approximation ratio, P(optimal), gain) | Implemented, tested |
 | Bloch sphere and dashboard plots | Implemented, output checked by eye |
 | IBM Quantum backend (`ibm_runtime.py`) | Run on `ibm_fez`: a 3-robot smoke test, and 120 jobs on 21–22 Dec 2026 (see `results/hardware_2122dec/`) |
-| ROS 2 node (`node.py`) | Built and run under ROS 2 Lyrical on WSL2 Ubuntu 26.04. Not verified under ROS 2 Jazzy. The bridge check (`examples/ros_bridge_check.py`) has committed simulated and local runs (`results/ros_bridge_check`, `results/ros_bridge_anneal_fallback`); the IBM hardware bridge run is in `results/ros_bridge_ibm_fez` |
+| ROS 2 node (`node.py`) | Built and run under ROS 2 Lyrical on WSL2 Ubuntu 26.04. Not verified under ROS 2 Jazzy. The bridge check (`examples/ros_bridge_check.py`) has committed simulated and local runs (`results/ros_bridge_check`, `results/ros_bridge_anneal_fallback`); the IBM hardware bridge run is kept on the author's machine and not committed |
 
 Development used Python 3.13 and Qiskit 2.6.3, Aer 0.18.4, qiskit-ibm-runtime 0.53.0. ROS 2 Jazzy targets Python 3.12, so check the install on a Jazzy machine.
 
