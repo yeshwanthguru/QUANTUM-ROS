@@ -1,0 +1,84 @@
+{
+  "late_results": [
+    "job-1"
+  ],
+  "results_log": [
+    {
+      "job_id": "job-1",
+      "submitted_at": 1798078804.7968338,
+      "returned_at": 1798078805.8624234,
+      "deadline": 1798078805.7968338,
+      "fallback_cost": 14.773376579672915,
+      "best_cost": null,
+      "applied": false,
+      "samples": 4,
+      "outcome": "late: arrived after its deadline"
+    },
+    {
+      "job_id": "job-2",
+      "submitted_at": 1798078809.7035232,
+      "returned_at": 1798078810.1122785,
+      "deadline": 1798078811.7035232,
+      "fallback_cost": 18.37372715959509,
+      "best_cost": 18.471401,
+      "applied": false,
+      "samples": 2,
+      "outcome": "no better than greedy"
+    },
+    {
+      "job_id": "job-3",
+      "submitted_at": 1798078814.7035632,
+      "returned_at": 1798078814.912484,
+      "deadline": 1798078815.7035632,
+      "fallback_cost": 7.19018951667552,
+      "best_cost": 7.19019,
+      "applied": false,
+      "samples": 9,
+      "outcome": "no better than greedy"
+    },
+    {
+      "job_id": "job-4",
+      "submitted_at": 1798078819.7036524,
+      "returned_at": 1798078819.9220676,
+      "deadline": 1798078820.7036524,
+      "fallback_cost": 11.021761563174117,
+      "best_cost": 11.021762,
+      "applied": false,
+      "samples": 14,
+      "outcome": "no better than greedy"
+    },
+    {
+      "job_id": "job-5",
+      "submitted_at": 1798078824.7035167,
+      "returned_at": 1798078824.9123724,
+      "deadline": 1798078825.7035167,
+      "fallback_cost": 6.771913880952806,
+      "best_cost": 10.910174,
+      "applied": false,
+      "samples": 1,
+      "outcome": "no better than greedy"
+    }
+  ],
+  "job_timings": [
+    {
+      "job_id": "job-1",
+      "solve_s": 1.0321
+    },
+    {
+      "job_id": "job-2",
+      "solve_s": 0.3963
+    },
+    {
+      "job_id": "job-3",
+      "solve_s": 0.2012
+    },
+    {
+      "job_id": "job-4",
+      "solve_s": 0.2159
+    },
+    {
+      "job_id": "job-5",
+      "solve_s": 0.2051
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "duration_s": 30.0,
+  "request_every_s": 5.0,
+  "assignments_received": 596,
+  "all_assignments_valid": true,
+  "assignments_better_than_greedy": 400,
+  "assignments_at_optimum": 596,
+  "per_request": [
+    {
+      "request": 0,
+      "published_s": 0.101,
+      "assignments": 96,
+      "all_valid": true,
+      "first_better_than_greedy_s": null,
+      "final_cost": 14.773377,
+      "greedy_cost": 14.773377,
+      "optimum_cost": 14.773377
+    },
+    {
+      "request": 1,
+      "published_s": 5.008,
+      "assignments": 100,
+      "all_valid": true,
+      "first_better_than_greedy_s": 0.01,
+      "final_cost": 18.373727,
+      "greedy_cost": 19.099992,
+      "optimum_cost": 18.373727
+    },
+    {
+      "request": 2,
+      "published_s": 10.008,
+      "assignments": 100,
+      "all_valid": true,
+      "first_better_than_greedy_s": null,
+      "final_cost": 7.19019,
+      "greedy_cost": 7.19019,
+      "optimum_cost": 7.19019
+    },
+    {
+      "request": 3,
+      "published_s": 15.007,
+      "assignments": 100,
+      "all_valid": true,
+      "first_better_than_greedy_s": 0.01,
+      "final_cost": 11.021762,
+      "greedy_cost": 12.088076,
+      "optimum_cost": 11.021762
+    },
+    {
+      "request": 4,
+      "published_s": 20.008,
+      "assignments": 200,
+      "all_valid": true,
+      "first_better_than_greedy_s": 0.01,
+      "final_cost": 6.771914,
+      "greedy_cost": 9.907364,
+      "optimum_cost": 6.771914
+    }
+  ]
+}
