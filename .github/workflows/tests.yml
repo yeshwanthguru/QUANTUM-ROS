@@ -50,5 +50,4 @@ jobs:
           mkdir -p /ws/src && cp -r . /ws/src/quantum_ros
           cd /ws && colcon build --packages-select quantum_ros --symlink-install
           source install/setup.bash
-          colcon test --packages-select quantum_ros --event-handler console_direct+
-          colcon test-result --verbose
+          cd /ws/src/quantum_ros && python3 -m pytest tests -q
