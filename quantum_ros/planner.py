@@ -64,7 +64,7 @@ class AsyncPlanner:
     _job_ids = itertools.count(1)
 
     def __init__(self, backend: QuantumBackend, batch_duration_s: float, queue: Queue,
-                 monitor: Optional[LatencyMonitor] = None, fallback=None):
+                 monitor: Optional[LatencyMonitor] = None, fallback=None, warm_start: bool = False):
         if batch_duration_s <= 0:
             raise ValueError("batch duration must be positive")
         self.backend = backend
@@ -73,6 +73,7 @@ class AsyncPlanner:
         self.monitor = monitor or LatencyMonitor()
         # Classical plan used every tick: any callable (instance) -> assignment. Default: greedy.
         self.fallback = fallback or greedy
+        self.warm_start = warm_start
         self.current: Optional[Plan] = None
         self.decision: Optional[Decision] = None
         self.stall_s: float = 0.0  # total time robots waited on blocking calls
@@ -99,7 +100,11 @@ class AsyncPlanner:
             return self.current
 
         job_id = f"job-{next(self._job_ids)}"
-        self.backend.submit(job_id, instance, now)
+        if self.warm_start:
+            # Opt-in: start the quantum search from the classical plan it must beat.
+            self.backend.submit(job_id, instance, now, warm_start=fallback)
+        else:
+            self.backend.submit(job_id, instance, now)
         if self.decision.mode is Mode.BLOCKING:
             # The robots wait for the result, so the stall is the expected round trip.
             self.stall_s += latency or 0.0

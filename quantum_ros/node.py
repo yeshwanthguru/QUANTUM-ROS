@@ -102,6 +102,7 @@ def main(args=None):
             self.declare_parameter("ibm_shots", 512)
             self.declare_parameter("ibm_reps", 1)
             self.declare_parameter("fallback_solver", "greedy")
+            self.declare_parameter("warm_start", False)
             queue = Queue(self.get_parameter("queue").value)
             backend = make_backend(
                 self.get_parameter("backend").value,
@@ -113,7 +114,8 @@ def main(args=None):
             )
             fallback = _fallback_from_name(self.get_parameter("fallback_solver").value)
             self.planner = AsyncPlanner(backend, batch_duration_s=self.get_parameter("batch_duration_s").value,
-                                        queue=queue, fallback=fallback)
+                                        queue=queue, fallback=fallback,
+                                        warm_start=bool(self.get_parameter("warm_start").value))
             self.pub = self.create_publisher(Int32MultiArray, "assignment", 10)
             self.create_subscription(Float64MultiArray, "waypoint_request", self._on_request, 10)
             self.create_timer(0.05, self._on_tick)  # 20 Hz control tick
